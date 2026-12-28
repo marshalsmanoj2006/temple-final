@@ -1,52 +1,41 @@
 /**
  * ============================================================================
- *  ഓർക്കാട്ടേരി ശിവ ഭഗവതി ക്ഷേത്രം — കേന്ദ്രീകൃത ഡാറ്റാ ഫയൽ
- *  ORKKATTERI SHIVA BHAGAVATHI TEMPLE — SINGLE EDITABLE DATA FILE
+ *  ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം — കേന്ദ്രീകൃത ഡാറ്റാ ഫയൽ
+ *  ORKKATTERI SREE SHIVA BHAGAVATHI TEMPLE — STRUCTURED CONTENT LAYER
  * ============================================================================
  *
- *  HOW TO UPDATE THIS WEBSITE LATER (എങ്ങനെ എളുപ്പത്തിൽ മാറ്റങ്ങൾ വരുത്താം):
+ *  CONTENT ACCURACY & FUTURE UPDATES GUIDE:
  *  --------------------------------------------------------------------------
- *  1. Pooja Timings:
- *     Edit `poojaSchedule` below. Replace placeholder times with real timings
- *     (e.g., "5:30 AM"), and set `timingsPublished: true`.
+ *  All verified temple information, festival details, committee details,
+ *  programmes, pooja timings, offerings, gallery items, donation placeholders,
+ *  and contact details are separated cleanly from UI components here.
  *
- *  2. Vazhipadu Rates:
- *     Edit `vazhipaduCategories` below. Update each item's `rate` (e.g., "₹100").
- *     Set `ratesPublished: true` when ready.
- *
- *  3. Thalappoli Mahotsavam 2027 Date & Schedule:
- *     Update `festivalData.targetDate` (ISO format with +05:30 IST offset) so
- *     the live countdown updates automatically. Fill in `scheduleDays` (Day 1–4).
- *
- *  4. Committee Phone Numbers & Email:
- *     Edit `contactData.committeeMembers` and `contactData.email`.
- *
- *  5. Donations / Bank / UPI:
- *     Edit `donationData` below, and replace `/public/images/upi-qr.png`
- *     with the official temple UPI QR code image.
- *
- *  6. Photos:
- *     Replace files inside `/public/images/` keeping the same filenames, OR
- *     add new images there and list them in `galleryItems` below.
- *
- *  NOTE: Every text entry uses `{ ml: "മലയാളം", en: "English" }` so the
- *  header language toggle (`മലയാളം | English`) updates the whole site cleanly.
+ *  To update information when confirmed by the Temple Committee:
+ *  - Official announcements -> `announcements`
+ *  - Festival Day 2–6 schedules -> `festivalData.days[1..5].events`
+ *  - Pooja timings -> `poojaData` (set `published: true` & fill `morning`/`evening`)
+ *  - Vazhipadu offerings & rates -> `vazhipaduData.categories[i].items` (set `published: true`)
+ *  - Donations / Bank / UPI -> `donationData` (set `published: true` & replace placeholders)
+ *  - Contact numbers & email -> `contactData` (set `published: true` & replace placeholders)
+ *  - Verified Google Maps embed URL -> `locationData.verifiedMapEmbedUrl`
+ *  - Authentic temple photos -> drop into `/public/images/` and register in `galleryData.items`
  * ============================================================================
  */
 
 // ---------------------------------------------------------------------------
-// 1. SITE IDENTITY & NAVIGATION
+// 1. OFFICIAL TEMPLE IDENTITY & METADATA
 // ---------------------------------------------------------------------------
 export const siteInfo = {
   templeName: {
     ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം',
     en: 'Orkkatteri Sree Shiva Bhagavathi Temple',
   },
+  templeNameUpperEn: 'ORKKATTERI SREE SHIVA BHAGAVATHI TEMPLE',
   shortName: {
     ml: 'ഓർക്കാട്ടേരി ക്ഷേത്രം',
     en: 'Orkkatteri Temple',
   },
-  locationBadge: {
+  locationShort: {
     ml: 'ഓർക്കാട്ടേരി, വടകര',
     en: 'Orkkatteri, Vadakara',
   },
@@ -54,531 +43,353 @@ export const siteInfo = {
     ml: 'ഓർക്കാട്ടേരി, വടകര, കേരളം — 673501',
     en: 'Orkkatteri, Vadakara, Kerala — 673501',
   },
-  heroTagline: {
-    ml: 'ഭക്തിയുടെയും പാരമ്പര്യത്തിന്റെയും മതമൈത്രിയുടെയും പുണ്യസന്നിധി',
-    en: 'A sacred sanctuary of devotion, heritage, and enduring communal harmony',
+  pincode: '673501',
+  heroSupportLine: {
+    ml: 'ഭക്തിയുടെയും പാരമ്പര്യത്തിന്റെയും മതസൗഹാർദ്ദത്തിന്റെയും പുണ്യസംഗമം.',
+    en: 'A sacred confluence of devotion, heritage, and communal harmony.',
   },
+  footerClosingLine: {
+    ml: 'ഭക്തിയുടെയും പാരമ്പര്യത്തിന്റെയും മതസൗഹാർദ്ദത്തിന്റെയും സംഗമം.',
+    en: 'A confluence of devotion, heritage, and communal harmony.',
+  },
+  copyright: '© 2027 Orkkatteri Sree Shiva Bhagavathi Temple. All Rights Reserved.',
+  emblemImage: '/images/temple-logo.png',
   heroImage: '/images/temple-hero.jpg',
-  logo: '/images/temple-logo.png',
-  copyright: {
-    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.',
-    en: 'Orkkatteri Sree Shiva Bhagavathi Temple. All rights reserved.',
-  },
+  exteriorImage: '/images/temple-exterior.jpg',
 };
 
-export const navLinks = [
-  { path: '/', label: { ml: 'ഹോം', en: 'Home' } },
+// ---------------------------------------------------------------------------
+// 2. NAVIGATION (8 OFFICIAL ITEMS)
+// ---------------------------------------------------------------------------
+export const navItems = [
+  { id: 'home', path: '/', label: { ml: 'ഹോം', en: 'Home' } },
+  { id: 'about', path: '/#about', label: { ml: 'ക്ഷേത്രത്തെക്കുറിച്ച്', en: 'About' } },
+  { id: 'legend', path: '/#legend', label: { ml: 'ഐതിഹ്യം', en: 'Legend' } },
   {
-    path: '/thalappoli-2027',
-    label: { ml: 'താലപ്പൊലി മഹോത്സവം', en: 'Thalappoli Mahotsavam' },
+    id: 'festival',
+    path: '/#festival',
+    label: { ml: 'താലപ്പൊലി മഹോത്സവം 2027', en: 'Thalappoli 2027' },
   },
-  { path: '/legend', label: { ml: 'ഐതിഹ്യം', en: 'Legend' } },
-  {
-    path: '/pooja-vazhipadu',
-    label: { ml: 'പൂജ & വഴിപാട്', en: 'Pooja & Offerings' },
-  },
-  { path: '/gallery', label: { ml: 'ഗ്യാലറി', en: 'Gallery' } },
-  { path: '/contact', label: { ml: 'ബന്ധപ്പെടുക', en: 'Contact' } },
+  { id: 'programmes', path: '/#programmes', label: { ml: 'പരിപാടികൾ', en: 'Programmes' } },
+  { id: 'gallery', path: '/#gallery', label: { ml: 'ഗാലറി', en: 'Gallery' } },
+  { id: 'offerings', path: '/#offerings', label: { ml: 'വഴിപാടുകൾ', en: 'Offerings' } },
+  { id: 'contact', path: '/#contact', label: { ml: 'ബന്ധപ്പെടുക', en: 'Contact' } },
 ];
 
 // ---------------------------------------------------------------------------
-// 2. HOME PAGE CONTENT
+// 3. OFFICIAL ANNOUNCEMENTS (FUTURE-READY)
 // ---------------------------------------------------------------------------
-export const homeData = {
-  quickButtons: [
+export const announcements = [
+  {
+    id: 'thalappoli-2027',
+    active: true,
+    label: {
+      ml: 'താലപ്പൊലി മഹോത്സവം 2027 — ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 – 17) • ഓർക്കാട്ടേരി ചന്ത: ജനുവരി 26 – ഫിബ്രവരി 05',
+      en: 'Thalappoli Mahotsavam 2027 — January 26 to 31 (Makaram 12 – 17) • Orkkatteri Chantha: Jan 26 – Feb 5',
+    },
+    targetSection: 'festival',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// 4. ABOUT THE TEMPLE SECTION
+// ---------------------------------------------------------------------------
+export const aboutData = {
+  heading: {
+    ml: 'ക്ഷേത്രത്തെക്കുറിച്ച്',
+    en: 'About the Temple',
+  },
+  lead: {
+    ml: 'ശ്രീ ശിവനും ഭഗവതിയും ഒരേ പുണ്യസന്നിധിയിൽ കുടികൊള്ളുന്ന ഓർക്കാട്ടേരിയുടെ ആത്മീയ ഹൃദയം.',
+    en: 'The spiritual heart of Orkkatteri, where Lord Shiva and Goddess Bhagavathi abide together in sacred harmony.',
+  },
+  paragraphs: [
     {
-      path: '/thalappoli-2027',
-      label: {
-        ml: 'താലപ്പൊലി മഹോത്സവം 2027',
-        en: 'Thalappoli Mahotsavam 2027',
-      },
-      variant: 'primary',
+      ml: 'കോഴിക്കോട് ജില്ലയിലെ വടകരയിൽ സ്ഥിതി ചെയ്യുന്ന ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം ഭക്തിയുടെയും പൈതൃകത്തിന്റെയും പുണ്യസന്നിധിയാണ്. ഇടത്തിൽ തറവാട്ടിലെ ഭക്തയായ അമ്മയുമായി ബന്ധപ്പെട്ട ശിവക്ഷേത്ര ഉത്ഭവവും, കൊടുങ്ങല്ലൂരിൽ നിന്നെത്തിയ ഭഗവതിയുടെ മതമൈത്രി പാരമ്പര്യവും ഈ ക്ഷേത്രത്തെ കേരളത്തിന്റെ സാംസ്കാരിക പൈതൃകത്തിൽ വേറിട്ടതാക്കുന്നു.',
+      en: 'Located in Orkkatteri, Vadakara, Kozhikode (673501), Orkkatteri Sree Shiva Bhagavathi Temple is a revered sanctuary of devotion and heritage. The origin legend of Lord Shiva linked with Idathil Tharavadu and the cherished tradition of Goddess Bhagavathi from Kodungallur give this temple a singular place in Kerala’s living cultural legacy.',
     },
     {
-      path: '/legend',
-      label: { ml: 'ഐതിഹ്യം', en: 'Legend & Heritage' },
-      variant: 'secondary',
-    },
-    {
-      path: '/contact',
-      label: { ml: 'വഴി / ലൊക്കേഷൻ', en: 'Directions / Map' },
-      variant: 'secondary',
+      ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
+      en: 'Thalappoli Mahotsavam celebrated by the entire community beyond caste or creed, the traditional Kachi Mundu offering from Kayakkodi Muslim Tharavadu, the historic Orkkatteri Chantha, and the rare Chomappan Kothu ritual performed by two Komarams define the enduring spirit of this sacred shrine.',
     },
   ],
-  highlightsHeading: {
-    ml: 'ക്ഷേത്ര വിവരങ്ങൾ',
-    en: 'Explore the Temple',
-  },
-  highlightsSubtitle: {
-    ml: 'ക്ഷേത്ര ചരിത്രവും ഉത്സവ വിവരങ്ങളും വഴിപാടുകളും അറിയുന്നതിന് താഴെ കാണുന്ന വിഭാഗങ്ങൾ സന്ദർശിക്കുക.',
-    en: 'Visit each dedicated section for temple heritage, festival details, pooja timings, gallery, and directions.',
-  },
-  directoryCards: [
+  pillars: [
     {
-      path: '/thalappoli-2027',
-      icon: 'Flame',
-      title: {
-        ml: 'താലപ്പൊലി മഹോത്സവം 2027',
-        en: 'Thalappoli Mahotsavam 2027',
+      title: { ml: 'ശിവ-ഭഗവതി ചൈതന്യം', en: 'Shiva & Bhagavathi Sanctum' },
+      detail: {
+        ml: 'ശ്രീ ശിവനും ഭഗവതിയും ഒന്നിച്ച് ആരാധിക്കപ്പെടുന്ന പുണ്യസന്നിധി.',
+        en: 'Dual sacred presence of Lord Shiva and Goddess Bhagavathi.',
       },
-      description: {
-        ml: 'ഓർക്കാട്ടേരി ചന്ത, താലപ്പൊലി ഘോഷയാത്ര, ചോമപ്പൻ കൊത്ത്, പാഞ്ചാരിമേളം എന്നിവയുടെ വിശദാംശങ്ങൾ.',
-        en: 'Highlights of Orkkatteri Chantha, Thalappoli procession, Chomappan Kothu, and Pancharimelam.',
-      },
-      cta: { ml: 'വിവരങ്ങൾ കാണുക', en: 'View Festival' },
     },
     {
-      path: '/legend',
-      icon: 'BookOpen',
-      title: { ml: 'ഐതിഹ്യവും ചരിത്രവും', en: 'Legend & Heritage' },
-      description: {
-        ml: 'ശിവക്ഷേത്ര ഉത്ഭവവും കായക്കൊടി മുസ്ലിം തറവാടുമായുള്ള പവിത്രമായ മതമൈത്രി പാരമ്പര്യവും.',
-        en: 'The origin of the Shiva shrine and the revered harmony tradition with Kayakkodi Muslim Tharavadu.',
+      title: { ml: 'മതസൗഹാർദ്ദ പാരമ്പര്യം', en: 'Enduring Communal Harmony' },
+      detail: {
+        ml: 'കായക്കൊടി മുസ്ലിം തറവാടുമായുള്ള കാലാതീതമായ സാഹോദര്യ ബന്ധം.',
+        en: 'Timeless brotherhood shared with Kayakkodi Muslim Tharavadu.',
       },
-      cta: { ml: 'ഐതിഹ്യം വായിക്കുക', en: 'Read Legend' },
     },
     {
-      path: '/pooja-vazhipadu',
-      icon: 'Clock',
-      title: { ml: 'പൂജകളും വഴിപാടുകളും', en: 'Pooja & Vazhipadu' },
-      description: {
-        ml: 'നിത്യപൂജാ സമയങ്ങളും വഴിപാട് നിരക്കുകളും ക്ഷേത്ര സംഭാവന വിവരങ്ങളും.',
-        en: 'Daily pooja timings, categorized vazhipadu list, and temple donation details.',
+      title: { ml: 'ഓർക്കാട്ടേരി, വടകര', en: 'Orkkatteri, Vadakara' },
+      detail: {
+        ml: 'ഓർക്കാട്ടേരി, വടകര, കേരളം — 673501.',
+        en: 'Orkkatteri, Vadakara, Kerala — 673501.',
       },
-      cta: { ml: 'സമയവിവരം കാണുക', en: 'View Timings' },
-    },
-    {
-      path: '/gallery',
-      icon: 'Images',
-      title: { ml: 'ഫോട്ടോ ഗ്യാലറി', en: 'Photo Gallery' },
-      description: {
-        ml: 'ക്ഷേത്ര സന്നിധി, താലപ്പൊലി, പരമ്പരാഗത ചടങ്ങുകൾ എന്നിവയുടെ ചിത്രങ്ങൾ.',
-        en: 'Moments from the temple premises, Thalappoli celebrations, and traditional rituals.',
-      },
-      cta: { ml: 'ചിത്രങ്ങൾ കാണുക', en: 'Browse Gallery' },
-    },
-    {
-      path: '/contact',
-      icon: 'MapPin',
-      title: { ml: 'ബന്ധപ്പെടുക & വഴി', en: 'Contact & Location' },
-      description: {
-        ml: 'ലൊക്കേഷൻ മാപ്പ്, ദൂര വിവരങ്ങൾ, ക്ഷേത്ര കമ്മിറ്റി ഭാരവാഹികളുടെ ഫോൺ നമ്പറുകൾ.',
-        en: 'Location map, travel distances, and temple committee contact directory.',
-      },
-      cta: { ml: 'വഴി കാണുക', en: 'Get Directions' },
     },
   ],
-  darshanPreview: {
-    heading: { ml: 'ദർശന സമയം', en: 'Darshan Timings' },
-    morningLabel: { ml: 'രാവിലെ', en: 'Morning' },
-    eveningLabel: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-    morningTime: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated soon' },
-    eveningTime: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated soon' },
-    note: {
-      ml: 'കൃത്യമായ നിത്യപൂജാ സമയങ്ങൾ ക്ഷേത്ര കമ്മിറ്റിയുടെ അറിയിപ്പ് പ്രകാരം ഉടൻ പുതുക്കുന്നതാണ്.',
-      en: 'Exact daily pooja timings will be published shortly as confirmed by the temple committee.',
-    },
-  },
-  harmonyBanner: {
-    heading: {
-      ml: 'മതമൈത്രിയുടെ ഉജ്ജ്വല പ്രതീകം',
-      en: 'A Living Heritage of Communal Harmony',
-    },
-    text: {
-      ml: 'കൊടുങ്ങല്ലൂരിൽ നിന്നെത്തിയ ഭഗവതി പുതുക്കുളങ്ങരയിൽ വെച്ച് കായക്കൊടി മുസ്ലിം തറവാട്ടിലെ പാത്തുമ്മയ്ക്ക് ദർശനം നൽകിയ പവിത്ര ഐതിഹ്യം ഇന്നും ഈ നാടിന്റെ മതസൗഹാർദ്ദ ചൈതന്യമായി നിലനിൽക്കുന്നു.',
-      en: 'The revered legend of Bhagavathi granting darshan to Pathumma of Kayakkodi Muslim Tharavadu at Puthukkulangara continues to shine as the guiding spirit of harmony in Orkkatteri.',
-    },
-    cta: { ml: 'പൂർണ്ണ ഐതിഹ്യം വായിക്കുക', en: 'Read Full Legend' },
-  },
 };
 
 // ---------------------------------------------------------------------------
-// 3. THALAPPOLI MAHOTSAVAM 2027 (താലപ്പൊലി മഹോത്സവം 2027)
+// 5. THALAPPOLI MAHOTSAVAM 2027 (FEATURED FESTIVAL EXPERIENCE)
 // ---------------------------------------------------------------------------
 export const festivalData = {
   title: {
     ml: 'താലപ്പൊലി മഹോത്സവം 2027',
     en: 'Thalappoli Mahotsavam 2027',
   },
-  subtitle: {
-    ml: 'വടക്കൻ മലബാറിന്റെ ചരിത്രവും ഭക്തിയും മതമൈത്രിയും സംഗമിക്കുന്ന താലപ്പൊലി മഹോത്സവം',
-    en: 'The Thalappoli Mahotsavam uniting devotion, heritage, and communal harmony in North Malabar',
+  datesMalayalam: '2027 ജനുവരി 26 മുതൽ 31 വരെ',
+  malayalamCalendarDates: 'മകരം 12 മുതൽ 17 വരെ',
+  datesEnglish: 'January 26 – 31, 2027',
+  tagline: {
+    ml: 'ഓർക്കാട്ടേരിയുടെ ആത്മീയ പൈതൃകവും മതസൗഹാർദ്ദവും ആഘോഷിക്കുന്ന മഹോത്സവം.',
+    en: 'The grand festival celebrating Orkkatteri’s spiritual heritage and communal harmony.',
   },
+  posterImage: '/images/thalappoli-poster-2027.jpg',
   bannerImage: '/images/festival-banner.jpg',
 
-  // ★ CONFIRMED FESTIVAL DATE (ISO 8601 format with IST +05:30 offset)
-  // Official poster: 2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 മുതൽ 17 വരെ)
-  targetDate: '2027-01-26T06:00:00+05:30',
-  dateConfirmed: true,
-  posterImage: '/images/thalappoli-poster-2027.jpg',
-  displayDateLabel: {
-    ml: '2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 മുതൽ 17 വരെ)',
-    en: 'January 26 – 31, 2027 (Makaram 12 – 17)',
-  },
-  chanthaDateLabel: {
-    ml: 'ഓർക്കാട്ടേരി ചന്ത: 2027 ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ',
-    en: 'Orkkatteri Chantha: January 26 – February 5, 2027',
-  },
-  programmeHighlights: [
-    { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
-    { ml: 'കൊടിക്കൂറ എഴുന്നള്ളത്ത്', en: 'Kodikkoora Ezhunnallathu' },
-    { ml: 'കൊടിയേറ്റം', en: 'Kodiyettam' },
-    { ml: 'താലപ്പൊലി വരവുകൾ', en: 'Thalappoli Processions' },
-    { ml: 'സാംസ്കാരിക സദസ്സ്', en: 'Cultural Assembly' },
-    { ml: 'പ്രഭാഷണം', en: 'Spiritual Discourse' },
-    { ml: 'കലാപരിപാടികൾ', en: 'Cultural Programmes' },
-    { ml: 'പ്രസാദ ഊട്ട്', en: 'Prasada Oottu' },
-    { ml: 'ആദരവ്', en: 'Felicitation' },
-    { ml: 'സമാപന സദസ്സ്', en: 'Concluding Assembly' },
-  ],
-  countdownNote: {
-    ml: 'ഔദ്യോഗിക തീയതികൾ അനുസരിച്ച് താലപ്പൊലി മഹോത്സവം 2027 ജനുവരി 26 മുതൽ 31 വരെയും, ചന്ത ഫിബ്രവരി 05 വരെയും നടക്കും.',
-    en: 'Per the official festival notice, Thalappoli Mahotsavam runs Jan 26–31, 2027, and Orkkatteri Chantha runs through Feb 5, 2027.',
-  },
+  // IST (+05:30) boundaries for live status calculation (no negative countdowns)
+  startIso: '2027-01-26T00:00:00+05:30',
+  endIso: '2027-01-31T23:59:59+05:30',
 
-  // Official Festival Invitation Message (ഔദ്യോഗിക ക്ഷണക്കത്ത്)
-  invitation: {
-    badge: {
-      ml: 'ഔദ്യോഗിക ക്ഷണക്കത്ത്',
-      en: 'Official Festival Invitation',
+  // 10 Official Festival Highlights
+  highlights: [
+    {
+      id: 'kachimundu',
+      icon: 'Handshake',
+      title: { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
+      note: {
+        ml: 'മതസൗഹാർദ്ദത്തിന്റെ പ്രതീകമായി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള സമർപ്പണം',
+        en: 'Traditional offering from the Muslim Tharavadu symbolizing harmony',
+      },
     },
+    {
+      id: 'kodikkoora',
+      icon: 'Flag',
+      title: { ml: 'കൊടിക്കൂറ എഴുന്നള്ളത്ത്', en: 'Kodikkoora Ezhunnallathu' },
+      note: {
+        ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നുള്ള ഭക്തിനിർഭരമായ കൊടിക്കൂറ വരവ്',
+        en: 'Ceremonial procession of the sacred flag from Edathil Tharavadu',
+      },
+    },
+    {
+      id: 'kodiyettam',
+      icon: 'Sparkles',
+      title: { ml: 'കൊടിയേറ്റം', en: 'Kodiyettam' },
+      note: {
+        ml: 'താലപ്പൊലി മഹോത്സവത്തിന് പൂർവാചാരപ്രകാരമുള്ള ശുഭാരംഭം',
+        en: 'Sacred ceremonial flag hoisting inaugurating the Mahotsavam',
+      },
+    },
+    {
+      id: 'thalappoli-varavu',
+      icon: 'Flame',
+      title: { ml: 'താലപ്പൊലി വരവുകൾ', en: 'Thalappoli Processions' },
+      note: {
+        ml: 'വിളക്കുകളും വാദ്യമേളങ്ങളും ചേർന്ന് ക്ഷേത്രസന്നിധിയിലേക്കുള്ള വരവുകൾ',
+        en: 'Devotional lamp processions arriving at the temple with traditional percussion',
+      },
+    },
+    {
+      id: 'samskarika-sadass',
+      icon: 'Landmark',
+      title: { ml: 'സാംസ്കാരിക സദസ്സ്', en: 'Cultural Assembly' },
+      note: {
+        ml: 'നാടിന്റെ പൈതൃകവും സൗഹാർദ്ദവും പങ്കുവെക്കുന്ന സാംസ്കാരിക സംഗമം',
+        en: 'Community cultural gathering celebrating heritage and unity',
+      },
+    },
+    {
+      id: 'prabhashanam',
+      icon: 'BookOpen',
+      title: { ml: 'പ്രഭാഷണം', en: 'Spiritual Discourse' },
+      note: {
+        ml: 'ആത്മീയവും സാംസ്കാരികവുമായ പ്രഭാഷണങ്ങൾ',
+        en: 'Enlightening spiritual and cultural discourses',
+      },
+    },
+    {
+      id: 'kalaparipadikal',
+      icon: 'Music',
+      title: { ml: 'കലാപരിപാടികൾ', en: 'Cultural Programmes' },
+      note: {
+        ml: 'ഉത്സവരാവുകളെ വർണാഭമാക്കുന്ന വൈവിധ്യമാർന്ന കലാവിരുന്നുകൾ',
+        en: 'Vibrant artistic and cultural performances across festival evenings',
+      },
+    },
+    {
+      id: 'prasada-oottu',
+      icon: 'Utensils',
+      title: { ml: 'പ്രസാദ ഊട്ട്', en: 'Prasada Oottu' },
+      note: {
+        ml: 'ഭക്തജനങ്ങൾക്കായി ഒരുക്കുന്ന പവിത്രമായ പ്രസാദ ഊട്ട്',
+        en: 'Sacred temple meal offered to devotees in fellowship',
+      },
+    },
+    {
+      id: 'aadaravu',
+      icon: 'Award',
+      title: { ml: 'ആദരവ്', en: 'Felicitation' },
+      note: {
+        ml: 'നാടിന്റെയും സമൂഹത്തിന്റെയും പ്രതിഭകളെ ആദരിക്കുന്ന ചടങ്ങ്',
+        en: 'Ceremony honouring distinguished contributors of the community',
+      },
+    },
+    {
+      id: 'samapana-sadass',
+      icon: 'Sun',
+      title: { ml: 'സമാപന സദസ്സ്', en: 'Concluding Assembly' },
+      note: {
+        ml: 'മഹോത്സവത്തിന് മംഗളപൂർവ്വമായ സമാപനം കുറിക്കുന്ന സദസ്സ്',
+        en: 'The formal concluding assembly of Thalappoli Mahotsavam 2027',
+      },
+    },
+  ],
+
+  // Separate Historic Orkkatteri Chantha Feature
+  chantha: {
     title: {
-      ml: 'ഉത്സവാഘോഷ കമ്മിറ്റിയുടെ സ്നേഹപൂർവ്വമായ ക്ഷണം',
-      en: 'Warm Invitation from the Festival Celebration Committee',
+      ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത',
+      en: 'Historic Orkkatteri Chantha',
     },
-    paragraphs: [
-      {
-        ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം 2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 മുതൽ 17 വരെ) പൂർവാചാരപ്രകാരമുള്ള കർമ്മങ്ങളോടെ ഭക്തിനിർഭരമായും ആഘോഷപൂർവമായും നടത്തപ്പെടുകയാണ്. നാടിന്റെ ഐതിഹ്യവും പാരമ്പര്യവും ആചാരാനുഷ്ഠാനങ്ങളും മതസൗഹാർദ്ദവും ഒത്തുചേരുന്ന ഈ മഹോത്സവം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരികവും ആത്മീയവുമായ പൈതൃകത്തിന്റെ ഭാഗമാണ്.',
-        en: 'This year’s Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple will be celebrated with deep devotion and traditional splendour from January 26 to 31, 2027 (Makaram 12 to 17), following time-honoured rituals. Uniting legend, heritage, sacred customs, and communal harmony, this grand festival stands at the heart of Orkkatteri’s cultural and spiritual legacy.',
-      },
-      {
-        ml: 'ജനുവരി 26-ാം തീയതി മകരം 12-ന് രാവിലെ മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണത്തോടെയും വൈകുന്നേരം 3 30ന് എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തോടുകൂടിയും കൊടിയേറ്റത്തോടെയും താലപ്പൊലി മഹോത്സവത്തിന് തുടക്കം കുറിക്കുകയാണ്. കാലങ്ങളായി നമ്മുടെ നാട് കാത്തുസൂക്ഷിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും സാഹോദര്യത്തിന്റെയും പരസ്പര സ്നേഹത്തിന്റെയും ഉത്തമ ഉദാഹരണമാണ് ഈ കാച്ചിമുണ്ട് സമർപ്പണ ചടങ്ങ്. ജാതിമത ഭേദമന്യേ എല്ലാ വിഭാഗം ജനങ്ങളെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന ഈ ഉത്സവം ഒരു ക്ഷേത്രത്തിന്റെ മാത്രം ആഘോഷമല്ല, മറിച്ച് നാടിന്റെ മുഴുവൻ ജനങ്ങളുടെയും സ്വന്തം ആഘോഷമാണ്.',
-        en: 'On January 26 (Makaram 12), the festival begins with the traditional offering of Kachi Mundu from the Muslim Tharavadu in the morning, followed at 3:30 PM by the ceremonial Kodikkoora Ezhunnallathu from Edathil Tharavadu and Kodiyettam (flag hoisting). The Kachi Mundu offering endures as a shining emblem of communal harmony, brotherhood, and mutual love. Bringing together people of all communities beyond caste or creed, this celebration belongs to the entire village of Orkkatteri.',
-      },
-      {
-        ml: 'മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങുകളിലൊന്നായ താലപ്പൊലി വരവുകൾ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ ക്ഷേത്രസന്നിധിയിലേക്ക് എത്തിച്ചേരുന്നത് ഉത്സവത്തിന് പ്രത്യേക ചാരുതയും പകിട്ടും പകരുന്നതാണ്. താലപ്പൊലി വരവുകളും വാദ്യമേളങ്ങളും ക്ഷേത്രാചാരങ്ങളും ഭക്തജനങ്ങളുടെ പങ്കാളിത്തവും ചേർന്ന് മഹോത്സവത്തെ കൂടുതൽ വർണാഭമാക്കുന്നു. മഹോത്സവത്തോടനുബന്ധിച്ച് വിവിധ കലാപരിപാടികൾ, സാംസ്കാരിക സദസ്സ്, പ്രഭാഷണങ്ങൾ, പ്രസാദ ഊട്ട് തുടങ്ങി വൈവിധ്യമാർന്ന പരിപാടികളും സംഘടിപ്പിക്കുന്നതാണ്.',
-        en: 'One of the festival’s defining highlights, the devotional Thalappoli processions arriving at the temple premises accompanied by resonant percussion and sacred rites, lends extraordinary grace and vibrancy to the celebration. Alongside the rituals, diverse cultural programmes, a cultural assembly, spiritual discourses, and Prasada Oottu will also be organised.',
-      },
-      {
-        ml: 'ഭക്തിയുടെയും ആഘോഷത്തിന്റെയും സാംസ്കാരിക പൈതൃകത്തിന്റെയും സംഗമമായി മാറുന്ന ഈ മഹോത്സവം നാടിന്റെ ഉത്സവമായി മാറ്റാൻ ഓരോ നാട്ടുകാരന്റെയും പങ്കാളിത്തവും സഹകരണവും അനിവാര്യമാണ്. നമ്മുടെ നാടിന്റെ മതസൗഹാർദ്ദവും ഐക്യവും കൂടുതൽ ശക്തിപ്പെടുത്തിക്കൊണ്ട് ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം എല്ലാവരുടെയും കൂട്ടായ്മയുടെയും സഹകരണത്തിന്റെയും ആഘോഷമായി മാറ്റാം. എല്ലാ ഭക്തജനങ്ങളെയും നാട്ടുകാരെയും ക്ഷേത്രസന്നിധിയിലേക്ക് ഹൃദയപൂർവം ക്ഷണിക്കുന്നതോടൊപ്പം ഉത്സവത്തിന്റെ തുടക്കം മുതൽ സമാപനം വരെ എല്ലാ ദിവസങ്ങളിലും എല്ലാ പരിപാടികളിലും സജീവമായി പങ്കെടുത്ത് ഈ മഹോത്സവം വിജയിപ്പിക്കണമെന്നും ഏവരുടെയും നിറഞ്ഞ സാന്നിധ്യവും ആത്മാർത്ഥമായ സഹകരണവും ഉണ്ടാകണമെന്നും സ്നേഹപൂർവം അഭ്യർത്ഥിക്കുന്നു.',
-        en: 'The active participation and goodwill of every member of our community is essential to making this confluence of devotion, celebration, and heritage a true festival of the land. Strengthening our cherished harmony and unity, we cordially invite all devotees and neighbours to join every day and every programme from beginning to end, blessing Thalappoli Mahotsavam 2027 with your gracious presence and heartfelt cooperation.',
-      },
-    ],
-    signOff: {
-      ml: 'ഉത്സവാഘോഷ കമ്മിറ്റിക്ക് വേണ്ടി',
-      en: 'For the Festival Celebration Committee',
+    datesMalayalam: '2027 ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ',
+    datesEnglish: 'January 26 – February 5, 2027',
+    image: '/images/chantha-heritage.jpg',
+    description: {
+      ml: 'താലപ്പൊലി മഹോത്സവത്തോടനുബന്ധിച്ച് നടക്കുന്ന ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും കന്നുകാലിച്ചന്തയും വടക്കൻ കേരളത്തിന്റെ കാർഷിക-വ്യാപാര ചരിത്രത്തിലെ ശ്രദ്ധേയമായ അധ്യായമാണ്. ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ നീണ്ടുനിൽക്കുന്ന ഈ ചന്ത വിവിധ ദേശങ്ങളിൽ നിന്നുള്ള കർഷകരെയും കച്ചവടക്കാരെയും നാട്ടുകാരെയും ഒന്നിപ്പിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും പാരമ്പര്യത്തിന്റെയും കൂട്ടായ്മയാണ്.',
+      en: 'Held alongside Thalappoli Mahotsavam from January 26 to February 5, 2027, the historic Orkkatteri Chantha and its renowned cattle market (Kannukali Chantha) form a living chapter of North Kerala’s agrarian and cultural heritage—bringing farmers, traders, and families together in brotherhood and enduring tradition.',
     },
-    committeeHeading: {
-      ml: 'ഉത്സവാഘോഷ കമ്മിറ്റി ഭാരവാഹികൾ',
-      en: 'Festival Celebration Committee',
+  },
+
+  // Opening Day Timeline (January 26, 2027 / മകരം 12) — ONLY CONFIRMED DETAILS
+  openingDay: {
+    heading: {
+      ml: 'ഉത്സവാരംഭ ദിനം — 2027 ജനുവരി 26',
+      en: 'Festival Opening Day — January 26, 2027',
     },
-    committee: [
+    malayalamDate: 'മകരം 12',
+    milestones: [
       {
-        id: 'fest-chairman',
-        name: { ml: 'ടി. എൻ. കെ. പ്രഭാകരൻ', en: 'T. N. K. Prabhakaran' },
-        role: { ml: 'ചെയർമാൻ', en: 'Chairman' },
+        id: 'morning-kachimundu',
+        time: { ml: 'രാവിലെ', en: 'Morning' },
+        title: { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
+        description: {
+          ml: 'മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണം.',
+          en: 'Traditional Kachi Mundu offering brought from the Muslim Tharavadu.',
+        },
       },
       {
-        id: 'fest-secretary',
-        name: { ml: 'സി. കെ. രാജീവൻ', en: 'C. K. Rajeevan' },
-        role: { ml: 'ജനറൽ സെക്രട്ടറി', en: 'General Secretary' },
-      },
-      {
-        id: 'fest-treasurer',
-        name: { ml: 'ഒ. കെ. നന്ദകുമാർ', en: 'O. K. Nandakumar' },
-        role: { ml: 'ട്രഷറർ', en: 'Treasurer' },
+        id: 'afternoon-kodiyettam',
+        time: { ml: 'വൈകിട്ട് 3:30', en: '3:30 PM' },
+        title: {
+          ml: 'കൊടിക്കൂറ എഴുന്നള്ളത്തും കൊടിയേറ്റവും',
+          en: 'Kodikkoora Ezhunnallathu & Kodiyettam',
+        },
+        description: {
+          ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തും കൊടിയേറ്റവും.',
+          en: 'Ceremonial Kodikkoora procession from Edathil Tharavadu followed by Kodiyettam.',
+        },
       },
     ],
   },
 
-  // Signature Attractions
-  attractionsHeading: {
-    ml: 'പ്രധാന ആകർഷണങ്ങളും ചടങ്ങുകളും',
-    en: 'Signature Attractions & Rituals',
+  // Six-Day Festival Programme Selector
+  // IMPORTANT: Only January 26 opening details are confirmed.
+  // January 27–31 strictly display "പരിപാടി വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്."
+  programmePendingText: {
+    ml: 'പരിപാടി വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+    en: 'Programme details will be updated soon.',
   },
-  attractions: [
+  days: [
     {
-      id: 'orkkatteri-chantha',
-      title: {
-        ml: 'ഓർക്കാട്ടേരി ചന്ത',
-        en: 'Orkkatteri Chantha',
-      },
-      tag: {
-        ml: 'ചരിത്രപ്രസിദ്ധമായ കന്നുകാലിച്ചന്ത',
-        en: 'Historic Cattle Fair & Market',
-      },
-      image: '/images/chantha-heritage.jpg',
-      description: {
-        ml: '2027 ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ നടക്കുന്ന ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത വടക്കൻ കേരളത്തിലെ ഏറ്റവും ശ്രദ്ധേയമായ കാർഷിക-വ്യാപാര സംഗമങ്ങളിൽ ഒന്നാണ്. നാനാദേശത്തു നിന്നുമെത്തുന്ന കച്ചവടക്കാരും കർഷകരും ഭക്തരും ഒരുമിക്കുന്ന ഈ ചന്ത നൂറ്റാണ്ടുകളായി മതസൗഹാർദ്ദത്തിന്റെയും നാട്ടുപാരമ്പര്യത്തിന്റെയും അടയാളമായി നിലകൊള്ളുന്നു.',
-        en: 'Held from January 26 to February 5, 2027, the historic Orkkatteri Chantha is one of North Kerala’s most celebrated traditional cattle fairs and markets. Drawing farmers, traders, and devotees from across regions, it stands as a centuries-old emblem of rural commerce and communal brotherhood.',
-      },
-    },
-    {
-      id: 'thalappoli-ghoshayathra',
-      title: {
-        ml: 'താലപ്പൊലി ഘോഷയാത്ര',
-        en: 'Thalappoli Procession',
-      },
-      tag: {
-        ml: 'മംഗല്യത്തിന്റെയും ഭക്തിയുടെയും പ്രതീകം',
-        en: 'Sacred Lamp Procession',
-      },
-      image: '/images/thalappoli-1.jpg',
-      description: {
-        ml: 'വിളക്കുകളും പൂക്കളും അലങ്കരിച്ച താലങ്ങളുമായി ഭക്തജനങ്ങൾ അണിനിരക്കുന്ന ഭക്തിനിർഭരമായ താലപ്പൊലി ഘോഷയാത്രയാണ് മഹോത്സവത്തിന്റെ ഹൃദയം. വാദ്യമേളങ്ങളുടെ അകമ്പടിയോടെയുള്ള ഈ വരവേൽപ്പ് ക്ഷേത്ര പരിസരത്തെ മുഴുവൻ പ്രകാശപൂരിതമാക്കുന്നു.',
-        en: 'Devotees bearing brass thalams adorned with flickering oil lamps, jasmine, and traditional offerings form the glowing heart of the Mahotsavam. Accompanied by resonant temple percussion, the procession fills the temple grounds with sacred radiance.',
-      },
-    },
-    {
-      id: 'chomappan-kothu',
-      title: {
-        ml: 'ചോമപ്പൻ കൊത്ത്',
-        en: 'Chomappan Kothu',
-      },
-      tag: {
-        ml: 'രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വ ചടങ്ങ്',
-        en: 'Rare Ritual by Two Komarams',
-      },
-      image: '/images/chomappan-kothu.jpg',
-      description: {
-        ml: 'ഓർക്കാട്ടേരി ശിവ ഭഗവതി ക്ഷേത്രോത്സവത്തിന്റെ ഏറ്റവും സവിശേഷവും അപൂർവ്വവുമായ ആചാരമാണ് ചോമപ്പൻ കൊത്ത്. രണ്ട് കോമരങ്ങൾ (വെളിച്ചപ്പാടുകൾ) പരസ്പരം ചേർന്നാടുന്ന ഈ അനുഷ്ഠാന ചടങ്ങ് ദർശിക്കാൻ വിദൂര ദേശങ്ങളിൽ നിന്ന് പോലും ആയിരക്കണക്കിന് ഭക്തജനങ്ങൾ എത്തിച്ചേരാറുണ്ട്.',
-        en: 'Chomappan Kothu is the most distinctive and rare sacred ritual unique to Orkkatteri’s festival. Performed in solemn synchronization by two Komarams (oracles), this deeply revered rite draws devotees from far and wide.',
-      },
-    },
-    {
-      id: 'pancharimelam',
-      title: {
-        ml: 'പാഞ്ചാരിമേളം',
-        en: 'Pancharimelam',
-      },
-      tag: {
-        ml: 'പാരമ്പര്യ വാദ്യമേള വിസ്മയം',
-        en: 'Classical Temple Percussion',
-      },
-      image: '/images/pancharimelam.jpg',
-      description: {
-        ml: 'ചെണ്ട, ഇലത്താളം, കൊമ്പ്, കുഴൽ എന്നിവ സമന്വയിച്ച് ഉത്സവപ്പറമ്പിനെ ആവേശഭരിതമാക്കുന്ന പാഞ്ചാരിമേളം താലപ്പൊലി മഹോത്സവത്തിന് ഗാംഭീര്യമേറ്റുന്നു.',
-        en: 'A majestic ensemble of chenda, ilathalam, kombu, and kuzhal elevates the festival atmosphere with layered rhythmic grandeur throughout the celebration.',
-      },
-    },
-  ],
-
-  // Day-by-Day Schedule (January 26 – 31, 2027 / Makaram 12 – 17)
-  // ★ Replace event times below when the full day-by-day notice is released.
-  scheduleHeading: {
-    ml: 'ദിവസേനയുള്ള പരിപാടി വിവരങ്ങൾ (ജനുവരി 26 – 31)',
-    en: 'Day-by-Day Schedule (Jan 26 – 31, 2027)',
-  },
-  scheduleSubtitle: {
-    ml: 'മകരം 12 മുതൽ 17 വരെ (2027 ജനുവരി 26 – 31) നടക്കുന്ന ഉത്സവ ദിവസങ്ങൾ. ഓർക്കാട്ടേരി ചന്ത ഫിബ്രവരി 05 വരെ തുടരും. ഓരോ ദിവസത്തെയും കൃത്യമായ സമയക്രമം ഉടൻ ചേർക്കുന്നതാണ്.',
-    en: 'Festival days from Makaram 12 to 17 (January 26 – 31, 2027). Orkkatteri Chantha continues through February 5, 2027. Exact daily timings will be updated once printed.',
-  },
-  scheduleDays: [
-    {
-      dayLabel: { ml: 'ഒന്നാം ദിവസം', en: 'Day 1' },
-      datePlaceholder: { ml: 'ജനുവരി 26 • മകരം 12', en: 'Jan 26 • Makaram 12' },
-      title: {
-        ml: 'കാച്ചിമുണ്ട് സമർപ്പണവും കൊടിയേറ്റവും',
-        en: 'Kachi Mundu Offering & Kodiyettam',
-      },
+      id: 'day-1',
+      dayNumber: 1,
+      gregorian: { ml: 'ജനുവരി 26', en: 'January 26' },
+      malayalamMonth: { ml: 'മകരം 12', en: 'Makaram 12' },
+      confirmed: true,
       events: [
         {
           time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണം',
-            en: 'Traditional Kachi Mundu offering from the Muslim Tharavadu',
+          description: {
+            ml: 'മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണം.',
+            en: 'Traditional Kachi Mundu offering from the Muslim Tharavadu.',
           },
         },
         {
           time: { ml: 'വൈകിട്ട് 3:30', en: '3:30 PM' },
-          name: {
-            ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തും കൊടിയേറ്റവും',
-            en: 'Kodikkoora Ezhunnallathu from Edathil Tharavadu followed by Kodiyettam',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'ഓർക്കാട്ടേരി ചന്ത ആരംഭം (ഫിബ്രവരി 05 വരെ) & സാംസ്കാരിക സദസ്സ്',
-            en: 'Orkkatteri Chantha opens (until Feb 5) & Cultural Assembly',
+          description: {
+            ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തും കൊടിയേറ്റവും.',
+            en: 'Kodikkoora Ezhunnallathu from Edathil Tharavadu and Kodiyettam.',
           },
         },
       ],
     },
     {
-      dayLabel: { ml: 'രണ്ടാം ദിവസം', en: 'Day 2' },
-      datePlaceholder: { ml: 'ജനുവരി 27 • മകരം 13', en: 'Jan 27 • Makaram 13' },
-      title: {
-        ml: 'പ്രഭാഷണവും കലാപരിപാടികളും',
-        en: 'Spiritual Discourse & Cultural Programmes',
-      },
-      events: [
-        {
-          time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'നിത്യപൂജകൾ & വിശേഷാൽ വഴിപാടുകൾ (സമയം ഉടൻ ചേർക്കും)',
-            en: 'Daily poojas & special offerings (time to be updated)',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'പ്രഭാഷണം — വിഷയവും സമയവും ഉടൻ ചേർക്കും',
-            en: 'Spiritual discourse — details to be updated',
-          },
-        },
-        {
-          time: { ml: 'രാത്രി', en: 'Night' },
-          name: {
-            ml: 'കലാപരിപാടികൾ — ഉടൻ പ്രഖ്യാപിക്കും',
-            en: 'Cultural & stage programmes — to be announced',
-          },
-        },
-      ],
+      id: 'day-2',
+      dayNumber: 2,
+      gregorian: { ml: 'ജനുവരി 27', en: 'January 27' },
+      malayalamMonth: { ml: 'മകരം 13', en: 'Makaram 13' },
+      confirmed: false,
+      events: [],
     },
     {
-      dayLabel: { ml: 'മൂന്നാം ദിവസം', en: 'Day 3' },
-      datePlaceholder: { ml: 'ജനുവരി 28 • മകരം 14', en: 'Jan 28 • Makaram 14' },
-      title: {
-        ml: 'ആദരവും ഉത്സവ ചടങ്ങുകളും',
-        en: 'Felicitation Ceremony & Rituals',
-      },
-      events: [
-        {
-          time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'വിശേഷാൽ പൂജകളും ഓർക്കാട്ടേരി ചന്തയും',
-            en: 'Special poojas & Orkkatteri Chantha',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'ആദരവ് & സാംസ്കാരിക പരിപാടികൾ (സമയം ഉടൻ ചേർക്കും)',
-            en: 'Felicitation ceremony & cultural events (to be updated)',
-          },
-        },
-        {
-          time: { ml: 'രാത്രി', en: 'Night' },
-          name: {
-            ml: 'വിശേഷാൽ കലാപരിപാടികളും അനുഷ്ഠാന ചടങ്ങുകളും (വിവരങ്ങൾ ഉടൻ ചേർക്കും)',
-            en: 'Special cultural programmes & night rituals (details to follow)',
-          },
-        },
-      ],
+      id: 'day-3',
+      dayNumber: 3,
+      gregorian: { ml: 'ജനുവരി 28', en: 'January 28' },
+      malayalamMonth: { ml: 'മകരം 14', en: 'Makaram 14' },
+      confirmed: false,
+      events: [],
     },
     {
-      dayLabel: { ml: 'നാലാം ദിവസം', en: 'Day 4' },
-      datePlaceholder: { ml: 'ജനുവരി 29 • മകരം 15', en: 'Jan 29 • Makaram 15' },
-      title: {
-        ml: 'സാംസ്കാരിക പരിപാടികളും വാദ്യമേളങ്ങളും',
-        en: 'Cultural Fest & Temple Percussion',
-      },
-      events: [
-        {
-          time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'ക്ഷേത്ര പൂജകളും ഓർക്കാട്ടേരി ചന്തയും',
-            en: 'Morning poojas & Orkkatteri Chantha',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'പാഞ്ചാരിമേളം / വാദ്യമേളങ്ങൾ — സമയം ഉടൻ ചേർക്കും',
-            en: 'Pancharimelam / percussion — time to be announced',
-          },
-        },
-        {
-          time: { ml: 'രാത്രി', en: 'Night' },
-          name: {
-            ml: 'കലാപരിപാടികൾ — കൃത്യമായ വിവരം ഉടൻ ചേർക്കും',
-            en: 'Evening art & cultural programmes — to be updated',
-          },
-        },
-      ],
+      id: 'day-4',
+      dayNumber: 4,
+      gregorian: { ml: 'ജനുവരി 29', en: 'January 29' },
+      malayalamMonth: { ml: 'മകരം 15', en: 'Makaram 15' },
+      confirmed: false,
+      events: [],
     },
     {
-      dayLabel: { ml: 'അഞ്ചാം ദിവസം', en: 'Day 5' },
-      datePlaceholder: { ml: 'ജനുവരി 30 • മകരം 16', en: 'Jan 30 • Makaram 16' },
-      title: {
-        ml: 'താലപ്പൊലി വരവുകളും വാദ്യമേളങ്ങളും',
-        en: 'Thalappoli Processions & Temple Percussion',
-      },
-      events: [
-        {
-          time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'വിശേഷാൽ പൂജകളും പ്രസാദ ഊട്ടും (സമയക്രമം ഉടൻ ചേർക്കും)',
-            en: 'Special poojas & Prasada Oottu (time to be updated)',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'താലപ്പൊലി വരവുകളും പാഞ്ചാരിമേളവും',
-            en: 'Grand Thalappoli Processions & Pancharimelam',
-          },
-        },
-        {
-          time: { ml: 'രാത്രി', en: 'Night' },
-          name: {
-            ml: 'പ്രധാന അനുഷ്ഠാന ചടങ്ങുകളും കലാപരിപാടികളും',
-            en: 'Main night rituals & cultural programmes',
-          },
-        },
-      ],
+      id: 'day-5',
+      dayNumber: 5,
+      gregorian: { ml: 'ജനുവരി 30', en: 'January 30' },
+      malayalamMonth: { ml: 'മകരം 16', en: 'Makaram 16' },
+      confirmed: false,
+      events: [],
     },
     {
-      dayLabel: { ml: 'ആറാം ദിവസം', en: 'Day 6' },
-      datePlaceholder: { ml: 'ജനുവരി 31 • മകരം 17', en: 'Jan 31 • Makaram 17' },
-      title: {
-        ml: 'ചോമപ്പൻ കൊത്തും സമാപന സദസ്സും',
-        en: 'Chomappan Kothu & Concluding Assembly',
-      },
-      events: [
-        {
-          time: { ml: 'രാവിലെ', en: 'Morning' },
-          name: {
-            ml: 'ചോമപ്പൻ കൊത്ത് — സമയവിവരം ഉടൻ ചേർക്കുന്നതാണ്',
-            en: 'Chomappan Kothu — exact timing to be announced',
-          },
-        },
-        {
-          time: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-          name: {
-            ml: 'സമാപന സദസ്സ് & മംഗള ദീപാരാധന',
-            en: 'Concluding Assembly (Samapana Sadass) & Deeparadhana',
-          },
-        },
-        {
-          time: { ml: 'തുടർദിവസങ്ങൾ', en: 'Note' },
-          name: {
-            ml: 'ഓർക്കാട്ടേരി ചന്ത ഫിബ്രവരി 05 വരെ തുടരുന്നതാണ്',
-            en: 'Orkkatteri Chantha continues through February 5, 2027',
-          },
-        },
-      ],
+      id: 'day-6',
+      dayNumber: 6,
+      gregorian: { ml: 'ജനുവരി 31', en: 'January 31' },
+      malayalamMonth: { ml: 'മകരം 17', en: 'Makaram 17' },
+      confirmed: false,
+      events: [],
     },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// 4. LEGEND & HERITAGE (ഐതിഹ്യം)
+// 6. TEMPLE HISTORY & LEGEND (ഐതിഹ്യം)
 // ---------------------------------------------------------------------------
 export const legendData = {
   heading: {
-    ml: 'ഐതിഹ്യവും ചരിത്രവും',
-    en: 'Legend & Sacred Heritage',
+    ml: 'ഐതിഹ്യം',
+    en: 'Temple History & Legend',
   },
   subtitle: {
-    ml: 'നൂറ്റാണ്ടുകളായി ഓർക്കാട്ടേരിയുടെ മനസ്സിൽ ജീവിക്കുന്ന ശിവഭക്തിയുടെയും മതസൗഹാർദ്ദത്തിന്റെയും പവിത്ര കഥകൾ.',
-    en: 'The enduring stories of Shiva devotion and communal harmony cherished by Orkkatteri for generations.',
+    ml: 'തലമുറകളിലൂടെ കൈമാറി വന്ന ഓർക്കാട്ടേരിയുടെ ഭക്തിയുടെയും മതമൈത്രിയുടെയും പവിത്ര ചരിത്രം.',
+    en: 'Sacred traditions of devotion, revelation, and communal unity passed across generations of Orkkatteri.',
   },
-  chapters: [
+  accounts: [
     {
       id: 'shiva-origin',
-      stepLabel: { ml: 'അധ്യായം ഒന്ന്', en: 'Chapter I' },
       title: {
         ml: 'ശിവക്ഷേത്ര ഉത്ഭവം',
         en: 'Origin of the Shiva Shrine',
@@ -587,40 +398,34 @@ export const legendData = {
       paragraphs: [
         {
           ml: 'പണ്ട് ഇടത്തിൽ തറവാട്ടിലെ ശിവഭക്തയായ ഒരു അമ്മ കൂവ കിളച്ചപ്പോൾ ഒരു കല്ല് കണ്ടതായും, തുമ്പ തട്ടിയ ആ കല്ലിൽ നിന്ന് രക്തം പ്രവഹിച്ചതായുമാണ് ഐതിഹ്യം.',
-          en: 'According to revered local legend, long ago a devout Shiva-worshipping mother from the Idathil Tharavadu struck a stone while digging for arrowroot (koova), and sacred blood began to flow from the spot where her spade touched it.',
+          en: 'According to revered oral tradition, long ago a devout Shiva-worshipping mother from the Idathil Tharavadu discovered a stone while digging for arrowroot (koova), and sacred blood flowed from the spot where her tool struck it.',
         },
         {
-          ml: 'ഭഗവാൻ ശിവന്റെ സാന്നിധ്യം തിരിച്ചറിഞ്ഞ നാട്ടുകാരും തറവാട്ടുകാരും അവിടെ ഭക്തിപൂർവ്വം ആരാധന ആരംഭിച്ചു. കാലക്രമത്തിൽ ആ പുണ്യസ്ഥലം ഇന്ന് അറിയപ്പെടുന്ന ഓർക്കാട്ടേരി ശിവ ഭഗവതി ക്ഷേത്രത്തിന്റെ ആത്മീയ കേന്ദ്രമായി വളർന്നു.',
-          en: 'Recognizing the divine presence of Lord Shiva, the family and local community consecrated the site with deep devotion. Over time, this sacred spot blossomed into the spiritual heart of Orkkatteri Shiva Bhagavathi Temple.',
+          ml: 'ദിവ്യസാന്നിധ്യം തിരിച്ചറിഞ്ഞ തറവാട്ടുകാരും നാട്ടുകാരും ഭക്തിപൂർവ്വം അവിടെ ആരാധന ആരംഭിക്കുകയും, ആ പുണ്യഭൂമി ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിന്റെ ആത്മീയ കേന്ദ്രമായി പരിണമിക്കുകയും ചെയ്തു.',
+          en: 'Recognizing the divine presence of Lord Shiva, the family and community began worshipping at that sacred spot, laying the spiritual foundation of Orkkatteri Sree Shiva Bhagavathi Temple.',
         },
       ],
     },
     {
       id: 'bhagavathi-harmony',
-      stepLabel: { ml: 'അധ്യായം രണ്ട്', en: 'Chapter II' },
       title: {
         ml: 'ഭഗവതിയും മതമൈത്രിയും',
-        en: 'Bhagavathi & Communal Harmony',
+        en: 'Bhagavathi and Communal Harmony',
       },
       image: '/images/vilakku-evening.jpg',
       paragraphs: [
         {
           ml: 'കൊടുങ്ങല്ലൂരിൽ നിന്നെത്തിയ ഭഗവതി പുതുക്കുളങ്ങരയിൽ വെച്ച് കായക്കൊടി മുസ്ലിം തറവാട്ടിലെ പാത്തുമ്മയ്ക്ക് ദർശനം നൽകിയെന്നും, ഇതിന്റെ സ്മരണയ്ക്കായി പള്ളി നിർമ്മിക്കാൻ സ്ഥലം നൽകിയെന്നും ഐതിഹ്യമുണ്ട്.',
-          en: 'Tradition holds that Bhagavathi, arriving from Kodungallur, appeared in a divine vision to Pathumma of the Kayakkodi Muslim Tharavadu at Puthukkulangara. In honored remembrance of this sacred encounter, land was gifted for building a mosque.',
+          en: 'Legend recounts that Goddess Bhagavathi, arriving from Kodungallur, granted a divine vision to Pathumma of the Kayakkodi Muslim Tharavadu at Puthukkulangara, and in sacred remembrance of this blessing, land was gifted to build a mosque.',
         },
         {
-          ml: 'ഇന്നും ഉത്സവകാലത്ത് ഭഗവതിക്ക് ചാർത്താനുള്ള പട്ടും കാച്ചി മുണ്ടും കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നാണ് കൊണ്ടുവരുന്നത്. മതങ്ങൾക്കപ്പുറം മനുഷ്യസ്നേഹത്തിന്റെയും പരസ്പര ബഹുമാനത്തിന്റെയും ഉജ്ജ്വല ഉദാഹരണമാണ് ഈ പവിത്ര പാരമ്പര്യം.',
-          en: 'To this very day, during the annual festival, the ceremonial silk (pattu) and traditional kachi mundu offered to Bhagavathi are brought from the Kayakkodi Muslim Tharavadu—a living testimony to mutual respect and brotherhood beyond religious boundaries.',
+          ml: 'ഇന്നും ഉത്സവകാലത്ത് ഭഗവതിക്ക് ചാർത്താനുള്ള പട്ടും കാച്ചി മുണ്ടും കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നാണ് കൊണ്ടുവരുന്നത്.',
+          en: 'To this very day, during the festival season, the ceremonial silk (pattu) and kachi mundu offered to Goddess Bhagavathi are brought from the Kayakkodi Muslim Tharavadu—preserving an inspiring legacy of mutual respect and faith.',
         },
       ],
-      highlightQuote: {
-        ml: '“ഇന്നും ഉത്സവകാലത്ത് ഭഗവതിക്ക് ചാർത്താനുള്ള പട്ടും കാച്ചി മുണ്ടും കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നാണ് കൊണ്ടുവരുന്നത്.”',
-        en: '“Even today, the ceremonial pattu and kachi mundu offered to the Goddess during the festival are brought from Kayakkodi Muslim Tharavadu.”',
-      },
     },
     {
-      id: 'chantha-and-chomappan',
-      stepLabel: { ml: 'അധ്യായം മൂന്ന്', en: 'Chapter III' },
+      id: 'chantha-thalappoli',
       title: {
         ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും താലപ്പൊലിയും',
         en: 'Historic Orkkatteri Chantha & Thalappoli',
@@ -628,12 +433,12 @@ export const legendData = {
       image: '/images/chantha-heritage.jpg',
       paragraphs: [
         {
-          ml: 'ഓർക്കാട്ടേരി താലപ്പൊലി മഹോത്സവവും ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും കേവലം ഉത്സവച്ചടങ്ങുകൾ മാത്രമല്ല; ജാതിമതഭേദമന്യേ നാടൊന്നാകെ ഒന്നിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും സാംസ്കാരിക ഐക്യത്തിന്റെയും മഹോത്സവമാണ്.',
-          en: 'The Orkkatteri Thalappoli Mahotsavam and the historic Orkkatteri Chantha are far more than ceremonial gatherings; they represent a cherished festival of communal unity where the entire region comes together regardless of caste or creed.',
+          ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും കന്നുകാലിച്ചന്തയും, താലപ്പൊലി മഹോത്സവവും ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക പൈതൃകത്തിന്റെ അവിഭാജ്യ ഘടകങ്ങളാണ്. മതസൗഹാർദ്ദവും നാടിന്റെ പാരമ്പര്യവും കൂട്ടായ്മയും ഒത്തുചേരുന്ന ഈ കാലം പ്രദേശത്തിന്റെയാകെ ഉത്സവമായി മാറുന്നു.',
+          en: 'The historic Orkkatteri Chantha, its traditional cattle market (Kannukali Chantha), and Thalappoli Mahotsavam stand at the heart of Orkkatteri’s cultural identity—uniting communal harmony, local heritage, and shared fellowship across the entire region.',
         },
         {
-          ml: 'പാരമ്പര്യ വാദ്യമേളങ്ങളും രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വമായ ചോമപ്പൻ കൊത്തും ഈ ക്ഷേത്രോത്സവത്തിന് വടക്കൻ കേരളത്തിന്റെ സാംസ്കാരിക ഭൂപടത്തിൽ തനതായ സ്ഥാനം നൽകുന്നു.',
-          en: 'Coupled with traditional temple percussion and the rare Chomappan Kothu performed by two Komarams, the festival occupies a unique and timeless place in the cultural heritage of North Kerala.',
+          ml: 'ഈ ഉത്സവത്തിലെ ഏറ്റവും അപൂർവ്വവും ശ്രദ്ധേയവുമായ ചടങ്ങുകളിലൊന്നാണ് രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്ത്. പാരമ്പര്യവും ഭക്തിയും സമന്വയിക്കുന്ന ഈ ആചാരം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക തനിമയ്ക്ക് വേറിട്ട മുഖം നൽകുന്നു.',
+          en: 'Among the festival’s most distinctive traditions is Chomappan Kothu, an extraordinary sacred ritual performed together by two Komarams, giving Orkkatteri’s festival an unmistakable heritage identity.',
         },
       ],
     },
@@ -641,223 +446,156 @@ export const legendData = {
 };
 
 // ---------------------------------------------------------------------------
-// 5. POOJA TIMINGS, VAZHIPADU & DONATIONS (പൂജകളും വഴിപാടുകളും)
+// 7. CHOMAPPAN KOTHU — SPECIAL FEATURE
 // ---------------------------------------------------------------------------
-export const poojaData = {
+export const chomappanKothuData = {
+  title: {
+    ml: 'ചോമപ്പൻ കൊത്ത്',
+    en: 'Chomappan Kothu',
+  },
+  headline: {
+    ml: 'രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വവും ചരിത്രപരവുമായ ചടങ്ങ്.',
+    en: 'A rare and historic sacred ritual performed together by two Komarams.',
+  },
+  description: {
+    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ താലപ്പൊലി മഹോത്സവത്തിന്റെ സവിശേഷതകളിൽ പ്രധാനപ്പെട്ട ഒന്നാണ് ചോമപ്പൻ കൊത്ത്. രണ്ട് കോമരങ്ങൾ ഒന്നിച്ച് അണിനിരന്ന് അനുഷ്ഠിക്കുന്ന ഈ അപൂർവ്വ പാരമ്പര്യ ചടങ്ങ് ഭക്തിയുടെയും നാട്ടുപൈതൃകത്തിന്റെയും അതുല്യമായ സാക്ഷ്യമാണ്.',
+    en: 'Chomappan Kothu is one of the defining spiritual highlights of Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple. Performed in synchronized sacred presence by two Komarams, this rare ceremonial tradition preserves a cherished legacy unique to the land.',
+  },
+  // Set authenticPhoto to a verified photograph path once provided by the temple committee
+  authenticPhoto: null,
+  photoPendingNote: {
+    ml: 'ചോമപ്പൻ കൊത്തിന്റെ ഔദ്യോഗിക ചിത്രങ്ങൾ ലഭ്യമാകുന്ന മുറയ്ക്ക് ഇവിടെ ചേർക്കുന്നതാണ്.',
+    en: 'Authentic archival photographs of Chomappan Kothu will be featured here once provided.',
+  },
+};
+
+// ---------------------------------------------------------------------------
+// 8. RELIGIOUS & CULTURAL HARMONY SECTION
+// ---------------------------------------------------------------------------
+export const harmonyData = {
   heading: {
-    ml: 'പൂജകളും വഴിപാടുകളും',
-    en: 'Pooja Timings & Vazhipadu',
+    ml: 'മതസൗഹാർദ്ദത്തിന്റെ പുണ്യപാരമ്പര്യം',
+    en: 'Sacred Tradition of Religious & Cultural Harmony',
   },
-  subtitle: {
-    ml: 'നിത്യപൂജാ സമയങ്ങളും പ്രധാന വഴിപാടുകളും ക്ഷേത്ര സംഭാവന വിവരങ്ങളും.',
-    en: 'Daily pooja schedule, categorized vazhipadu offerings, and temple donation details.',
+  quote: {
+    ml: '“ജാതിമത ഭേദമന്യേ എല്ലാവരെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന പാരമ്പര്യം.”',
+    en: '“A timeless tradition weaving everyone together in bonds of unity beyond caste or creed.”',
   },
-
-  // Set `timingsPublished: true` once you fill in real times below
-  timingsPublished: false,
-  placeholderNotice: {
-    ml: 'പൂജാ സമയങ്ങൾ: ഉടൻ ചേർക്കുന്നതാണ് / Timings will be updated soon',
-    en: 'Pooja Timings: To be updated soon / ഉടൻ ചേർക്കുന്നതാണ്',
-  },
-  placeholderSubnote: {
-    ml: 'ക്ഷേത്ര കമ്മിറ്റി സ്ഥിരീകരിച്ച ശേഷം കൃത്യമായ സമയക്രമം ഇവിടെ പ്രസിദ്ധീകരിക്കുന്നതാണ്.',
-    en: 'Official timings confirmed by the temple committee will be published here shortly.',
-  },
-
-  poojaSchedule: {
-    morningTitle: { ml: 'രാവിലത്തെ പൂജകൾ', en: 'Morning Poojas' },
-    eveningTitle: { ml: 'വൈകുന്നേരത്തെ പൂജകൾ', en: 'Evening Poojas' },
-    morning: [
-      {
-        id: 'nirmalyam',
-        name: { ml: 'നിർമ്മാല്യ ദർശനം', en: 'Nirmalya Darshanam' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'usha-pooja',
-        name: { ml: 'ഉഷപൂജ', en: 'Usha Pooja' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'pantheeradi',
-        name: { ml: 'പന്തീരടി പൂജ', en: 'Pantheeradi Pooja' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'uchapooja',
-        name: { ml: 'ഉച്ചപൂജ', en: 'Ucha Pooja' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'morning-close',
-        name: { ml: 'നട അടയ്ക്കൽ', en: 'Morning Closing' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-    ],
-    evening: [
-      {
-        id: 'evening-open',
-        name: { ml: 'നട തുറക്കൽ', en: 'Evening Opening' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'deeparadhana',
-        name: { ml: 'ദീപാരാധന', en: 'Deeparadhana' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'athazha-pooja',
-        name: { ml: 'അത്താഴ പൂജ', en: 'Athazha Pooja' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-      {
-        id: 'evening-close',
-        name: { ml: 'നട അടയ്ക്കൽ', en: 'Night Closing' },
-        time: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്', en: 'To be updated' },
-      },
-    ],
-  },
-
-  // Set `ratesPublished: true` once official Vazhipadu rates are filled in
-  ratesPublished: false,
-  vazhipaduHeading: {
-    ml: 'വഴിപാടുകൾ',
-    en: 'Vazhipadu Offerings',
-  },
-  vazhipaduNotice: {
-    ml: 'വഴിപാട് നിരക്കുകൾ ഉടൻ ചേർക്കുന്നതാണ്. കൂടുതൽ വിവരങ്ങൾക്ക് ക്ഷേത്രം ഓഫീസുമായി ബന്ധപ്പെടുക.',
-    en: 'Official vazhipadu rates will be updated soon. Please contact the temple office for current offerings.',
-  },
-  vazhipaduCategories: [
+  narrative: [
     {
-      id: 'shiva-offerings',
-      title: { ml: 'ശിവപരമായ വഴിപാടുകൾ', en: 'Lord Shiva Offerings' },
-      items: [
-        {
-          id: 'dhara',
-          name: { ml: 'ജലധാര', en: 'Jala Dhara' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'koovala-mala',
-          name: { ml: 'കൂവളമാല', en: 'Koovala Mala' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'mrithyunjaya-homam',
-          name: { ml: 'മൃത്യുഞ്ജയ ഹോമം', en: 'Mrithyunjaya Homam' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'pushpanjali-shiva',
-          name: { ml: 'പുഷ്പാഞ്ജലി', en: 'Pushpanjali' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-      ],
+      ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രവും കായക്കൊടി മുസ്ലിം തറവാടും തമ്മിലുള്ള ബന്ധം കേരളത്തിന്റെ മതസൗഹാർദ്ദ ചരിത്രത്തിലെ ഹൃദയസ്പർശിയായ അധ്യായമാണ്. പുതുക്കുളങ്ങരയിൽ വെച്ച് കായക്കൊടി മുസ്ലിം തറവാട്ടിലെ പാത്തുമ്മയ്ക്ക് ഭഗവതി ദർശനം നൽകിയതിന്റെ സ്മരണയും, പള്ളി നിർമ്മിക്കാൻ സ്ഥലം നൽകിയ പാരമ്പര്യവും തലമുറകളിലൂടെ ഇന്നും ജീവിക്കുന്നു.',
+      en: 'The sacred bond between Orkkatteri Sree Shiva Bhagavathi Temple and the Kayakkodi Muslim Tharavadu stands as a deeply moving testament to Kerala’s communal harmony. Rooted in Bhagavathi’s darshan to Pathumma at Puthukkulangara and the gifting of land for a mosque, this bond lives vibrantly across generations.',
     },
     {
-      id: 'bhagavathi-offerings',
-      title: { ml: 'ഭഗവതിക്കുള്ള വഴിപാടുകൾ', en: 'Bhagavathi Offerings' },
-      items: [
-        {
-          id: 'arakal-pushpanjali',
-          name: { ml: 'രക്തപുഷ്പാഞ്ജലി', en: 'Raktha Pushpanjali' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'nei-vilakku',
-          name: { ml: 'നെയ്‌വിളക്ക്', en: 'Nei Vilakku (Ghee Lamp)' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'kunkumarchana',
-          name: { ml: 'കുങ്കുമാർച്ചന', en: 'Kumkumarchana' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'bhagavathi-seva',
-          name: { ml: 'ഭഗവതി സേവ', en: 'Bhagavathi Seva' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-      ],
+      ml: 'ഓരോ ഉത്സവകാലത്തും ജനുവരി 26 രാവിലെ മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണത്തോടെയാണ് താലപ്പൊലി മഹോത്സവത്തിന് തുടക്കം കുറിക്കുന്നത്. പരസ്പര വിശ്വാസവും സാഹോദര്യവും നാടിന്റെ ഐക്യവും പ്രകാശിപ്പിക്കുന്ന ഈ ചടങ്ങ് ഓർക്കാട്ടേരിയുടെ അഭിമാനമാണ്.',
+      en: 'Each festival season opens on the morning of January 26 with the traditional Kachi Mundu offering from the Muslim Tharavadu—a cherished rite radiating mutual trust, brotherhood, and the undivided unity of Orkkatteri.',
     },
-    {
-      id: 'general-offerings',
-      title: { ml: 'സാധാരണ വഴിപാടുകൾ', en: 'General Temple Offerings' },
-      items: [
-        {
-          id: 'ganapathi-homam',
-          name: { ml: 'ഗണപതി ഹോമം', en: 'Ganapathi Homam' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'chuttuvilakku',
-          name: { ml: 'ചുറ്റുവിളക്ക്', en: 'Chuttuvilakku' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'annadanam-seva',
-          name: { ml: 'അന്നദാന സംഭാവന', en: 'Annadanam Contribution' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-        {
-          id: 'uthsava-seva',
-          name: { ml: 'ഉത്സവ സംഭാവന', en: 'Festival Sponsorship' },
-          rate: { ml: 'നിരക്ക് ഉടൻ ചേർക്കും', en: 'Rate to be updated' },
-        },
-      ],
-    },
+  ],
+  values: [
+    { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
+    { ml: 'പരസ്പര വിശ്വാസം', en: 'Mutual Trust' },
+    { ml: 'സാഹോദര്യം', en: 'Brotherhood' },
+    { ml: 'മതസൗഹാർദ്ദം', en: 'Communal Harmony' },
+    { ml: 'നാടിന്റെ ഐക്യം', en: 'Unity of the Land' },
   ],
 };
 
-export const donationData = {
-  heading: { ml: 'സംഭാവനകൾ', en: 'Donations' },
-  subtitle: {
-    ml: 'ക്ഷേത്ര വികസനത്തിനും നിത്യപൂജകൾക്കും ഉത്സവ നടത്തിപ്പിനുമായി സംഭാവന നൽകാൻ ആഗ്രഹിക്കുന്ന ഭക്തർക്കായി.',
-    en: 'For devotees wishing to contribute toward temple upkeep, daily poojas, and festival activities.',
+// ---------------------------------------------------------------------------
+// 9. OFFICIAL FESTIVAL INVITATION (VERBATIM — DO NOT ALTER MALAYALAM TEXT)
+// ---------------------------------------------------------------------------
+export const invitationData = {
+  heading: {
+    ml: 'ഔദ്യോഗിക ഉത്സവ ക്ഷണക്കത്ത്',
+    en: 'Official Festival Invitation',
   },
-  bankHeading: { ml: 'ട്രസ്റ്റ് ബാങ്ക് വിവരങ്ങൾ', en: 'Trust Bank Details' },
-  bankDetails: [
+  subheading: {
+    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം — താലപ്പൊലി മഹോത്സവം 2027',
+    en: 'Orkkatteri Sree Shiva Bhagavathi Temple — Thalappoli Mahotsavam 2027',
+  },
+  readButtonLabel: {
+    ml: 'ക്ഷണക്കത്ത് വായിക്കുക',
+    en: 'Read Invitation',
+  },
+  printButtonLabel: {
+    ml: 'പ്രിന്റ് / PDF സേവ് ചെയ്യുക',
+    en: 'Print / Save as PDF',
+  },
+  // VERBATIM OFFICIAL MALAYALAM TEXT
+  paragraphs: [
     {
-      label: { ml: 'അക്കൗണ്ട് പേര്', en: 'Account Name' },
-      value: {
-        ml: 'ഓർക്കാട്ടേരി ശിവ ഭഗവതി ക്ഷേത്ര ട്രസ്റ്റ് (ഉടൻ ചേർക്കും)',
-        en: 'Orkkatteri Shiva Bhagavathi Temple Trust (To be updated)',
-      },
+      ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം 2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 മുതൽ 17 വരെ) പൂർവാചാരപ്രകാരമുള്ള കർമ്മങ്ങളോടെ ഭക്തിനിർഭരമായും ആഘോഷപൂർവമായും നടത്തപ്പെടുകയാണ്. നാടിന്റെ ഐതിഹ്യവും പാരമ്പര്യവും ആചാരാനുഷ്ഠാനങ്ങളും മതസൗഹാർദ്ദവും ഒത്തുചേരുന്ന ഈ മഹോത്സവം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരികവും ആത്മീയവുമായ പൈതൃകത്തിന്റെ ഭാഗമാണ്.',
+      en: 'This year’s Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple will be celebrated with deep devotion and traditional splendour from January 26 to 31, 2027 (Makaram 12 to 17), following time-honoured rituals. Uniting legend, heritage, sacred customs, and communal harmony, this grand festival stands at the heart of Orkkatteri’s cultural and spiritual legacy.',
     },
     {
-      label: { ml: 'ബാങ്ക് & ശാഖ', en: 'Bank & Branch' },
-      value: {
-        ml: 'ഉടൻ ചേർക്കുന്നതാണ് / Orkkatteri Branch',
-        en: 'To be updated / Orkkatteri Branch',
-      },
+      ml: 'ജനുവരി 26-ാം തീയതി മകരം 12-ന് രാവിലെ മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണത്തോടെയും വൈകുന്നേരം 3 30ന് എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തോടുകൂടിയും കൊടിയേറ്റത്തോടെയും താലപ്പൊലി മഹോത്സവത്തിന് തുടക്കം കുറിക്കുകയാണ്. കാലങ്ങളായി നമ്മുടെ നാട് കാത്തുസൂക്ഷിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും സാഹോദര്യത്തിന്റെയും പരസ്പര സ്നേഹത്തിന്റെയും ഉത്തമ ഉദാഹരണമാണ് ഈ കാച്ചിമുണ്ട് സമർപ്പണ ചടങ്ങ്. ജാതിമത ഭേദമന്യേ എല്ലാ വിഭാഗം ജനങ്ങളെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന ഈ ഉത്സവം ഒരു ക്ഷേത്രത്തിന്റെ മാത്രം ആഘോഷമല്ല, മറിച്ച് നാടിന്റെ മുഴുവൻ ജനങ്ങളുടെയും സ്വന്തം ആഘോഷമാണ്.',
+      en: 'On January 26 (Makaram 12), the festival begins with the traditional offering of Kachi Mundu from the Muslim Tharavadu in the morning, followed at 3:30 PM by the ceremonial Kodikkoora Ezhunnallathu from Edathil Tharavadu and Kodiyettam. This Kachi Mundu Samarpanam endures as a shining example of communal harmony, brotherhood, and mutual love cherished by our land. Uniting people across all communities beyond caste or creed, this festival is not the celebration of a temple alone, but the shared festival of the entire village.',
     },
     {
-      label: { ml: 'അക്കൗണ്ട് നമ്പർ', en: 'Account Number' },
-      value: { ml: 'XXXX XXXX XXXX (ഉടൻ ചേർക്കും)', en: 'XXXX XXXX XXXX (To be updated)' },
+      ml: 'മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങുകളിലൊന്നായ താലപ്പൊലി വരവുകൾ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ ക്ഷേത്രസന്നിധിയിലേക്ക് എത്തിച്ചേരുന്നത് ഉത്സവത്തിന് പ്രത്യേക ചാരുതയും പകിട്ടും പകരുന്നതാണ്. താലപ്പൊലി വരവുകളും വാദ്യമേളങ്ങളും ക്ഷേത്രാചാരങ്ങളും ഭക്തജനങ്ങളുടെ പങ്കാളിത്തവും ചേർന്ന് മഹോത്സവത്തെ കൂടുതൽ വർണാഭമാക്കുന്നു. മഹോത്സവത്തോടനുബന്ധിച്ച് വിവിധ കലാപരിപാടികൾ, സാംസ്കാരിക സദസ്സ്, പ്രഭാഷണങ്ങൾ, പ്രസാദ ഊട്ട് തുടങ്ങി വൈവിധ്യമാർന്ന പരിപാടികളും സംഘടിപ്പിക്കുന്നതാണ്.',
+      en: 'One of the festival’s central highlights, the devotional Thalappoli processions arriving at the temple premises, lends special grace and radiance to the celebration. Together, the Thalappoli processions, traditional percussion, temple rites, and the active participation of devotees make the Mahotsavam truly vibrant. Alongside the rituals, diverse cultural programmes, a cultural assembly, spiritual discourses, and Prasada Oottu will also be organised.',
     },
     {
-      label: { ml: 'IFSC കോഡ്', en: 'IFSC Code' },
-      value: { ml: 'XXXXXXXXXXX (ഉടൻ ചേർക്കും)', en: 'XXXXXXXXXXX (To be updated)' },
+      ml: 'ഭക്തിയുടെയും ആഘോഷത്തിന്റെയും സാംസ്കാരിക പൈതൃകത്തിന്റെയും സംഗമമായി മാറുന്ന ഈ മഹോത്സവം നാടിന്റെ ഉത്സവമായി മാറ്റാൻ ഓരോ നാട്ടുകാരന്റെയും പങ്കാളിത്തവും സഹകരണവും അനിവാര്യമാണ്. നമ്മുടെ നാടിന്റെ മതസൗഹാർദ്ദവും ഐക്യവും കൂടുതൽ ശക്തിപ്പെടുത്തിക്കൊണ്ട് ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം എല്ലാവരുടെയും കൂട്ടായ്മയുടെയും സഹകരണത്തിന്റെയും ആഘോഷമായി മാറ്റാം. എല്ലാ ഭക്തജനങ്ങളെയും നാട്ടുകാരെയും ക്ഷേത്രസന്നിധിയിലേക്ക് ഹൃദയപൂർവം ക്ഷണിക്കുന്നതോടൊപ്പം ഉത്സവത്തിന്റെ തുടക്കം മുതൽ സമാപനം വരെ എല്ലാ ദിവസങ്ങളിലും എല്ലാ പരിപാടികളിലും സജീവമായി പങ്കെടുത്ത് ഈ മഹോത്സവം വിജയിപ്പിക്കണമെന്നും ഏവരുടെയും നിറഞ്ഞ സാന്നിധ്യവും ആത്മാർത്ഥമായ സഹകരണവും ഉണ്ടാകണമെന്നും സ്നേഹപൂർവം അഭ്യർത്ഥിക്കുന്നു.',
+      en: 'To make this confluence of devotion, celebration, and cultural heritage a true festival of the land, the participation and cooperation of every villager is indispensable. Strengthening our communal harmony and unity, let us celebrate this year’s Thalappoli Mahotsavam together in fellowship. We warmly invite all devotees and neighbours to the temple premises and affectionately request your gracious presence and wholehearted participation across every day and every programme from start to finish.',
     },
   ],
-  upiLabel: { ml: 'UPI ഐഡി', en: 'UPI ID' },
-  upiId: 'orkkatteritemple@upi (placeholder)',
-  upiQrImage: '/images/upi-qr.png',
-  upiNote: {
-    ml: 'ഔദ്യോഗിക ബാങ്ക്/UPI വിവരങ്ങളും QR കോഡും ഉടൻ അപ്ഡേറ്റ് ചെയ്യുന്നതാണ്. അതിനുമുമ്പ് പണം അയയ്ക്കരുത്.',
-    en: 'Official bank/UPI details and QR code will be updated soon. Do not transfer funds to placeholder details.',
+  signOff: {
+    ml: 'സ്നേഹപൂർവ്വം, ഉത്സവാഘോഷ കമ്മിറ്റിക്ക് വേണ്ടി',
+    en: 'Warmly, For the Festival Celebration Committee',
   },
 };
 
 // ---------------------------------------------------------------------------
-// 6. GALLERY (ഗ്യാലറി)
+// 10. FESTIVAL CELEBRATION COMMITTEE (ഉത്സവാഘോഷ കമ്മിറ്റി)
+// ---------------------------------------------------------------------------
+export const committeeData = {
+  heading: {
+    ml: 'ഉത്സവാഘോഷ കമ്മിറ്റി',
+    en: 'Festival Celebration Committee',
+  },
+  subtitle: {
+    ml: 'താലപ്പൊലി മഹോത്സവം 2027 ഭാരവാഹികൾ',
+    en: 'Office Bearers — Thalappoli Mahotsavam 2027',
+  },
+  members: [
+    {
+      id: 'chairman',
+      initials: 'TP',
+      malayalamInitial: 'പ്ര',
+      name: { ml: 'ടി. എൻ. കെ. പ്രഭാകരൻ', en: 'T. N. K. Prabhakaran' },
+      role: { ml: 'ചെയർമാൻ', en: 'Chairman' },
+      photo: null, // Replace with authentic portrait path when provided
+    },
+    {
+      id: 'general-secretary',
+      initials: 'CR',
+      malayalamInitial: 'രാ',
+      name: { ml: 'സി. കെ. രാജീവൻ', en: 'C. K. Rajeevan' },
+      role: { ml: 'ജനറൽ സെക്രട്ടറി', en: 'General Secretary' },
+      photo: null,
+    },
+    {
+      id: 'treasurer',
+      initials: 'ON',
+      malayalamInitial: 'ന',
+      name: { ml: 'ഒ. കെ. നന്ദകുമാർ', en: 'O. K. Nandakumar' },
+      role: { ml: 'ട്രഷറർ', en: 'Treasurer' },
+      photo: null,
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// 11. TEMPLE GALLERY
 // ---------------------------------------------------------------------------
 export const galleryData = {
-  heading: { ml: 'ഫോട്ടോ ഗ്യാലറി', en: 'Photo Gallery' },
+  heading: {
+    ml: 'ഗാലറി',
+    en: 'Temple Gallery',
+  },
   subtitle: {
-    ml: 'ക്ഷേത്ര സന്നിധിയുടെയും താലപ്പൊലി മഹോത്സവത്തിന്റെയും പരമ്പരാഗത ചടങ്ങുകളുടെയും ചിത്രശേഖരം.',
-    en: 'A curated visual archive of the temple premises, Thalappoli Mahotsavam, and sacred traditions.',
+    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിന്റെയും താലപ്പൊലി മഹോത്സവത്തിന്റെയും ദൃശ്യശേഖരം.',
+    en: 'Visual chronicle of Orkkatteri Sree Shiva Bhagavathi Temple and Thalappoli Mahotsavam.',
   },
   categories: [
     { id: 'all', label: { ml: 'എല്ലാം', en: 'All' } },
@@ -867,209 +605,315 @@ export const galleryData = {
   ],
   items: [
     {
-      id: 'g-hero',
+      id: 'poster-2027',
+      src: '/images/thalappoli-poster-2027.jpg',
+      category: 'thalappoli',
+      isPlaceholder: false,
+      aspect: 'portrait',
+      title: {
+        ml: 'താലപ്പൊലി മഹോത്സവം 2027 — ഔദ്യോഗിക പോസ്റ്റർ',
+        en: 'Thalappoli Mahotsavam 2027 — Official Poster',
+      },
+      caption: {
+        ml: '2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 – 17) • ചന്ത: ജനുവരി 26 – ഫിബ്രവരി 05.',
+        en: 'January 26 – 31, 2027 (Makaram 12 – 17) • Chantha: January 26 – February 5.',
+      },
+    },
+    {
+      id: 'temple-dusk',
       src: '/images/temple-hero.jpg',
       category: 'temple',
+      isPlaceholder: false,
+      aspect: 'landscape',
       title: {
-        ml: 'സന്ധ്യാദീപങ്ങളിൽ ക്ഷേത്ര സന്നിധി',
-        en: 'Temple Courtyard at Dusk',
+        ml: 'സന്ധ്യാദീപങ്ങളിൽ ക്ഷേത്രസന്നിധി',
+        en: 'Temple Courtyard at Twilight',
       },
       caption: {
-        ml: 'വടക്കൻ മലബാർ വാസ്തുശൈലിയിൽ തിളങ്ങുന്ന ക്ഷേത്രാങ്കണം (മാതൃകാ ചിത്രം).',
-        en: 'Traditional North Malabar temple architecture lit by brass lamps (representative photo).',
+        ml: 'പാരമ്പര്യ കേരളീയ ക്ഷേത്ര വാസ്തുശൈലിയും സന്ധ്യാദീപ പ്രഭയും.',
+        en: 'Traditional Kerala temple architecture illuminated by brass lamps at dusk.',
       },
     },
     {
-      id: 'g-exterior',
-      src: '/images/temple-exterior.jpg',
-      category: 'temple',
-      title: {
-        ml: 'പ്രഭാതത്തിലെ പടിപ്പുരയും ക്ഷേത്രകവാടവും',
-        en: 'Morning View of the Padippura Gateway',
-      },
-      caption: {
-        ml: 'ശാന്തമായ പ്രഭാത വെളിച്ചത്തിൽ ക്ഷേത്ര പ്രവേശന കവാടം (മാതൃകാ ചിത്രം).',
-        en: 'Traditional terracotta-tiled temple entrance in soft morning light (representative photo).',
-      },
-    },
-    {
-      id: 'g-vilakku',
-      src: '/images/vilakku-evening.jpg',
-      category: 'temple',
-      title: {
-        ml: 'ദീപാരാധന നേരത്തെ ചുറ്റുവിളക്ക്',
-        en: 'Chuttuvilakku During Deeparadhana',
-      },
-      caption: {
-        ml: 'സന്ധ്യാദീപങ്ങളുടെ പ്രഭയിൽ തിളങ്ങുന്ന ക്ഷേത്ര മതിൽക്കെട്ട് (മാതൃകാ ചിത്രം).',
-        en: 'Rows of brass oil lamps glowing along the carved wooden wall (representative photo).',
-      },
-    },
-    {
-      id: 'g-festival-banner',
+      id: 'festival-procession',
       src: '/images/festival-banner.jpg',
       category: 'thalappoli',
+      isPlaceholder: false,
+      aspect: 'landscape',
       title: {
-        ml: 'താലപ്പൊലി മഹോത്സവ സായാഹ്നം',
-        en: 'Thalappoli Mahotsavam Evening',
+        ml: 'താലപ്പൊലി വരവുകളുടെ സായാഹ്നം',
+        en: 'Thalappoli Procession Evening',
       },
       caption: {
-        ml: 'പൂമാലകളും ദീപങ്ങളും അലങ്കരിച്ച ഉത്സവപ്പറമ്പ് (മാതൃകാ ചിത്രം).',
-        en: 'Festive garlands and glowing lamps adorning the temple celebration (representative photo).',
+        ml: 'വിളക്കുകളും പൂമാലകളും അലങ്കരിച്ച ഭക്തിനിർഭരമായ താലപ്പൊലി വരവ്.',
+        en: 'Devotional Thalappoli lamp procession adorning the temple courtyard.',
       },
     },
     {
-      id: 'g-thalappoli-1',
+      id: 'temple-padippura',
+      src: '/images/temple-exterior.jpg',
+      category: 'temple',
+      isPlaceholder: false,
+      aspect: 'standard',
+      title: {
+        ml: 'പ്രഭാത വെളിച്ചത്തിൽ ക്ഷേത്രകവാടം',
+        en: 'Temple Gateway in Morning Light',
+      },
+      caption: {
+        ml: 'ഓർക്കാട്ടേരിയുടെ ശാന്തമായ പ്രഭാത അന്തരീക്ഷത്തിൽ പടിപ്പുര കവാടം.',
+        en: 'Traditional padippura entrance framed in serene morning light.',
+      },
+    },
+    {
+      id: 'vilakku-night',
+      src: '/images/vilakku-evening.jpg',
+      category: 'temple',
+      isPlaceholder: false,
+      aspect: 'standard',
+      title: {
+        ml: 'ദീപാലങ്കൃതമായ ചുറ്റുവിളക്ക്',
+        en: 'Illuminated Chuttuvilakku',
+      },
+      caption: {
+        ml: 'ദീപാരാധന നേരത്ത് പ്രകാശിക്കുന്ന വിളക്കുമാടം.',
+        en: 'Rows of brass oil lamps glowing along the temple walls.',
+      },
+    },
+    {
+      id: 'thalappoli-lamps',
       src: '/images/thalappoli-1.jpg',
       category: 'thalappoli',
+      isPlaceholder: false,
+      aspect: 'standard',
       title: {
-        ml: 'പവിത്രമായ താലപ്പൊലി താലം',
-        en: 'Sacred Thalappoli Thalam',
+        ml: 'താലപ്പൊലി വരവ്',
+        en: 'Sacred Thalappoli Arrival',
       },
       caption: {
-        ml: 'വിളക്കും പൂക്കളും നിറച്ച താലപ്പൊലി ഒരുക്കം (മാതൃകാ ചിത്രം).',
-        en: 'Traditional brass plate with lit oil lamp, jasmine, and silk border (representative photo).',
+        ml: 'ഭക്തിയും ആഘോഷവും സമന്വയിക്കുന്ന താലപ്പൊലി മുഹൂർത്തം.',
+        en: 'Graceful moments of devotees carrying lit thalappoli lamps.',
       },
     },
     {
-      id: 'g-chantha',
+      id: 'chantha-scene',
       src: '/images/chantha-heritage.jpg',
       category: 'thalappoli',
+      isPlaceholder: false,
+      aspect: 'standard',
       title: {
         ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത പാരമ്പര്യം',
         en: 'Historic Orkkatteri Chantha Heritage',
       },
       caption: {
-        ml: 'മതസൗഹാർദ്ദത്തിന്റെയും നാട്ടുചന്തയുടെയും സ്മരണകൾ (മാതൃകാ ചിത്രം).',
-        en: 'Warm heritage glimpse celebrating the famed village market tradition (representative photo).',
+        ml: 'നാടിന്റെ പഴമയും കൂട്ടായ്മയും ഓർമ്മിപ്പിക്കുന്ന ചന്ത പാരമ്പര്യം.',
+        en: 'Heritage glimpse celebrating the historic village chantha tradition.',
       },
     },
     {
-      id: 'g-chomappan',
-      src: '/images/chomappan-kothu.jpg',
+      id: 'ritual-chomappan-placeholder',
+      src: null,
       category: 'rituals',
+      isPlaceholder: true,
+      aspect: 'standard',
       title: {
-        ml: 'അനുഷ്ഠാന ചടങ്ങുകളുടെ പ്രതീകങ്ങൾ',
-        en: 'Sacred Symbols of Temple Rituals',
+        ml: 'ചോമപ്പൻ കൊത്ത് — ചിത്രശേഖരം',
+        en: 'Chomappan Kothu — Archive',
       },
       caption: {
-        ml: 'ചോമപ്പൻ കൊത്ത് പോലുള്ള പാരമ്പര്യ ചടങ്ങുകളുടെ ആത്മീയ അന്തരീക്ഷം (മാതൃകാ ചിത്രം).',
-        en: 'Ceremonial anklets, red silk, and brass lamp echoing sacred traditions (representative photo).',
+        ml: 'രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വ ചടങ്ങിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+        en: 'Authentic photographs of the rare Chomappan Kothu ritual will be added soon.',
       },
     },
     {
-      id: 'g-panchari',
-      src: '/images/pancharimelam.jpg',
+      id: 'ritual-kachimundu-placeholder',
+      src: null,
       category: 'rituals',
+      isPlaceholder: true,
+      aspect: 'standard',
       title: {
-        ml: 'പാഞ്ചാരിമേള വാദ്യോപകരണങ്ങൾ',
-        en: 'Pancharimelam Percussion Ensemble',
+        ml: 'കാച്ചിമുണ്ട് സമർപ്പണവും കൊടിയേറ്റവും',
+        en: 'Kachi Mundu Samarpanam & Kodiyettam',
       },
       caption: {
-        ml: 'ചെണ്ട, ഇലത്താളം, കൊമ്പ് എന്നിവയുടെ പാരമ്പര്യ മേളപ്പെരുമ (മാതൃകാ ചിത്രം).',
-        en: 'Chenda drums, cymbals, and kombu resting in the sunlit mandapam (representative photo).',
+        ml: 'മതസൗഹാർദ്ദത്തിന്റെ പ്രതീകമായ ഉത്സവാരംഭ ചടങ്ങുകളുടെ ഔദ്യോഗിക ചിത്രങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+        en: 'Official photographs of the opening day rituals will be uploaded soon.',
       },
     },
   ],
-  replaceHint: {
-    ml: 'ശ്രദ്ധിക്കുക: ഇവിടെ കാണുന്ന ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്. യഥാർത്ഥ ക്ഷേത്ര ചിത്രങ്ങൾ /public/images/ ഫോൾഡറിൽ ഇതേ പേരുകളിൽ ചേർത്താൽ തനിയെ അപ്ഡേറ്റ് ആകും.',
-    en: 'Note: Current images are representative artwork. Replace files in /public/images/ using the same filenames to display your official temple photos.',
+};
+
+// ---------------------------------------------------------------------------
+// 12. TEMPLE INFORMATION & LOCATION
+// ---------------------------------------------------------------------------
+export const locationData = {
+  heading: {
+    ml: 'ക്ഷേത്ര വിവരങ്ങളും വഴിയും',
+    en: 'Temple Information & Location',
+  },
+  addressLabel: { ml: 'വിലാസം', en: 'Official Address' },
+  // Do NOT invent coordinates. Add verified Google Maps embed URL here once confirmed.
+  verifiedMapEmbedUrl: null,
+  googleMapsSearchUrl:
+    'https://www.google.com/maps/search/?api=1&query=Orkkatteri+Sree+Shiva+Bhagavathi+Temple+Orkkatteri+Vadakara+Kerala+673501',
+  mapPendingNote: {
+    ml: 'കൃത്യമായ മാപ്പ് ലൊക്കേഷൻ കോർഡിനേറ്റുകൾ സ്ഥിരീകരിച്ച ശേഷം ഇന്ററാക്ടീവ് മാപ്പ് ഇവിടെ അപ്ഡേറ്റ് ചെയ്യുന്നതാണ്.',
+    en: 'Interactive pinned map will be embedded here once exact verified coordinates are supplied.',
+  },
+  distancesHeading: {
+    ml: 'പ്രധാന കേന്ദ്രങ്ങളിൽ നിന്നുള്ള ദൂരം',
+    en: 'Distances from Key Landmarks',
+  },
+  distances: [
+    {
+      id: 'orkkatteri-town',
+      icon: 'Compass',
+      place: { ml: 'ഓർക്കാട്ടേരി ടൗൺ', en: 'Orkkatteri Town' },
+      distance: { ml: 'ചില മീറ്ററുകൾ', en: 'A few metres' },
+      note: {
+        ml: 'ടൗണിന് തൊട്ടുമുൻപിൽ',
+        en: 'Directly in front of the town',
+      },
+    },
+    {
+      id: 'vadakara-station',
+      icon: 'TrainFront',
+      place: { ml: 'വടകര റെയിൽവേ സ്റ്റേഷൻ', en: 'Vadakara Railway Station' },
+      distance: { ml: 'ഏകദേശം 12 km', en: 'Approx. 12 km' },
+      note: {
+        ml: 'ഏകദേശം 25 മിനിറ്റ് യാത്ര',
+        en: 'Approximately 25 minutes',
+      },
+    },
+    {
+      id: 'calicut-airport',
+      icon: 'Plane',
+      place: { ml: 'കോഴിക്കോട് അന്താരാഷ്ട്ര വിമാനത്താവളം', en: 'Calicut International Airport' },
+      distance: { ml: 'ഏകദേശം 78 km', en: 'Approx. 78 km' },
+      note: {
+        ml: 'ഏകദേശം 2 മണിക്കൂർ യാത്ര',
+        en: 'Approximately 2 hours',
+      },
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// 13. POOJA TIMINGS (NO INVENTED TIMINGS)
+// ---------------------------------------------------------------------------
+export const poojaData = {
+  heading: {
+    ml: 'പൂജാ സമയങ്ങൾ',
+    en: 'Pooja Timings',
+  },
+  published: false,
+  morning: {
+    label: { ml: 'രാവിലെ', en: 'Morning' },
+    status: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്.', en: 'Timings will be updated soon.' },
+    slots: [], // Add { name: { ml, en }, time: { ml, en } } when confirmed
+  },
+  evening: {
+    label: { ml: 'വൈകുന്നേരം', en: 'Evening' },
+    status: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്.', en: 'Timings will be updated soon.' },
+    slots: [],
   },
 };
 
 // ---------------------------------------------------------------------------
-// 7. CONTACT & LOCATION (ബന്ധപ്പെടുക & വഴി)
+// 14. VAZHIPADU / OFFERINGS (NO INVENTED OFFERINGS OR PRICES)
+// ---------------------------------------------------------------------------
+export const vazhipaduData = {
+  heading: {
+    ml: 'വഴിപാടുകൾ',
+    en: 'Vazhipadu / Offerings',
+  },
+  published: false,
+  ratePlaceholder: {
+    ml: 'നിരക്കുകൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+    en: 'Rates will be updated soon.',
+  },
+  emptyCategoryNote: {
+    ml: 'ഈ വിഭാഗത്തിലെ ഔദ്യോഗിക വഴിപാട് പട്ടികയും നിരക്കുകളും ക്ഷേത്ര കമ്മിറ്റി സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കുന്നതാണ്.',
+    en: 'Official offerings and rates for this category will be published here once confirmed by the temple committee.',
+  },
+  categories: [
+    {
+      id: 'shiva',
+      title: { ml: 'ശിവക്ഷേത്ര വഴിപാടുകൾ', en: 'Shiva Shrine Offerings' },
+      items: [], // Admin-ready structure: { id, name: { ml, en }, rate: '₹...' }
+    },
+    {
+      id: 'bhagavathi',
+      title: { ml: 'ഭഗവതി ക്ഷേത്ര വഴിപാടുകൾ', en: 'Bhagavathi Shrine Offerings' },
+      items: [],
+    },
+    {
+      id: 'general',
+      title: { ml: 'പൊതുവായ വഴിപാടുകൾ', en: 'General Temple Offerings' },
+      items: [],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// 15. DONATIONS (FUTURE-READY — NO INVENTED BANK / UPI DETAILS)
+// ---------------------------------------------------------------------------
+export const donationData = {
+  heading: {
+    ml: 'ക്ഷേത്ര വികസനത്തിനും പ്രവർത്തനങ്ങൾക്കും നിങ്ങളുടെ സഹകരണം.',
+    en: 'Your Support for Temple Development & Sacred Activities.',
+  },
+  published: false,
+  pendingStatus: {
+    ml: 'ഔദ്യോഗിക വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+    en: 'Official details will be updated soon.',
+  },
+  pendingWarning: {
+    ml: 'ഔദ്യോഗിക ബാങ്ക്, UPI വിവരങ്ങൾ ക്ഷേത്ര കമ്മിറ്റി സ്ഥിരീകരിച്ച് പ്രസിദ്ധീകരിക്കുന്നത് വരെ ഓൺലൈൻ പണമിടപാടുകൾ ലഭ്യമല്ല.',
+    en: 'Online transfers are not yet enabled. Verified banking and UPI details will be published here once approved by the Temple Committee.',
+  },
+  fields: [
+    { id: 'accountName', label: { ml: 'അക്കൗണ്ട് പേര്', en: 'Account Name' }, value: null },
+    { id: 'bankName', label: { ml: 'ബാങ്ക്', en: 'Bank Name' }, value: null },
+    { id: 'branch', label: { ml: 'ശാഖ', en: 'Branch' }, value: null },
+    { id: 'accountNumber', label: { ml: 'അക്കൗണ്ട് നമ്പർ', en: 'Account Number' }, value: null },
+    { id: 'ifsc', label: { ml: 'IFSC കോഡ്', en: 'IFSC' }, value: null },
+    { id: 'upiId', label: { ml: 'UPI ഐഡി', en: 'UPI ID' }, value: null },
+  ],
+  qrLabel: { ml: 'ഔദ്യോഗിക UPI QR കോഡ്', en: 'Official UPI QR Code' },
+  verifiedQrImage: null,
+};
+
+// ---------------------------------------------------------------------------
+// 16. CONTACT SECTION (NO INVENTED NUMBERS OR EMAIL)
 // ---------------------------------------------------------------------------
 export const contactData = {
-  heading: { ml: 'ബന്ധപ്പെടുക & വഴി', en: 'Contact & Location' },
-  subtitle: {
-    ml: 'ഓർക്കാട്ടേരി ശിവ ഭഗവതി ക്ഷേത്രത്തിലേക്കുള്ള വഴി വിവരങ്ങളും ക്ഷേത്ര കമ്മിറ്റി ഭാരവാഹികളുടെ ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും.',
-    en: 'Directions to Orkkatteri Shiva Bhagavathi Temple and contact information for the temple committee.',
+  heading: {
+    ml: 'ബന്ധപ്പെടുക',
+    en: 'Contact',
   },
-  // Centered on Orkkatteri, Vadakara, Kerala (673501)
-  mapEmbedUrl:
-    'https://maps.google.com/maps?q=11.6531,75.6020&z=13&output=embed',
-  googleMapsLink:
-    'https://www.google.com/maps/search/?api=1&query=Orkkatteri+Shiva+Bhagavathi+Temple+Vadakara+673501',
-  distancesHeading: { ml: 'പ്രധാന സ്ഥലങ്ങളിൽ നിന്നുള്ള ദൂരം', en: 'Approximate Distances' },
-  distances: [
+  published: false,
+  pendingNotice: {
+    ml: 'ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+    en: 'Contact information will be updated soon.',
+  },
+  channels: [
     {
-      place: { ml: 'ഓർക്കാട്ടേരി ടൗൺ', en: 'Orkkatteri Town' },
-      distance: { ml: 'ചില മീറ്ററുകൾ', en: 'A few metres' },
-      detail: {
-        ml: 'ടൗണിന് തൊട്ടുമുൻപിൽ (നടന്നുപോകാവുന്ന ദൂരം)',
-        en: 'Right in front of town (walking distance)',
-      },
+      id: 'committee-phone',
+      icon: 'Phone',
+      label: { ml: 'ക്ഷേത്ര കമ്മിറ്റി ഫോൺ നമ്പർ', en: 'Temple Committee Phone' },
+      value: null,
     },
     {
-      place: { ml: 'വടകര റെയിൽവേ സ്റ്റേഷൻ', en: 'Vadakara Railway Station' },
-      distance: { ml: '~ 12 കി.മീ.', en: '~ 12 km' },
-      detail: { ml: 'ഏകദേശം 25 മിനിറ്റ് യാത്ര', en: 'Approx. 25 mins drive' },
+      id: 'office-phone',
+      icon: 'Building2',
+      label: { ml: 'ക്ഷേത്രം ഓഫീസ് ഫോൺ നമ്പർ', en: 'Temple Office Phone' },
+      value: null,
     },
     {
-      place: { ml: 'കോഴിക്കോട് അന്താരാഷ്ട്ര വിമാനത്താവളം', en: 'Calicut International Airport' },
-      distance: { ml: '~ 78 കി.മീ.', en: '~ 78 km' },
-      detail: { ml: 'ഏകദേശം 2 മണിക്കൂർ യാത്ര', en: 'Approx. 2 hrs drive' },
+      id: 'official-email',
+      icon: 'Mail',
+      label: { ml: 'ഔദ്യോഗിക ഇമെയിൽ വിലാസം', en: 'Official Email Address' },
+      value: null,
     },
   ],
-  committeeHeading: {
-    ml: 'ക്ഷേത്ര കമ്മിറ്റി / ഭാരവാഹികൾ',
-    en: 'Temple Committee / Office Bearers',
-  },
-  committeeNotice: {
-    ml: 'ഭാരവാഹികളുടെ യഥാർത്ഥ ഫോൺ നമ്പറുകളും ഇമെയിൽ വിലാസവും templeData.js ഫയലിൽ ഉടൻ ചേർക്കുന്നതാണ്.',
-    en: 'Official phone numbers and email address can be updated directly in src/data/templeData.js.',
-  },
-  // ★ EDITABLE COMMITTEE NUMBERS (Temple Office & placeholders)
-  committeeMembers: [
-    {
-      id: 'president',
-      role: { ml: 'പ്രസിഡന്റ്', en: 'President' },
-      name: { ml: 'പേര് ഉടൻ ചേർക്കും', en: 'Name to be updated' },
-      phone: '+91 00000 00001',
-    },
-    {
-      id: 'secretary',
-      role: { ml: 'സെക്രട്ടറി', en: 'Secretary' },
-      name: { ml: 'പേര് ഉടൻ ചേർക്കും', en: 'Name to be updated' },
-      phone: '+91 00000 00002',
-    },
-    {
-      id: 'treasurer',
-      role: { ml: 'ട്രഷറർ', en: 'Treasurer' },
-      name: { ml: 'പേര് ഉടൻ ചേർക്കും', en: 'Name to be updated' },
-      phone: '+91 00000 00003',
-    },
-    {
-      id: 'office',
-      role: { ml: 'ക്ഷേത്രം ഓഫീസ്', en: 'Temple Office' },
-      name: { ml: 'അന്വേഷണങ്ങൾക്കും വഴിപാടുകൾക്കും', en: 'General & Vazhipadu Enquiries' },
-      phone: '+91 00000 00004',
-    },
-  ],
-  // Official Festival Celebration Committee (from official 2027 invitation)
-  festivalCommitteeHeading: {
-    ml: 'ഉത്സവാഘോഷ കമ്മിറ്റി — താലപ്പൊലി മഹോത്സവം 2027',
-    en: 'Festival Celebration Committee — Thalappoli Mahotsavam 2027',
-  },
-  festivalCommitteeMembers: [
-    {
-      id: 'fc-chairman',
-      role: { ml: 'ചെയർമാൻ', en: 'Chairman' },
-      name: { ml: 'ടി. എൻ. കെ. പ്രഭാകരൻ', en: 'T. N. K. Prabhakaran' },
-    },
-    {
-      id: 'fc-secretary',
-      role: { ml: 'ജനറൽ സെക്രട്ടറി', en: 'General Secretary' },
-      name: { ml: 'സി. കെ. രാജീവൻ', en: 'C. K. Rajeevan' },
-    },
-    {
-      id: 'fc-treasurer',
-      role: { ml: 'ട്രഷറർ', en: 'Treasurer' },
-      name: { ml: 'ഒ. കെ. നന്ദകുമാർ', en: 'O. K. Nandakumar' },
-    },
-  ],
-  emailLabel: { ml: 'ഔദ്യോഗിക ഇമെയിൽ', en: 'Official Email' },
-  email: 'info@orkkatteritemple.org',
-  emailIsPlaceholder: true,
 };

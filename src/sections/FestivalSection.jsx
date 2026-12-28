@@ -1,0 +1,303 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Handshake,
+  Flag,
+  Sparkles,
+  Flame,
+  Landmark,
+  BookOpen,
+  Music,
+  Utensils,
+  Award,
+  Sun,
+  Calendar,
+  ZoomIn,
+  X,
+} from 'lucide-react';
+import { festivalData, siteInfo } from '../data/templeData';
+import { useLanguage } from '../context/LanguageContext';
+import CountdownTimer from '../components/CountdownTimer';
+import RevealSection from '../components/RevealSection';
+import OrnamentDivider from '../components/OrnamentDivider';
+
+const highlightIconMap = {
+  Handshake,
+  Flag,
+  Sparkles,
+  Flame,
+  Landmark,
+  BookOpen,
+  Music,
+  Utensils,
+  Award,
+  Sun,
+};
+
+export default function FestivalSection() {
+  const { lang, t } = useLanguage();
+  const [posterZoom, setPosterZoom] = useState(false);
+
+  const scrollToProgrammes = () => {
+    document.getElementById('programmes')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section
+      id="festival"
+      className="relative overflow-hidden bg-temple-maroon text-ivory py-20 sm:py-28 scroll-mt-20"
+    >
+      {/* Subtle Architectural Lattice Overlay */}
+      <div className="temple-lattice pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold/15 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="site-container relative z-10">
+        {/* Top Cinematic Festival Feature: Poster + Typography + Countdown */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left: Official Festival Poster in Antique Gold Museum Frame */}
+          <RevealSection className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-md group">
+              <div
+                className="pointer-events-none absolute -inset-3 rounded-2xl border border-gold/40 transition-colors duration-500 group-hover:border-gold-light/70"
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                onClick={() => setPosterZoom(true)}
+                aria-label={
+                  lang === 'ml'
+                    ? 'ഔദ്യോഗിക ഉത്സവ പോസ്റ്റർ വലുതാക്കി കാണുക'
+                    : 'View official festival poster full screen'
+                }
+                className="relative block w-full overflow-hidden rounded-xl border border-gold/60 bg-maroon-dark shadow-sanctum text-left"
+              >
+                <img
+                  src={festivalData.posterImage}
+                  alt={t(festivalData.title)}
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                />
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-maroon-dark/85 border border-gold/50 px-3.5 py-1.5 text-xs font-semibold text-gold-light backdrop-blur-md">
+                  <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{lang === 'ml' ? 'പോസ്റ്റർ കാണുക' : 'Inspect Poster'}</span>
+                </span>
+              </button>
+            </div>
+          </RevealSection>
+
+          {/* Right: Monumental Festival Typography, Dates, Countdown & CTA */}
+          <RevealSection delay={0.1} className="lg:col-span-7 space-y-6">
+            {/* Dual-Deity Crest */}
+            <div className="inline-flex items-center gap-3 rounded-full border border-gold/35 bg-maroon-dark/60 pr-4 pl-1.5 py-1.5 backdrop-blur-md">
+              <img
+                src={siteInfo.emblemImage}
+                alt={t(siteInfo.templeName)}
+                className="h-9 w-9 rounded-full border border-gold object-cover"
+              />
+              <span className="text-xs sm:text-sm font-medium text-gold-light">
+                {siteInfo.templeName.ml}
+              </span>
+            </div>
+
+            <div>
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-black text-ivory leading-[1.32]">
+                {t(festivalData.title)}
+              </h2>
+              <p className="mt-3 font-manjari text-base sm:text-xl text-gold-pale/95 leading-[1.8] max-w-2xl">
+                {t(festivalData.tagline)}
+              </p>
+            </div>
+
+            {/* Animated Prominent Festival Dates Panel */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6 }}
+              className="relative overflow-hidden rounded-2xl border border-gold/45 bg-gradient-to-r from-burgundy/80 via-maroon-dark/80 to-burgundy/70 p-5 sm:p-6 shadow-goldGlow"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/45 bg-gold/15 text-gold-light">
+                    <Calendar className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="font-display text-xl sm:text-2xl font-extrabold text-gold-light leading-[1.4]">
+                      {festivalData.datesMalayalam}
+                    </p>
+                    <p className="text-sm sm:text-base font-semibold text-ivory/90 mt-0.5">
+                      {festivalData.malayalamCalendarDates}
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-gold/25 pt-3 sm:pt-0 sm:pl-5">
+                  <p className="font-serif text-lg sm:text-xl font-semibold text-gold-pale tracking-wide">
+                    {festivalData.datesEnglish}
+                  </p>
+                  <p className="text-xs text-ivory/70">
+                    {lang === 'ml' ? 'ആറ് ദിവസത്തെ മഹോത്സവം' : 'Six Sacred Days'}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Live Precision Countdown */}
+            <CountdownTimer />
+
+            {/* Dedicated Programme & Invitation Actions */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="button"
+                onClick={scrollToProgrammes}
+                className="btn-gold"
+              >
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {lang === 'ml' ? 'പരിപാടികൾ കാണുക' : 'View Festival Programme'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById('invitation')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="btn-ghost-gold"
+              >
+                <span>
+                  {lang === 'ml' ? 'ക്ഷണക്കത്ത് വായിക്കുക' : 'Read Official Invitation'}
+                </span>
+              </button>
+            </div>
+          </RevealSection>
+        </div>
+
+        <OrnamentDivider light className="my-16 sm:my-20" />
+
+        {/* 10 Official Festival Highlights */}
+        <RevealSection>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ivory leading-[1.4]">
+              {lang === 'ml' ? 'മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങുകളും പരിപാടികളും' : 'Festival Highlights'}
+            </h3>
+            <p className="mt-2.5 text-sm sm:text-base text-gold-pale/85">
+              {lang === 'ml'
+                ? 'താലപ്പൊലി മഹോത്സവം 2027-ന്റെ ഭാഗമായുള്ള പത്ത് പ്രധാന ആകർഷണങ്ങൾ.'
+                : 'Ten defining ceremonies and cultural gatherings of Thalappoli Mahotsavam 2027.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {festivalData.highlights.map((item, idx) => {
+              const Icon = highlightIconMap[item.icon] || Sparkles;
+              return (
+                <div
+                  key={item.id}
+                  className="group relative flex flex-col justify-between rounded-2xl border border-gold/30 bg-maroon-dark/55 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-burgundy/60"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 text-gold-light transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-serif text-sm font-semibold text-gold/65">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-base sm:text-[1.02rem] font-bold text-ivory leading-[1.45]">
+                      {t(item.title)}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-[0.83rem] text-ivory/75 leading-[1.75]">
+                      {t(item.note)}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </RevealSection>
+
+        {/* Separate Featured Spread: Historic Orkkatteri Chantha */}
+        <RevealSection delay={0.1} className="mt-16 sm:mt-24">
+          <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-temple-forest shadow-sanctum">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px]">
+                <img
+                  src={festivalData.chantha.image}
+                  alt={t(festivalData.chantha.title)}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-forest-dark/70 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-light">
+                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {lang === 'ml'
+                      ? festivalData.chantha.datesMalayalam
+                      : festivalData.chantha.datesEnglish}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ivory leading-[1.38]">
+                  {t(festivalData.chantha.title)}
+                </h3>
+
+                <p className="text-sm sm:text-base text-gold-pale/90 font-medium">
+                  {festivalData.chantha.datesMalayalam} • {festivalData.chantha.datesEnglish}
+                </p>
+
+                <p className="text-sm sm:text-base text-ivory/90 leading-[1.9] max-w-[62ch]">
+                  {t(festivalData.chantha.description)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+      </div>
+
+      {/* Fullscreen Official Poster Lightbox */}
+      <AnimatePresence>
+        {posterZoom && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(festivalData.title)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPosterZoom(false)}
+            className="no-print fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/92 p-4 sm:p-8 backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => setPosterZoom(false)}
+              aria-label={lang === 'ml' ? 'അടയ്ക്കുക' : 'Close'}
+              className="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-maroon-dark/80 text-gold-light hover:bg-gold/20"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <motion.img
+              initial={{ scale: 0.94 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.94 }}
+              src={festivalData.posterImage}
+              alt={t(festivalData.title)}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[90vh] max-w-full rounded-xl border border-gold/50 shadow-sanctum object-contain"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

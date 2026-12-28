@@ -4,68 +4,64 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* Modern Luminous Kerala Temple Palette (Zero cold black!) */
-        porcelain: '#FFFDF9',      // Warm jasmine-ivory canvas
-        stone: {
-          DEFAULT: '#F9F1E4',      // Soft chandanam / sandalwood surface
-          deep: '#F0E3CE',         // Deeper warm sandalwood
+        /* SACRED HERITAGE — MODERN EXPERIENCE Palette */
+        maroon: {
+          DEFAULT: '#520D1B', // Deep Temple Maroon
+          dark: '#380711',    // Sanctum shadow maroon
+          deep: '#450A16',
         },
-        obsidian: {
-          DEFAULT: '#5E121B',      // Deep royal temple kumkum-maroon (replaces black)
-          soft: '#741823',         // Warm maroon surface
-          muted: '#450C14',        // Deepest sacred maroon
-        },
-        crimson: {
-          DEFAULT: '#A41E26',      // Vibrant sindooram red
-          deep: '#7E141B',         // Rich vermilion-maroon hover
-          glow: '#C9342D',         // Warm lamp-lit kumkum glow
-        },
-        champagne: {
-          DEFAULT: '#D4A03C',      // Authentic temple brass gold
-          light: '#F1CF7C',        // Warm oil-lamp gold highlight
-          dark: '#9C6C19',         // Readable antique gold text on light
-        },
-        ink: {
-          DEFAULT: '#311B1C',      // Warm deep temple brown-charcoal text
-          secondary: '#5E4042',    // Warm muted maroon-grey body copy
-          subtle: '#846667',       // Soft caption tone
-        },
-        hairline: '#EBDCCB',       // Warm sandstone-gold divider
-        /* Aliases */
-        ivory: '#FFFDF9',
-        sandal: '#F9F1E4',
-        kumkum: {
-          DEFAULT: '#A41E26',
-          deep: '#5E121B',
-          light: '#C9342D',
+        burgundy: {
+          DEFAULT: '#721B2B', // Royal Burgundy
+          light: '#8E2538',
         },
         gold: {
-          DEFAULT: '#D4A03C',
-          light: '#F1CF7C',
-          dark: '#9C6C19',
+          DEFAULT: '#C8A45D', // Antique Gold
+          light: '#E6CA8E',   // Illuminated gold shimmer
+          pale: '#F4E6C5',    // Soft gold mist
+          dark: '#8C6B2D',    // Accessible antique gold on ivory
         },
-        charcoal: '#311B1C',
-        muted: '#5E4042',
-        border: '#EBDCCB',
+        ivory: {
+          DEFAULT: '#FFF8E9', // Warm Ivory
+          pure: '#FFFDF7',    // Soft sunlit ivory
+          warm: '#F6ECD8',    // Aged parchment ivory
+        },
+        forest: {
+          DEFAULT: '#173C32', // Deep Forest Green
+          dark: '#0E2821',
+          light: '#235547',
+        },
+        charcoal: {
+          DEFAULT: '#191715', // Charcoal
+          soft: '#35302B',
+          muted: '#5D544C',
+        },
+        sandstone: {
+          DEFAULT: '#D9C5A1', // Sandstone
+          light: '#EAE0CC',
+          dark: '#B59D74',
+        },
+        vermilion: {
+          DEFAULT: '#C94B32', // Vermilion
+          deep: '#A63721',
+        },
       },
       fontFamily: {
-        display: ['"Noto Serif Malayalam"', 'Georgia', 'serif'],
-        sans: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        malayalam: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Noto Serif Malayalam"', '"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Playfair Display"', '"Noto Serif Malayalam"', 'Georgia', 'serif'],
+        sans: ['"Noto Sans Malayalam"', '"Inter"', 'system-ui', 'sans-serif'],
+        manjari: ['"Manjari"', '"Noto Sans Malayalam"', 'sans-serif'],
+        latin: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 4px 16px -6px rgba(94, 18, 27, 0.08), 0 1px 3px rgba(94, 18, 27, 0.04)',
-        elevated: '0 18px 42px -16px rgba(94, 18, 27, 0.16), 0 2px 10px -2px rgba(212, 160, 60, 0.08)',
-        floating: '0 22px 54px -18px rgba(69, 12, 20, 0.28)',
-        crimson: '0 12px 30px -10px rgba(164, 30, 38, 0.42)',
-        champagne: '0 12px 30px -10px rgba(212, 160, 60, 0.45)',
-        temple: '0 12px 32px -14px rgba(94, 18, 27, 0.14)',
-        'temple-hover': '0 20px 46px -16px rgba(94, 18, 27, 0.22)',
+        sanctum: '0 24px 64px -20px rgba(82, 13, 27, 0.32)',
+        editorial: '0 16px 40px -18px rgba(25, 23, 21, 0.14)',
+        goldGlow: '0 0 42px -8px rgba(200, 164, 93, 0.42)',
+        softCard: '0 6px 24px -10px rgba(82, 13, 27, 0.10)',
       },
-      borderRadius: {
-        '2xl': '1rem',
-        '3xl': '1.5rem',
-        '4xl': '2rem',
+      backgroundImage: {
+        'temple-maroon': 'radial-gradient(65% 85% at 20% 15%, rgba(200, 164, 93, 0.16) 0%, rgba(82, 13, 27, 0) 65%), radial-gradient(60% 75% at 85% 85%, rgba(114, 27, 43, 0.65) 0%, rgba(56, 7, 17, 0.95) 100%), linear-gradient(155deg, #520D1B 0%, #380711 100%)',
+        'temple-forest': 'radial-gradient(65% 80% at 15% 20%, rgba(200, 164, 93, 0.14) 0%, rgba(23, 60, 50, 0) 60%), linear-gradient(150deg, #173C32 0%, #0E2821 100%)',
+        'gold-sheen': 'linear-gradient(110deg, #A9843E 0%, #E6CA8E 48%, #C8A45D 100%)',
       },
     },
   },

@@ -1,113 +1,151 @@
-import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function LightboxModal({ items, currentIndex, onClose, onNavigate }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const touchStartX = useRef(null);
+
   const isOpen = currentIndex !== null && currentIndex >= 0 && currentIndex < items.length;
-  const item = isOpen ? items[currentIndex] : null;
+  const currentItem = isOpen ? items[currentIndex] : null;
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
 
-    const handleKey = (e) => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onNavigate((currentIndex + 1) % items.length);
       if (e.key === 'ArrowLeft')
         onNavigate((currentIndex - 1 + items.length) % items.length);
     };
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKey);
-
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, currentIndex, items.length, onClose, onNavigate]);
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || items.length <= 1) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) {
+        onNavigate((currentIndex + 1) % items.length);
+      } else {
+        onNavigate((currentIndex - 1 + items.length) % items.length);
+      }
+    }
+  };
+
   return (
     <AnimatePresence>
-      {isOpen && item && (
+      {isOpen && currentItem && (
         <motion.div
-          key="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(currentItem.title)}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-obsidian/95 p-4 sm:p-6 backdrop-blur-2xl"
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(item.title)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="no-print fixed inset-0 z-[100] flex flex-col items-center justify-center bg-charcoal/95 p-4 sm:p-8 backdrop-blur-md"
         >
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-4 top-4 sm:right-6 sm:top-6 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-champagne hover:text-obsidian hover:border-champagne"
-            aria-label={t({ ml: 'അടയ്ക്കുക', en: 'Close' })}
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {items.length > 1 && (
+          {/* Top Bar */}
+          <div className="absolute inset-x-4 sm:inset-x-8 top-4 sm:top-6 flex items-center justify-between text-ivory">
+            <span className="rounded-full border border-gold/40 bg-maroon-dark/70 px-3.5 py-1 text-xs font-medium text-gold-light tabular-nums">
+              {currentIndex + 1} / {items.length}
+            </span>
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate((currentIndex - 1 + items.length) % items.length);
-              }}
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-champagne hover:text-obsidian"
-              aria-label={t({ ml: 'മുമ്പത്തെ ചിത്രം', en: 'Previous image' })}
+              onClick={onClose}
+              aria-label={lang === 'ml' ? 'അടയ്ക്കുക' : 'Close viewer'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 bg-maroon-dark/80 text-gold-light hover:bg-gold/20"
             >
-              <ChevronLeft className="h-6 w-6" />
+              <X className="h-5 w-5" />
             </button>
-          )}
+          </div>
 
-          {items.length > 1 && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate((currentIndex + 1) % items.length);
-              }}
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-champagne hover:text-obsidian"
-              aria-label={t({ ml: 'അടുത്ത ചിത്രം', en: 'Next image' })}
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
-          )}
-
-          <motion.figure
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: -8 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+          {/* Main Image */}
+          <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full flex flex-col items-center"
+            className="relative flex max-w-5xl w-full flex-col items-center"
           >
-            <div className="overflow-hidden rounded-3xl border border-champagne/30 bg-obsidian-muted/80 shadow-floating w-full max-h-[72vh] flex items-center justify-center">
-              <img
-                src={item.src}
-                alt={t(item.title)}
-                className="max-h-[72vh] w-auto object-contain"
-              />
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate((currentIndex - 1 + items.length) % items.length)
+                  }
+                  aria-label={lang === 'ml' ? 'മുൻപത്തെ ചിത്രം' : 'Previous photo'}
+                  className="hidden sm:inline-flex absolute -left-2 lg:-left-14 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-gold/45 bg-maroon-dark/80 text-gold-light transition-colors hover:bg-gold hover:text-maroon-dark"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate((currentIndex + 1) % items.length)}
+                  aria-label={lang === 'ml' ? 'അടുത്ത ചിത്രം' : 'Next photo'}
+                  className="hidden sm:inline-flex absolute -right-2 lg:-right-14 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-gold/45 bg-maroon-dark/80 text-gold-light transition-colors hover:bg-gold hover:text-maroon-dark"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            <motion.img
+              key={currentItem.id}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25 }}
+              src={currentItem.src}
+              alt={t(currentItem.title)}
+              className="max-h-[72vh] w-auto max-w-full rounded-xl border border-gold/40 object-contain shadow-sanctum"
+            />
+
+            <div className="mt-5 max-w-2xl text-center px-2">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-gold-light">
+                {t(currentItem.title)}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-ivory/80 leading-[1.75]">
+                {t(currentItem.caption)}
+              </p>
+              {items.length > 1 && (
+                <div className="mt-4 flex sm:hidden items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigate((currentIndex - 1 + items.length) % items.length)
+                    }
+                    className="rounded-full border border-gold/40 px-4 py-1.5 text-xs text-gold-light"
+                  >
+                    {lang === 'ml' ? 'മുൻപത്തേത്' : 'Prev'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate((currentIndex + 1) % items.length)}
+                    className="rounded-full border border-gold/40 px-4 py-1.5 text-xs text-gold-light"
+                  >
+                    {lang === 'ml' ? 'അടുത്തത്' : 'Next'}
+                  </button>
+                </div>
+              )}
             </div>
-            <figcaption className="mt-4 text-center max-w-2xl rounded-2xl bg-white/10 border border-white/15 px-6 py-4 backdrop-blur-xl">
-              <p className="font-display text-lg sm:text-xl font-bold text-champagne-light leading-[1.45]">
-                {t(item.title)}
-              </p>
-              <p className="mt-1.5 text-sm text-white/85 leading-[1.75]">
-                {t(item.caption)}
-              </p>
-              <p className="mt-2 text-xs font-medium text-white/55">
-                {currentIndex + 1} / {items.length}
-              </p>
-            </figcaption>
-          </motion.figure>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

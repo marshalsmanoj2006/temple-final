@@ -10,9 +10,9 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-crimson via-champagne to-crimson-glow pointer-events-none"
       aria-hidden="true"
+      style={{ scaleX }}
+      className="no-print fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left bg-gradient-to-r from-gold-dark via-gold-light to-vermilion"
     />
   );
 }

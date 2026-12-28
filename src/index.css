@@ -5,158 +5,200 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFFDF9;
-    color: #311B1C;
-    font-family: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: #FFF8E9;
+    color: #191715;
+    font-family: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     overflow-x: clip;
-    line-height: 1.82;
-    background-color: #FFFDF9;
-    color: #311B1C;
-  }
-
-  /* Classic bold Serif Malayalam strictly for display headings */
-  h1, h2 {
-    font-family: "Noto Serif Malayalam", Georgia, serif;
-    line-height: 1.42;
-    letter-spacing: -0.01em;
-  }
-
-  h3, h4, h5, h6 {
-    line-height: 1.5;
-  }
-
-  p, li, td, th, label {
+    background-color: #FFF8E9;
+    color: #191715;
     line-height: 1.85;
   }
 
+  h1, h2 {
+    font-family: "Noto Serif Malayalam", "Playfair Display", Georgia, serif;
+    line-height: 1.42;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  h3, h4, h5, h6 {
+    line-height: 1.52;
+  }
+
+  p, li, td, th, label {
+    line-height: 1.88;
+  }
+
   :focus-visible {
-    outline: 2px solid #D4A44C;
+    outline: 2px solid #C8A45D;
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 }
 
 @layer components {
-  .temple-container {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
 
-  /* Modern crisp elevated card surface */
-  .modern-card {
-    @apply bg-white border border-hairline/90 rounded-3xl shadow-soft transition-all duration-300;
-  }
-
-  .modern-card-hover {
-    @apply hover:-translate-y-1 hover:shadow-elevated hover:border-champagne/60;
-  }
-
-  /* Modern dark glass surface */
-  .glass-dark {
-    @apply bg-white/10 backdrop-blur-xl border border-white/15;
-  }
-
-  /* Warm Temple Glass Light Card */
-  .glass-light {
-    @apply bg-white/85 backdrop-blur-xl border border-hairline shadow-soft;
-  }
-
-  /* Primary Sindooram-Kumkum Gradient Button */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-crimson to-crimson-deep px-6 py-3.5 text-sm sm:text-[0.95rem] font-bold text-white shadow-crimson transition-all duration-200 hover:from-crimson-glow hover:to-crimson hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] leading-[1.55];
-  }
-
-  /* Champagne Gold Action Button (hero & dark sections) */
-  .btn-champagne {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-6 py-3.5 text-sm sm:text-[0.95rem] font-extrabold text-obsidian shadow-champagne transition-all duration-200 hover:bg-champagne-light hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] leading-[1.55];
-  }
-
-  /* Frosted Glass Secondary Button (hero & dark sections) */
-  .btn-glass {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-md px-6 py-3.5 text-sm sm:text-[0.95rem] font-bold text-white transition-all duration-200 hover:bg-white/20 hover:border-champagne/70 hover:-translate-y-0.5 active:scale-[0.99] leading-[1.55];
-  }
-
-  /* Subtle Outline Button (light sections) */
-  .btn-outline-modern {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-obsidian/15 bg-white px-5 py-3 text-sm sm:text-[0.95rem] font-bold text-obsidian transition-all duration-200 hover:bg-obsidian hover:text-white hover:border-obsidian active:scale-[0.99] leading-[1.55];
-  }
-
-  /* Backwards-compatible aliases */
-  .temple-panel {
-    @apply modern-card;
-  }
-
-  .btn-kumkum {
-    @apply btn-primary;
-  }
-
-  .btn-outline-temple {
-    @apply btn-outline-modern;
-  }
-
-  .kasavu-top-border {
+  /* Heritage architectural frame with fine double hairline */
+  .heritage-frame {
     position: relative;
   }
+
+  .heritage-frame::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(200, 164, 93, 0.35);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Primary Antique Gold CTA on dark grounds */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-7 py-3.5 text-sm sm:text-[0.95rem] font-bold text-maroon-dark shadow-goldGlow transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 leading-[1.6];
+  }
+
+  /* Primary Temple Maroon CTA on ivory grounds */
+  .btn-maroon {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon px-7 py-3.5 text-sm sm:text-[0.95rem] font-bold text-ivory shadow-sanctum transition-all duration-300 hover:bg-burgundy hover:-translate-y-0.5 active:translate-y-0 leading-[1.6];
+  }
+
+  /* Glass translucent secondary button on dark grounds */
+  .btn-ghost-gold {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-maroon-dark/35 backdrop-blur-md px-7 py-3.5 text-sm sm:text-[0.95rem] font-semibold text-ivory transition-all duration-300 hover:border-gold-light hover:bg-gold/15 hover:-translate-y-0.5 leading-[1.6];
+  }
+
+  /* Subtle outline button on ivory grounds */
+  .btn-outline-maroon {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-maroon/25 bg-ivory-pure px-6 py-3 text-sm sm:text-[0.95rem] font-semibold text-maroon transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-ivory leading-[1.6];
+  }
 }
 
-/* Warm luminous Kerala temple maroon-saffron-gold gradient backdrop */
-.ambient-obsidian {
-  background:
-    radial-gradient(62% 85% at 15% 18%, rgba(212, 160, 60, 0.28) 0%, rgba(94, 18, 27, 0) 68%),
-    radial-gradient(55% 75% at 88% 82%, rgba(201, 52, 45, 0.36) 0%, rgba(94, 18, 27, 0) 68%),
-    linear-gradient(135deg, #6B1520 0%, #520F18 55%, #410B12 100%);
+/* Subtle paper / stone grain texture for luxury editorial feel */
+.grain-overlay {
+  background-image: radial-gradient(rgba(200, 164, 93, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
 }
 
-/* Modern sleek warm temple scrollbar */
+.temple-lattice {
+  background-image:
+    linear-gradient(to right, rgba(200, 164, 93, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 164, 93, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F9F1E4;
+  background: #F6ECD8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4A03C;
+  background: #C8A45D;
   border-radius: 999px;
-  border: 2px solid #F9F1E4;
+  border: 2px solid #F6ECD8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A41E26;
+  background: #721B2B;
 }
 
-/* Subtle slow ambient float animation for hero ornament dots */
+/* Motion-safe cinematic animations */
 @media (prefers-reduced-motion: no-preference) {
-  .animate-slow-pulse {
-    animation: slowPulse 6s ease-in-out infinite;
+  .animate-slow-spin {
+    animation: slowSpin 48s linear infinite;
+  }
+
+  .animate-slow-spin-reverse {
+    animation: slowSpinReverse 64s linear infinite;
+  }
+
+  .animate-ember-float {
+    animation: emberFloat 9s ease-in-out infinite;
   }
 
   .hero-ken-burns {
-    animation: heroSettle 22s ease-out forwards;
+    animation: heroZoom 26s ease-out forwards;
   }
 }
 
-@keyframes slowPulse {
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes emberFloat {
   0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.25;
   }
   50% {
-    opacity: 0.8;
-    transform: scale(1.06);
+    transform: translateY(-22px) translateX(8px);
+    opacity: 0.72;
   }
 }
 
-@keyframes heroSettle {
+@keyframes heroZoom {
   from {
-    transform: scale(1.07);
+    transform: scale(1.08);
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* Print / Save-as-PDF Styling for Official Festival Invitation */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #191715 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-invitation main > div > section:not(#invitation) {
+    display: none !important;
+  }
+
+  body.printing-invitation #invitation {
+    background: #ffffff !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .invitation-print-sheet {
+    box-shadow: none !important;
+    border: 2px solid #8C6B2D !important;
+    background: #FFFDF7 !important;
+    color: #191715 !important;
+    padding: 28px !important;
+    margin: 0 !important;
+    max-width: 100% !important;
   }
 }
