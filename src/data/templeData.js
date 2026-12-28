@@ -729,12 +729,12 @@ export const galleryData = {
       isPlaceholder: false,
       aspect: 'standard',
       title: {
-        ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത പാരമ്പര്യം',
-        en: 'Historic Orkkatteri Chantha Heritage',
+        ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത',
+        en: 'Historic Orkkatteri Chantha',
       },
       caption: {
-        ml: 'നാടിന്റെ പഴമയും കൂട്ടായ്മയും ഓർമ്മിപ്പിക്കുന്ന ചന്ത പാരമ്പര്യം.',
-        en: 'Heritage glimpse celebrating the historic village chantha tradition.',
+        ml: 'ഉത്സവരാവുകളിൽ വർണ്ണവെളിച്ചത്തിൽ തിളങ്ങുന്ന ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത.',
+        en: 'The historic Orkkatteri Chantha illuminated in festive lights.',
       },
     },
     {
