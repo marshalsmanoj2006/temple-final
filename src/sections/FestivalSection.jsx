@@ -7,6 +7,7 @@ import {
   Flame,
   Landmark,
   BookOpen,
+  Mic2,
   Music,
   Utensils,
   Award,
@@ -28,6 +29,7 @@ const highlightIconMap = {
   Flame,
   Landmark,
   BookOpen,
+  Mic2,
   Music,
   Utensils,
   Award,
@@ -178,46 +180,117 @@ export default function FestivalSection() {
 
         <OrnamentDivider light className="my-16 sm:my-20" />
 
-        {/* 10 Official Festival Highlights */}
+        {/* Festival Rituals & Stage Programs — Two Distinct Sub-sections */}
         <RevealSection>
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-ivory leading-[1.4]">
-              {lang === 'ml' ? 'മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങുകളും പരിപാടികളും' : 'Festival Highlights'}
+              {lang === 'ml'
+                ? 'മഹോത്സവം — പ്രധാന ചടങ്ങുകളും പരിപാടികളും'
+                : 'Festival Rituals & Programs'}
             </h3>
             <p className="mt-2.5 text-sm sm:text-base text-gold-pale/85">
               {lang === 'ml'
-                ? 'താലപ്പൊലി മഹോത്സവം 2027-ന്റെ ഭാഗമായുള്ള പത്ത് പ്രധാന ആകർഷണങ്ങൾ.'
-                : 'Ten defining ceremonies and cultural gatherings of Thalappoli Mahotsavam 2027.'}
+                ? 'താലപ്പൊലി മഹോത്സവം 2027-ന്റെ ഭാഗമായുള്ള ക്ഷേത്ര ചടങ്ങുകളും സ്റ്റേജ് കലാപരിപാടികളും.'
+                : 'Core temple rituals and stage cultural programs of Thalappoli Mahotsavam 2027.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {festivalData.highlights.map((item, idx) => {
-              const Icon = highlightIconMap[item.icon] || Sparkles;
-              return (
-                <div
-                  key={item.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-gold/30 bg-maroon-dark/55 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-burgundy/60"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 text-gold-light transition-transform duration-300 group-hover:scale-105">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-serif text-sm font-semibold text-gold/65">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-                    <h4 className="font-display text-base sm:text-[1.02rem] font-bold text-ivory leading-[1.45]">
-                      {t(item.title)}
-                    </h4>
-                    <p className="mt-2 text-xs sm:text-[0.83rem] text-ivory/75 leading-[1.75]">
-                      {t(item.note)}
-                    </p>
-                  </div>
+          <div className="space-y-12 sm:space-y-16">
+            {/* Sub-section 1: ക്ഷേത്ര ചടങ്ങുകൾ (Temple Rituals) */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold/25 pb-4 mb-6">
+                <div>
+                  <h4 className="font-display text-xl sm:text-2xl font-extrabold text-gold-light leading-[1.4]">
+                    {t(festivalData.ritualHighlights.title)}
+                  </h4>
+                  <p className="mt-1 text-xs sm:text-sm text-ivory/75">
+                    {t(festivalData.ritualHighlights.subtitle)}
+                  </p>
                 </div>
-              );
-            })}
+                <span className="inline-flex w-fit items-center rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold-light">
+                  {lang === 'ml'
+                    ? `${festivalData.ritualHighlights.items.length} പ്രധാന ചടങ്ങുകൾ`
+                    : `${festivalData.ritualHighlights.items.length} Sacred Rituals`}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {festivalData.ritualHighlights.items.map((item, idx) => {
+                  const Icon = highlightIconMap[item.icon] || Sparkles;
+                  return (
+                    <div
+                      key={item.id}
+                      className="group relative flex flex-col justify-between rounded-2xl border border-gold/30 bg-maroon-dark/55 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-burgundy/60"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 text-gold-light transition-transform duration-300 group-hover:scale-105">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="font-serif text-sm font-semibold text-gold/65">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                        </div>
+                        <h5 className="font-display text-base sm:text-[1.04rem] font-bold text-ivory leading-[1.45]">
+                          {t(item.title)}
+                        </h5>
+                        <p className="mt-2 text-xs sm:text-[0.84rem] text-ivory/80 leading-[1.78]">
+                          {t(item.note)}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sub-section 2: സ്റ്റേജ് & കലാപരിപാടികൾ (Stage & Cultural Programs) */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold/25 pb-4 mb-6">
+                <div>
+                  <h4 className="font-display text-xl sm:text-2xl font-extrabold text-gold-light leading-[1.4]">
+                    {t(festivalData.stageHighlights.title)}
+                  </h4>
+                  <p className="mt-1 text-xs sm:text-sm text-ivory/75">
+                    {t(festivalData.stageHighlights.subtitle)}
+                  </p>
+                </div>
+                <span className="inline-flex w-fit items-center rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold-light">
+                  {lang === 'ml'
+                    ? `${festivalData.stageHighlights.items.length} പരിപാടികൾ`
+                    : `${festivalData.stageHighlights.items.length} Programs`}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {festivalData.stageHighlights.items.map((item, idx) => {
+                  const Icon = highlightIconMap[item.icon] || Sparkles;
+                  return (
+                    <div
+                      key={item.id}
+                      className="group relative flex flex-col justify-between rounded-2xl border border-gold/30 bg-maroon-dark/55 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-burgundy/60"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/15 text-gold-light transition-transform duration-300 group-hover:scale-105">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="font-serif text-sm font-semibold text-gold/65">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                        </div>
+                        <h5 className="font-display text-base sm:text-[1.04rem] font-bold text-ivory leading-[1.45]">
+                          {t(item.title)}
+                        </h5>
+                        <p className="mt-2 text-xs sm:text-[0.84rem] text-ivory/80 leading-[1.78]">
+                          {t(item.note)}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </RevealSection>
 

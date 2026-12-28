@@ -160,99 +160,127 @@ export const festivalData = {
   startIso: '2027-01-26T00:00:00+05:30',
   endIso: '2027-01-31T23:59:59+05:30',
 
-  // 10 Official Festival Highlights
-  highlights: [
-    {
-      id: 'kachimundu',
-      icon: 'Handshake',
-      title: { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
-      note: {
-        ml: 'മതസൗഹാർദ്ദത്തിന്റെ പ്രതീകമായി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള സമർപ്പണം',
-        en: 'Traditional offering from the Muslim Tharavadu symbolizing harmony',
-      },
+  // Sub-section 1: Core Temple Rituals (ക്ഷേത്ര ചടങ്ങുകൾ)
+  ritualHighlights: {
+    title: { ml: 'ക്ഷേത്ര ചടങ്ങുകൾ', en: 'Temple Rituals' },
+    subtitle: {
+      ml: 'പൂർവ്വാചാരപ്രകാരം അനുഷ്ഠിക്കുന്ന പ്രധാന ക്ഷേത്ര ചടങ്ങുകൾ',
+      en: 'Core traditional temple rituals observed during the Mahotsavam',
     },
-    {
-      id: 'kodikkoora',
-      icon: 'Flag',
-      title: { ml: 'കൊടിക്കൂറ എഴുന്നള്ളത്ത്', en: 'Kodikkoora Ezhunnallathu' },
-      note: {
-        ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നുള്ള ഭക്തിനിർഭരമായ കൊടിക്കൂറ വരവ്',
-        en: 'Ceremonial procession of the sacred flag from Edathil Tharavadu',
+    items: [
+      {
+        id: 'kachimundu',
+        icon: 'Handshake',
+        title: { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
+        note: {
+          ml: 'മതസൗഹാർദ്ദത്തിന്റെ പ്രതീകമായി മുസ്ലീം തറവാട്ടിൽ നിന്നുള്ള സമർപ്പണം',
+          en: 'Traditional offering from the Muslim Tharavadu symbolizing communal harmony',
+        },
       },
-    },
-    {
-      id: 'kodiyettam',
-      icon: 'Sparkles',
-      title: { ml: 'കൊടിയേറ്റം', en: 'Kodiyettam' },
-      note: {
-        ml: 'താലപ്പൊലി മഹോത്സവത്തിന് പൂർവാചാരപ്രകാരമുള്ള ശുഭാരംഭം',
-        en: 'Sacred ceremonial flag hoisting inaugurating the Mahotsavam',
+      {
+        id: 'kodikkoora',
+        icon: 'Flag',
+        title: { ml: 'കൊടിക്കൂറ എഴുന്നള്ളത്ത്', en: 'Kodikkoora Ezhunnallathu' },
+        note: {
+          ml: 'എടത്തിൽ തറവാട്ടിൽ നിന്നുള്ള ഭക്തിനിർഭരമായ കൊടിക്കൂറ വരവ്',
+          en: 'Devotional ceremonial bringing of the sacred flag from Edathil Tharavadu',
+        },
       },
-    },
-    {
-      id: 'thalappoli-varavu',
-      icon: 'Flame',
-      title: { ml: 'താലപ്പൊലി വരവുകൾ', en: 'Thalappoli Processions' },
-      note: {
-        ml: 'വിളക്കുകളും വാദ്യമേളങ്ങളും ചേർന്ന് ക്ഷേത്രസന്നിധിയിലേക്കുള്ള വരവുകൾ',
-        en: 'Devotional lamp processions arriving at the temple with traditional percussion',
+      {
+        id: 'kodiyettam',
+        icon: 'Sparkles',
+        title: { ml: 'കൊടിയേറ്റം', en: 'Kodiyettam' },
+        note: {
+          ml: 'താലപ്പൊലി മഹോത്സവത്തിന് പൂർവ്വാചാരപ്രകാരമുള്ള ശുഭാരംഭം',
+          en: 'Auspicious ceremonial flag hoisting inaugurating Thalappoli Mahotsavam',
+        },
       },
-    },
-    {
-      id: 'samskarika-sadass',
-      icon: 'Landmark',
-      title: { ml: 'സാംസ്കാരിക സദസ്സ്', en: 'Cultural Assembly' },
-      note: {
-        ml: 'നാടിന്റെ പൈതൃകവും സൗഹാർദ്ദവും പങ്കുവെക്കുന്ന സാംസ്കാരിക സംഗമം',
-        en: 'Community cultural gathering celebrating heritage and unity',
+      {
+        id: 'thalappoli',
+        icon: 'Flame',
+        title: { ml: 'താലപ്പൊലി', en: 'Thalappoli' },
+        note: {
+          ml: 'പ്രധാന ദിവസങ്ങളിൽ അമ്മമാരും, മറ്റു ദിവസങ്ങളിൽ കുഞ്ഞുകുട്ടികളും കോമരത്തിന്റെയും ചുമപ്പന്റെയും കൂടെയെടുക്കുന്ന താലപ്പൊലി.',
+          en: 'Sacred Thalappoli offered alongside the Komaram and Chumappan—by mothers on the main days and by young children on the other days.',
+        },
       },
+    ],
+  },
+
+  // Sub-section 2: Stage & Cultural Programs (സ്റ്റേജ് & കലാപരിപാടികൾ)
+  // Add more stage events cleanly to this `items` array whenever needed.
+  stageHighlights: {
+    title: { ml: 'സ്റ്റേജ് & കലാപരിപാടികൾ', en: 'Stage & Cultural Programs' },
+    subtitle: {
+      ml: 'മഹോത്സവത്തോടനുബന്ധിച്ച് നടക്കുന്ന സാംസ്കാരിക സദസ്സുകളും കലാവിരുന്നുകളും',
+      en: 'Cultural assemblies, stage performances, and community gatherings',
     },
-    {
-      id: 'prabhashanam',
-      icon: 'BookOpen',
-      title: { ml: 'പ്രഭാഷണം', en: 'Spiritual Discourse' },
-      note: {
-        ml: 'ആത്മീയവും സാംസ്കാരികവുമായ പ്രഭാഷണങ്ങൾ',
-        en: 'Enlightening spiritual and cultural discourses',
+    items: [
+      {
+        id: 'samskarika-sadass',
+        icon: 'Landmark',
+        title: { ml: 'സാംസ്കാരിക സദസ്സ്', en: 'Cultural Assembly' },
+        note: {
+          ml: 'നാടിന്റെ പൈതൃകവും സൗഹാർദ്ദവും പങ്കുവെക്കുന്ന സാംസ്കാരിക സംഗമം',
+          en: 'Community cultural gathering celebrating heritage and harmony',
+        },
       },
-    },
-    {
-      id: 'kalaparipadikal',
-      icon: 'Music',
-      title: { ml: 'കലാപരിപാടികൾ', en: 'Cultural Programmes' },
-      note: {
-        ml: 'ഉത്സവരാവുകളെ വർണാഭമാക്കുന്ന വൈവിധ്യമാർന്ന കലാവിരുന്നുകൾ',
-        en: 'Vibrant artistic and cultural performances across festival evenings',
+      {
+        id: 'prabhashanam',
+        icon: 'BookOpen',
+        title: { ml: 'പ്രഭാഷണം', en: 'Spiritual Discourse' },
+        note: {
+          ml: 'ആത്മീയവും സാംസ്കാരികവുമായ പ്രഭാഷണങ്ങൾ',
+          en: 'Enlightening spiritual and cultural discourses',
+        },
       },
-    },
-    {
-      id: 'prasada-oottu',
-      icon: 'Utensils',
-      title: { ml: 'പ്രസാദ ഊട്ട്', en: 'Prasada Oottu' },
-      note: {
-        ml: 'ഭക്തജനങ്ങൾക്കായി ഒരുക്കുന്ന പവിത്രമായ പ്രസാദ ഊട്ട്',
-        en: 'Sacred temple meal offered to devotees in fellowship',
+      {
+        id: 'mimicry-comedy',
+        icon: 'Mic2',
+        title: { ml: 'മിമിക്രി & കോമഡി ഷോ', en: 'Mimicry & Comedy Show' },
+        note: {
+          ml: 'പ്രശസ്ത കലാകാരന്മാർ അണിനിരക്കുന്ന ഹാസ്യവിരുന്നും മിമിക്രിയും',
+          en: 'Lively comedy feast and mimicry performances by renowned artists',
+        },
       },
-    },
-    {
-      id: 'aadaravu',
-      icon: 'Award',
-      title: { ml: 'ആദരവ്', en: 'Felicitation' },
-      note: {
-        ml: 'നാടിന്റെയും സമൂഹത്തിന്റെയും പ്രതിഭകളെ ആദരിക്കുന്ന ചടങ്ങ്',
-        en: 'Ceremony honouring distinguished contributors of the community',
+      {
+        id: 'kalaparipadikal',
+        icon: 'Music',
+        title: { ml: 'കലാപരിപാടികൾ', en: 'Cultural Programs' },
+        note: {
+          ml: 'ഉത്സവരാവുകളെ വർണ്ണാഭമാക്കുന്ന വൈവിധ്യമാർന്ന കലാവിരുന്നുകൾ',
+          en: 'Vibrant artistic and cultural performances across festival evenings',
+        },
       },
-    },
-    {
-      id: 'samapana-sadass',
-      icon: 'Sun',
-      title: { ml: 'സമാപന സദസ്സ്', en: 'Concluding Assembly' },
-      note: {
-        ml: 'മഹോത്സവത്തിന് മംഗളപൂർവ്വമായ സമാപനം കുറിക്കുന്ന സദസ്സ്',
-        en: 'The formal concluding assembly of Thalappoli Mahotsavam 2027',
+      {
+        id: 'prasada-oottu',
+        icon: 'Utensils',
+        title: { ml: 'പ്രസാദ ഊട്ട്', en: 'Prasada Oottu' },
+        note: {
+          ml: 'ഭക്തജനങ്ങൾക്കായി ഒരുക്കുന്ന പവിത്രമായ പ്രസാദ ഊട്ട്',
+          en: 'Sacred temple meal offered to devotees in fellowship',
+        },
       },
-    },
-  ],
+      {
+        id: 'aadaravu',
+        icon: 'Award',
+        title: { ml: 'ആദരവ്', en: 'Felicitation' },
+        note: {
+          ml: 'നാടിന്റെയും സമൂഹത്തിന്റെയും പ്രതിഭകളെ ആദരിക്കുന്ന ചടങ്ങ്',
+          en: 'Ceremony honouring distinguished contributors of the community',
+        },
+      },
+      {
+        id: 'samapana-sadass',
+        icon: 'Sun',
+        title: { ml: 'സമാപന സദസ്സ്', en: 'Concluding Assembly' },
+        note: {
+          ml: 'മഹോത്സവത്തിന് മംഗളപൂർവ്വമായ സമാപനം കുറിക്കുന്ന സദസ്സ്',
+          en: 'The formal concluding assembly of Thalappoli Mahotsavam 2027',
+        },
+      },
+    ],
+  },
 
   // Separate Historic Orkkatteri Chantha Feature
   chantha: {
