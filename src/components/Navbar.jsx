@@ -115,7 +115,7 @@ export default function Navbar() {
             />
           </div>
           <div className="min-w-0">
-            <span className="block font-display text-[0.78rem] sm:text-base lg:text-[1.08rem] font-extrabold text-ivory leading-[1.35] truncate">
+            <span className="block font-anek text-[0.8rem] sm:text-base lg:text-[1.08rem] font-bold text-ivory leading-[1.35] truncate">
               {t(siteInfo.templeName)}
             </span>
             <span className="hidden sm:block font-serif text-[11px] sm:text-xs tracking-[0.14em] text-gold-light/90 leading-tight truncate">

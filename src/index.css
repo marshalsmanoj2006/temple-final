@@ -7,7 +7,7 @@
     scroll-behavior: smooth;
     background-color: #FFF8E9;
     color: #191715;
-    font-family: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
+    font-family: "Anek Malayalam", "Inter", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -21,14 +21,18 @@
   }
 
   h1, h2 {
-    font-family: "Noto Serif Malayalam", "Playfair Display", Georgia, serif;
-    line-height: 1.42;
+    font-family: "Chilanka", "Anek Malayalam", "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    line-height: 1.46;
+    letter-spacing: 0.01em;
     word-break: break-word;
     overflow-wrap: anywhere;
   }
 
   h3, h4, h5, h6 {
-    line-height: 1.52;
+    font-family: "Anek Malayalam", "Inter", system-ui, sans-serif;
+    line-height: 1.5;
   }
 
   p, li, td, th, label {
@@ -43,6 +47,12 @@
 }
 
 @layer components {
+  .font-display,
+  .font-chilanka,
+  .font-manjari {
+    font-synthesis-weight: none;
+  }
+
   .site-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }

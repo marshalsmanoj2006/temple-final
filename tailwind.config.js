@@ -46,10 +46,12 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Noto Serif Malayalam"', '"Playfair Display"', 'Georgia', 'serif'],
-        serif: ['"Cormorant Garamond"', '"Playfair Display"', '"Noto Serif Malayalam"', 'Georgia', 'serif'],
-        sans: ['"Noto Sans Malayalam"', '"Inter"', 'system-ui', 'sans-serif'],
-        manjari: ['"Manjari"', '"Noto Sans Malayalam"', 'sans-serif'],
+        display: ['"Chilanka"', '"Anek Malayalam"', '"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Playfair Display"', '"Anek Malayalam"', 'Georgia', 'serif'],
+        sans: ['"Anek Malayalam"', '"Inter"', 'system-ui', 'sans-serif'],
+        anek: ['"Anek Malayalam"', '"Inter"', 'system-ui', 'sans-serif'],
+        chilanka: ['"Chilanka"', '"Anek Malayalam"', 'sans-serif'],
+        manjari: ['"Chilanka"', '"Anek Malayalam"', 'sans-serif'],
         latin: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
