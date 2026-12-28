@@ -15,7 +15,7 @@ export default function TempleInfoSection() {
   return (
     <section
       id="location"
-      className="relative bg-ivory-warm py-20 sm:py-28 border-t border-sandstone/70 scroll-mt-20"
+      className="relative bg-ivory-warm py-20 sm:py-28 border-t border-sandstone/70 scroll-mt-28"
     >
       <div className="site-container">
         <RevealSection className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">

@@ -121,7 +121,7 @@ export default function InvitationSection() {
   return (
     <section
       id="invitation"
-      className="relative bg-ivory-warm py-20 sm:py-28 border-y border-sandstone/70 scroll-mt-20"
+      className="relative bg-ivory-warm py-20 sm:py-28 border-y border-sandstone/70 scroll-mt-28"
     >
       <div className="site-container">
         <RevealSection className="text-center max-w-3xl mx-auto mb-10">

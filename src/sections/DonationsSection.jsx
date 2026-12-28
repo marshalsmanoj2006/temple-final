@@ -9,7 +9,7 @@ export default function DonationsSection() {
   return (
     <section
       id="donations"
-      className="relative bg-ivory-warm py-20 sm:py-24 border-b border-sandstone/70 scroll-mt-20"
+      className="relative bg-ivory-warm py-20 sm:py-24 border-b border-sandstone/70 scroll-mt-28"
     >
       <div className="site-container">
         <RevealSection className="max-w-4xl mx-auto">

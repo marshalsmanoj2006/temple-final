@@ -9,7 +9,7 @@ export default function CommitteeSection() {
   return (
     <section
       id="committee"
-      className="relative overflow-hidden bg-temple-maroon text-ivory py-20 sm:py-28 scroll-mt-20"
+      className="relative overflow-hidden bg-temple-maroon text-ivory py-20 sm:py-28 scroll-mt-28"
     >
       <div className="temple-lattice pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
 

@@ -9,7 +9,7 @@ export default function LegendSection() {
   return (
     <section
       id="legend"
-      className="relative overflow-hidden bg-ivory py-20 sm:py-28 scroll-mt-20"
+      className="relative overflow-hidden bg-ivory py-20 sm:py-28 scroll-mt-28"
     >
       <div className="grain-overlay pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
 

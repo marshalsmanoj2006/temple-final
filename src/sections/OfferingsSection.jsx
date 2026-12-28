@@ -19,7 +19,7 @@ export default function OfferingsSection() {
   return (
     <section
       id="offerings"
-      className="relative bg-ivory py-20 sm:py-28 scroll-mt-20"
+      className="relative bg-ivory py-20 sm:py-28 scroll-mt-28"
     >
       <div className="site-container space-y-20">
         {/* PART 1: POOJA TIMINGS */}

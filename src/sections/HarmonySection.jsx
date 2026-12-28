@@ -10,7 +10,7 @@ export default function HarmonySection() {
   return (
     <section
       id="harmony"
-      className="relative overflow-hidden bg-temple-forest text-ivory py-24 sm:py-32 scroll-mt-20"
+      className="relative overflow-hidden bg-temple-forest text-ivory py-24 sm:py-32 scroll-mt-28"
     >
       <div className="temple-lattice pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
       <div

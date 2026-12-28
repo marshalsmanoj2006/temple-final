@@ -45,7 +45,7 @@ export default function FestivalSection() {
   return (
     <section
       id="festival"
-      className="relative overflow-hidden bg-temple-maroon text-ivory py-20 sm:py-28 scroll-mt-20"
+      className="relative overflow-hidden bg-temple-maroon text-ivory py-20 sm:py-28 scroll-mt-28"
     >
       {/* Subtle Architectural Lattice Overlay */}
       <div className="temple-lattice pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />

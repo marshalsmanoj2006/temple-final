@@ -11,7 +11,7 @@ export default function OpeningDaySection() {
   return (
     <section
       id="opening-day"
-      className="relative bg-ivory-warm py-20 sm:py-24 border-y border-sandstone/70 scroll-mt-20"
+      className="relative bg-ivory-warm py-20 sm:py-24 border-y border-sandstone/70 scroll-mt-28"
     >
       <div className="site-container">
         <RevealSection className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">

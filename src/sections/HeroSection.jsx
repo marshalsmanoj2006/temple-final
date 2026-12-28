@@ -38,7 +38,7 @@ export default function HeroSection() {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-maroon-dark pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-maroon-dark pt-24 pb-16 sm:pt-28 lg:pt-36 sm:pb-20"
     >
       {/* Full-screen Temple Photograph with Cinematic Parallax */}
       <motion.div
@@ -49,7 +49,6 @@ export default function HeroSection() {
           src={siteInfo.heroImage}
           alt={t(siteInfo.templeName)}
           className="h-full w-full object-cover object-center hero-ken-burns"
-          fetchPriority="high"
         />
       </motion.div>
 

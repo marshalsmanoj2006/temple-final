@@ -10,7 +10,7 @@ export default function ChomappanKothuSection() {
   return (
     <section
       id="chomappan-kothu"
-      className="relative overflow-hidden bg-charcoal text-ivory py-24 sm:py-32 scroll-mt-20"
+      className="relative overflow-hidden bg-charcoal text-ivory py-24 sm:py-32 scroll-mt-28"
     >
       {/* Dramatic Vermilion & Antique Gold Sanctum Aura */}
       <div

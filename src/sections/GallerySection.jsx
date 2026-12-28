@@ -30,7 +30,7 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative bg-ivory py-20 sm:py-28 scroll-mt-20"
+      className="relative bg-ivory py-20 sm:py-28 scroll-mt-28"
     >
       <div className="site-container">
         <RevealSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
