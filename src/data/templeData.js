@@ -1145,11 +1145,6 @@ export const vazhipaduData = {
         },
       ],
     },
-    {
-      id: 'general',
-      title: { ml: 'പൊതുവായ വഴിപാടുകൾ', en: 'General Temple Offerings' },
-      items: [],
-    },
   ],
 };
 

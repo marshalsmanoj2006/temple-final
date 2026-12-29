@@ -163,11 +163,11 @@ export default function OfferingsSection() {
             )}
           </div>
 
-          {/* Interactive 3 Category Selector */}
+          {/* Interactive 2 Category Selector (Shiva & Bhagavathi Shrines) */}
           <div
             role="tablist"
             aria-label={t(vazhipaduData.heading)}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-5xl mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto"
           >
             {vazhipaduData.categories.map((cat) => {
               const active = cat.id === selectedCategory.id;
