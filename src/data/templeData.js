@@ -601,7 +601,6 @@ export const harmonyData = {
     en: '“A timeless tradition weaving everyone together in bonds of unity beyond caste or creed.”',
   },
   values: [
-    { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachimundu Offering' },
     { ml: 'പരസ്പര വിശ്വാസം', en: 'Mutual Trust' },
     { ml: 'സാഹോദര്യം', en: 'Brotherhood' },
     { ml: 'മതസൗഹാർദ്ദം', en: 'Communal Harmony' },
