@@ -396,11 +396,6 @@ export default function FestivalSection() {
                       ? 'ഏറാമല ഗ്രാമപഞ്ചായത്ത് നേതൃത്വം'
                       : 'Led by Eramala Grama Panchayat'}
                   </span>
-                  <span className="inline-flex items-center rounded-xl border border-gold bg-gold/20 px-4 py-2 text-xs sm:text-sm font-extrabold text-gold-light">
-                    {lang === 'ml'
-                      ? '28.5% വരുമാന വിഹിതം ക്ഷേത്ര കമ്മിറ്റിക്ക്'
-                      : '28.5% Annual Revenue Share to Temple'}
-                  </span>
                 </div>
               </div>
             </div>

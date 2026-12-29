@@ -326,7 +326,7 @@ export const festivalData = {
       },
       {
         id: 'panchayat-revival',
-        badge: { ml: '28.5% വരുമാന വിഹിതം', en: '28.5% Temple Revenue Share' },
+        badge: { ml: 'പുനരുദ്ധാരണം', en: 'Revival & Governance' },
         title: {
           ml: 'ഏറാമല ഗ്രാമപഞ്ചായത്തിന്റെ പുനരുദ്ധാരണവും 28.5% വരുമാന വിഹിതവും',
           en: 'Eramala Grama Panchayat Revival & 28.5% Revenue Share',
