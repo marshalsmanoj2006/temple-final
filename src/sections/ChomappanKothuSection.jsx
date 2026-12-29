@@ -56,7 +56,7 @@ export default function ChomappanKothuSection() {
             <OrnamentDivider light className="!justify-start pt-2" />
           </RevealSection>
 
-          {/* Right: Bespoke Dual-Komaram Architectural Motif (or Authentic Photo when supplied) */}
+          {/* Right: Bespoke Komaram & Chomappan Architectural Motif (or Authentic Photo when supplied) */}
           <RevealSection delay={0.12} className="lg:col-span-5">
             {chomappanKothuData.authenticPhoto ? (
               <div className="overflow-hidden rounded-2xl border border-gold/45 shadow-sanctum">
@@ -74,14 +74,14 @@ export default function ChomappanKothuSection() {
                   aria-hidden="true"
                 />
 
-                {/* Abstract Ceremonial Twin-Arcs Motif representing Two Komarams in unison */}
+                {/* Abstract Ceremonial Twin-Arcs Motif representing Komaram and Chomappan in unison */}
                 <svg
                   viewBox="0 0 280 220"
                   className="mx-auto w-56 sm:w-64 h-auto text-gold"
                   fill="none"
                   aria-hidden="true"
                 >
-                  {/* Interlocking sacred concentric circles symbolizing two Komarams performing together */}
+                  {/* Interlocking sacred concentric circles symbolizing Komaram and Chomappan performing together */}
                   <circle
                     cx="106"
                     cy="110"
@@ -136,7 +136,7 @@ export default function ChomappanKothuSection() {
                   {t(chomappanKothuData.title)}
                 </h3>
                 <p className="mt-1 font-serif text-sm tracking-[0.16em] text-ivory/70 uppercase">
-                  Two Komarams in Sacred Unison
+                  Komaram &amp; Chomappan in Sacred Unison
                 </p>
 
                 <div className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-gold/25 bg-black/30 px-4 py-3 text-xs text-ivory/75">

@@ -110,8 +110,8 @@ export const aboutData = {
       en: 'Located in Orkkatteri, Vadakara, Kozhikode (673501), Orkkatteri Sree Shiva Bhagavathi Temple is a revered sanctuary of devotion and heritage. The origin legend of Lord Shiva linked with Idathil Tharavadu and the cherished tradition of Goddess Bhagavathi from Kodungallur give this temple a singular place in Kerala’s living cultural legacy.',
     },
     {
-      ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
-      en: 'Thalappoli Mahotsavam celebrated by the entire community beyond caste or creed, the traditional Kachi Mundu offering from Kayakkodi Muslim Tharavadu, the historic Orkkatteri Chantha, and the rare Chomappan Kothu ritual performed by two Komarams define the enduring spirit of this sacred shrine.',
+      ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
+      en: 'Thalappoli Mahotsavam celebrated by the entire community beyond caste or creed, the traditional Kachi Mundu offering from Kayakkodi Muslim Tharavadu, the historic Orkkatteri Chantha, and the rare Chomappan Kothu ritual performed together by the Komaram and Chomappan define the enduring spirit of this sacred shrine.',
     },
   ],
   pillars: [
@@ -466,8 +466,8 @@ export const legendData = {
           en: 'The historic Orkkatteri Chantha, its traditional cattle market (Kannukali Chantha), and Thalappoli Mahotsavam stand at the heart of Orkkatteri’s cultural identity—uniting communal harmony, local heritage, and shared fellowship across the entire region.',
         },
         {
-          ml: 'ഈ ഉത്സവത്തിലെ ഏറ്റവും അപൂർവ്വവും ശ്രദ്ധേയവുമായ ചടങ്ങുകളിലൊന്നാണ് രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്ത്. പാരമ്പര്യവും ഭക്തിയും സമന്വയിക്കുന്ന ഈ ആചാരം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക തനിമയ്ക്ക് വേറിട്ട മുഖം നൽകുന്നു.',
-          en: 'Among the festival’s most distinctive traditions is Chomappan Kothu, an extraordinary sacred ritual performed together by two Komarams, giving Orkkatteri’s festival an unmistakable heritage identity.',
+          ml: 'ഈ ഉത്സവത്തിലെ ഏറ്റവും അപൂർവ്വവും ശ്രദ്ധേയവുമായ ചടങ്ങുകളിലൊന്നാണ് കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്ത്. പാരമ്പര്യവും ഭക്തിയും സമന്വയിക്കുന്ന ഈ ആചാരം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക തനിമയ്ക്ക് വേറിട്ട മുഖം നൽകുന്നു.',
+          en: 'Among the festival’s most distinctive traditions is Chomappan Kothu, an extraordinary sacred ritual performed together by the Komaram and Chomappan, giving Orkkatteri’s festival an unmistakable heritage identity.',
         },
       ],
     },
@@ -483,12 +483,12 @@ export const chomappanKothuData = {
     en: 'Chomappan Kothu',
   },
   headline: {
-    ml: 'രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വവും ചരിത്രപരവുമായ ചടങ്ങ്.',
-    en: 'A rare and historic sacred ritual performed together by two Komarams.',
+    ml: 'കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന അപൂർവ്വവും ചരിത്രപരവുമായ ചടങ്ങ്.',
+    en: 'A rare and historic sacred ritual performed together by the Komaram and Chomappan.',
   },
   description: {
-    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ താലപ്പൊലി മഹോത്സവത്തിന്റെ സവിശേഷതകളിൽ പ്രധാനപ്പെട്ട ഒന്നാണ് ചോമപ്പൻ കൊത്ത്. രണ്ട് കോമരങ്ങൾ ഒന്നിച്ച് അണിനിരന്ന് അനുഷ്ഠിക്കുന്ന ഈ അപൂർവ്വ പാരമ്പര്യ ചടങ്ങ് ഭക്തിയുടെയും നാട്ടുപൈതൃകത്തിന്റെയും അതുല്യമായ സാക്ഷ്യമാണ്.',
-    en: 'Chomappan Kothu is one of the defining spiritual highlights of Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple. Performed in synchronized sacred presence by two Komarams, this rare ceremonial tradition preserves a cherished legacy unique to the land.',
+    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ താലപ്പൊലി മഹോത്സവത്തിന്റെ സവിശേഷതകളിൽ പ്രധാനപ്പെട്ട ഒന്നാണ് ചോമപ്പൻ കൊത്ത്. കോമരവും ചോമപ്പനും ഒന്നിച്ച് അണിനിരന്ന് അനുഷ്ഠിക്കുന്ന ഈ അപൂർവ്വ പാരമ്പര്യ ചടങ്ങ് ഭക്തിയുടെയും നാട്ടുപൈതൃകത്തിന്റെയും അതുല്യമായ സാക്ഷ്യമാണ്.',
+    en: 'Chomappan Kothu is one of the defining spiritual highlights of Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple. Performed in sacred unison by the Komaram and Chomappan, this rare ceremonial tradition preserves a cherished legacy unique to the land.',
   },
   // Set authenticPhoto to a verified photograph path once provided by the temple committee
   authenticPhoto: null,
@@ -749,7 +749,7 @@ export const galleryData = {
         en: 'Chomappan Kothu — Archive',
       },
       caption: {
-        ml: 'രണ്ട് കോമരങ്ങൾ ചേർന്നാടുന്ന അപൂർവ്വ ചടങ്ങിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
+        ml: 'കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന അപൂർവ്വ ചടങ്ങിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
         en: 'Authentic photographs of the rare Chomappan Kothu ritual will be added soon.',
       },
     },
