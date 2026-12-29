@@ -354,11 +354,12 @@ export default function FestivalSection() {
           </div>
         </RevealSection>
 
-        {/* Separate Featured Spread: Historic Orkkatteri Chantha */}
+        {/* Separate Featured Spread: Complete History of Orkkatteri Chanda */}
         <RevealSection delay={0.1} className="mt-16 sm:mt-24">
-          <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-temple-forest shadow-sanctum">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px]">
+          <div className="relative overflow-hidden rounded-3xl border border-gold/45 bg-temple-forest shadow-sanctum">
+            {/* Top Split Header + Authentic Night Photo */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch border-b border-gold/25">
+              <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px]">
                 <img
                   src={festivalData.chantha.image}
                   alt={t(festivalData.chantha.title)}
@@ -371,8 +372,8 @@ export default function FestivalSection() {
                 />
               </div>
 
-              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
-                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-light">
+              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/50 bg-gold/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-light">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {lang === 'ml'
@@ -385,13 +386,49 @@ export default function FestivalSection() {
                   {t(festivalData.chantha.title)}
                 </h3>
 
-                <p className="text-sm sm:text-base text-gold-pale/90 font-medium">
-                  {festivalData.chantha.datesMalayalam} • {festivalData.chantha.datesEnglish}
+                <p className="text-sm sm:text-base text-gold-pale/95 font-medium leading-[1.75]">
+                  {t(festivalData.chantha.subtitle)}
                 </p>
 
-                <p className="text-sm sm:text-base text-ivory/90 leading-[1.9] max-w-[62ch]">
-                  {t(festivalData.chantha.description)}
-                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <span className="inline-flex items-center rounded-xl border border-gold/45 bg-forest-dark/70 px-4 py-2 text-xs sm:text-sm font-bold text-gold-light">
+                    {lang === 'ml'
+                      ? 'ഏറാമല ഗ്രാമപഞ്ചായത്ത് നേതൃത്വം'
+                      : 'Led by Eramala Grama Panchayat'}
+                  </span>
+                  <span className="inline-flex items-center rounded-xl border border-gold bg-gold/20 px-4 py-2 text-xs sm:text-sm font-extrabold text-gold-light">
+                    {lang === 'ml'
+                      ? '28.5% വരുമാന വിഹിതം ക്ഷേത്ര കമ്മിറ്റിക്ക്'
+                      : '28.5% Annual Revenue Share to Temple'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3 Historical Milestones of Orkkatteri Chanda */}
+            <div className="p-6 sm:p-8 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                {festivalData.chantha.historyPoints.map((point, idx) => (
+                  <article
+                    key={point.id}
+                    className="flex flex-col rounded-2xl border border-gold/30 bg-forest-dark/65 p-6 backdrop-blur-sm transition-colors hover:border-gold/70"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <span className="inline-flex items-center rounded-full border border-gold/40 bg-gold/15 px-3 py-0.5 text-[11px] sm:text-xs font-bold text-gold-light">
+                        {t(point.badge)}
+                      </span>
+                      <span className="font-serif text-sm font-semibold text-gold/70">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-lg sm:text-[1.15rem] font-bold text-ivory leading-[1.45]">
+                      {t(point.title)}
+                    </h4>
+                    <p className="mt-2.5 text-sm text-ivory/85 leading-[1.88]">
+                      {t(point.text)}
+                    </p>
+                  </article>
+                ))}
               </div>
             </div>
           </div>

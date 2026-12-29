@@ -110,8 +110,8 @@ export const aboutData = {
       en: 'Located in Orkkatteri, Vadakara, Kozhikode (673501), Orkkatteri Sree Shiva Bhagavathi Temple is a revered sanctuary of devotion and heritage. The origin legend of Lord Shiva linked with Idathil Tharavadu and the cherished tradition of Goddess Bhagavathi from Kodungallur give this temple a singular place in Kerala’s living cultural legacy.',
     },
     {
-      ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
-      en: 'Thalappoli Mahotsavam celebrated by the entire community beyond caste or creed, the traditional Kachi Mundu offering from Kayakkodi Muslim Tharavadu, the historic Orkkatteri Chantha, and the rare Chomappan Kothu ritual performed together by the Komaram and Chomappan define the enduring spirit of this sacred shrine.',
+      ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
+      en: 'Thalappoli Mahotsavam celebrated by the entire community beyond caste or creed, the traditional Kachi Mundu offering from Kayakkadi Muslim Tharavadu, the historic Orkkatteri Chanda, and the rare Chomappan Kothu ritual performed together by the Komaram and Chomappan define the enduring spirit of this sacred shrine.',
     },
   ],
   pillars: [
@@ -125,8 +125,8 @@ export const aboutData = {
     {
       title: { ml: 'മതസൗഹാർദ്ദ പാരമ്പര്യം', en: 'Enduring Communal Harmony' },
       detail: {
-        ml: 'കായക്കൊടി മുസ്ലിം തറവാടുമായുള്ള കാലാതീതമായ സാഹോദര്യ ബന്ധം.',
-        en: 'Timeless brotherhood shared with Kayakkodi Muslim Tharavadu.',
+        ml: 'കായക്കടി മുസ്ലിം തറവാടുമായുള്ള കാലാതീതമായ സാഹോദര്യ ബന്ധം.',
+        en: 'Timeless brotherhood shared with Kayakkadi Muslim Tharavadu.',
       },
     },
     {
@@ -298,19 +298,57 @@ export const festivalData = {
     ],
   },
 
-  // Separate Historic Orkkatteri Chantha Feature
+  // Separate Historic Orkkatteri Chanda Complete History Feature
   chantha: {
     title: {
-      ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്ത',
-      en: 'Historic Orkkatteri Chantha',
+      ml: 'ഓർക്കാട്ടേരി ചന്ത (ജനുവരി 26 – ഫെബ്രുവരി 5)',
+      en: 'Orkkatteri Chanda (January 26 – February 5)',
     },
-    datesMalayalam: '2027 ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ',
+    subtitle: {
+      ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്ര താലപ്പൊലി മഹോത്സവത്തോടനുബന്ധിച്ചുള്ള ചന്ത',
+      en: 'The historic fair held alongside Orkkatteri Sree Shiva Bhagavathi Temple Thalappoli Mahotsavam',
+    },
+    datesMalayalam: '2027 ജനുവരി 26 – ഫെബ്രുവരി 5',
     datesEnglish: 'January 26 – February 5, 2027',
     image: '/images/chantha-heritage.jpg',
-    description: {
-      ml: 'താലപ്പൊലി മഹോത്സവത്തോടനുബന്ധിച്ച് നടക്കുന്ന ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും കന്നുകാലിച്ചന്തയും വടക്കൻ കേരളത്തിന്റെ കാർഷിക-വ്യാപാര ചരിത്രത്തിലെ ശ്രദ്ധേയമായ അധ്യായമാണ്. ജനുവരി 26 മുതൽ ഫിബ്രവരി 05 വരെ നീണ്ടുനിൽക്കുന്ന ഈ ചന്ത വിവിധ ദേശങ്ങളിൽ നിന്നുള്ള കർഷകരെയും കച്ചവടക്കാരെയും നാട്ടുകാരെയും ഒന്നിപ്പിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും പാരമ്പര്യത്തിന്റെയും കൂട്ടായ്മയാണ്.',
-      en: 'Held alongside Thalappoli Mahotsavam from January 26 to February 5, 2027, the historic Orkkatteri Chantha and its renowned cattle market (Kannukali Chantha) form a living chapter of North Kerala’s agrarian and cultural heritage—bringing farmers, traders, and families together in brotherhood and enduring tradition.',
-    },
+    historyPoints: [
+      {
+        id: 'cattle-fair-origin',
+        badge: { ml: 'ചരിത്രപരമായ തുടക്കം', en: 'Historic Origin' },
+        title: {
+          ml: 'തുടക്കം (കന്നുകാലി ചന്ത)',
+          en: 'Origins as a Cattle Fair',
+        },
+        text: {
+          ml: 'ഇടത്തിൽ തറവാട് ക്ഷേത്രഭരണം നടത്തിയിരുന്ന കാലത്ത്, ക്ഷേത്രത്തിന്റെയും ഉത്സവത്തിന്റെയും ധനസമാഹരണത്തിനായി അന്നത്തെ മലബാർ കളക്ടർക്ക് അപേക്ഷ നൽകി നേടിയ അനുമതിയോടെ തുടങ്ങിയ ഒരു കന്നുകാലി ചന്തയായിരുന്നു ഇത്. കാളവണ്ടികളും കൃഷിക്ക് കാളകളും ഉപയോഗിച്ചിരുന്ന കാലത്തെ പ്രശസ്തമായ ഒരു ചന്തയായിരുന്നു ഓർക്കാട്ടേരി.',
+          en: 'During the era when the Edathil Tharavadu administered the temple, this fair was established as a cattle market with official permission obtained by petitioning the then Malabar Collector to raise funds for the temple and its festival. In the age of bullock carts and plough-based farming, Orkkatteri was renowned across the region for its cattle fair.',
+        },
+      },
+      {
+        id: 'panchayat-revival',
+        badge: { ml: '28.5% വരുമാന വിഹിതം', en: '28.5% Temple Revenue Share' },
+        title: {
+          ml: 'ഏറാമല ഗ്രാമപഞ്ചായത്തിന്റെ പുനരുദ്ധാരണവും 28.5% വരുമാന വിഹിതവും',
+          en: 'Eramala Grama Panchayat Revival & 28.5% Revenue Share',
+        },
+        text: {
+          ml: 'കാലക്രമേണ ചന്തയിലെ വരുമാനം ക്ഷേത്രത്തിന് ലഭിക്കാതായ സാഹചര്യത്തിൽ, അന്നത്തെ ഏറാമല ഗ്രാമപഞ്ചായത്ത് പ്രസിഡന്റ് വി.കെ.കെ. നമ്പ്യാർ, വിവിധ രാഷ്ട്രീയ പാർട്ടികൾ, ക്ഷേത്രസമിതി അംഗങ്ങൾ, നാട്ടുകാർ എന്നിവർ ചേർന്ന് നടത്തിയ യോഗത്തിന്റെ തീരുമാനപ്രകാരമാണ് ചന്ത പുനരുജ്ജീവിപ്പിച്ചത്. നിലവിൽ ഏറാമല ഗ്രാമപഞ്ചായത്തിന്റെ നേതൃത്വത്തിലാണ് ചന്ത നടക്കുന്നത്; ഇതിന്റെ വരുമാനത്തിന്റെ 28.5% വർഷം തോറും ക്ഷേത്ര കമ്മിറ്റിക്ക് ലഭിക്കുന്നു.',
+          en: 'When revenue from the fair gradually stopped reaching the temple, it was revived through a joint meeting led by then Eramala Grama Panchayat President V. K. K. Nambiar along with political parties, temple committee members, and local residents. Today, the fair is organized under the leadership of Eramala Grama Panchayat, and 28.5% of its annual revenue is remitted to the temple committee.',
+        },
+      },
+      {
+        id: 'modern-fair-evolution',
+        badge: { ml: 'ആധുനിക പരിണാമം', en: 'Modern Evolution' },
+        title: {
+          ml: 'കന്നുകാലി ചന്തയിൽ നിന്ന് പ്രദർശന-വിനോദ മേളയിലേക്ക്',
+          en: 'From Cattle Fair to Exhibition & Amusement Fair',
+        },
+        text: {
+          ml: 'യന്ത്രവൽക്കരണത്തോടെ കന്നുകാലികളുടെ ആവശ്യം കുറഞ്ഞതോടെ കന്നുകാലി വ്യാപാരം പതുക്കെ ഇല്ലാതായി. കഴിഞ്ഞ വർഷങ്ങളിൽ കുറഞ്ഞ തോതിലേ കന്നുകാലി കച്ചവടം ഉണ്ടായിരുന്നുള്ളൂവെങ്കിലും, ഇന്ന് വിവിധ വ്യാപാര സ്റ്റാളുകളും വിനോദോപാധികളും നിറഞ്ഞ വടക്കൻ കേരളത്തിലെ പ്രശസ്തമായ പ്രദർശന-വിനോദ മേളയായി ഓർക്കാട്ടേരി ചന്ത വളർന്നിരിക്കുന്നു.',
+          en: 'With agricultural mechanization reducing the need for livestock, cattle trading gradually declined. Though only minimal livestock trade remained in recent years, Orkkatteri Chanda has evolved into a vibrant exhibition, trade, and amusement fair drawing thousands of visitors during the festival season.',
+        },
+      },
+    ],
   },
 
   // Opening Day Timeline (January 26, 2027 / മകരം 12) — ONLY CONFIRMED DETAILS
@@ -429,71 +467,65 @@ export const festivalData = {
 };
 
 // ---------------------------------------------------------------------------
-// 6. TEMPLE HISTORY & LEGEND (ഐതിഹ്യം)
+// 6. TEMPLE HISTORY & COMPLETE LEGENDS (ക്ഷേത്ര ഐതിഹ്യം)
 // ---------------------------------------------------------------------------
 export const legendData = {
   heading: {
-    ml: 'ഐതിഹ്യം',
-    en: 'Temple History & Legend',
+    ml: 'ക്ഷേത്ര ഐതിഹ്യം',
+    en: 'Temple History & Complete Legends',
   },
   subtitle: {
-    ml: 'തലമുറകളിലൂടെ കൈമാറി വന്ന ഓർക്കാട്ടേരിയുടെ ഭക്തിയുടെയും മതമൈത്രിയുടെയും പവിത്ര ചരിത്രം.',
-    en: 'Sacred traditions of devotion, revelation, and communal unity passed across generations of Orkkatteri.',
+    ml: 'ശിവലിംഗത്തിന്റെ ഉത്ഭവം മുതൽ ഭഗവതിയുടെ ആഗമനവും കായക്കടി തറവാട്ടിലെ കാച്ചിമുണ്ട് സമർപ്പണവും വരെ നീളുന്ന ഓർക്കാട്ടേരിയുടെ പവിത്ര ചരിത്രം.',
+    en: 'The complete sacred chronicle of Orkkatteri—from the self-manifested Shiva Lingam and the Kadathanad King’s dream to Goddess Bhagavathi’s arrival and the Kayakkadi Tharavadu tradition.',
   },
   accounts: [
     {
-      id: 'shiva-origin',
+      id: 'shiva-lingam-discovery',
+      number: '01',
       title: {
-        ml: 'ശിവക്ഷേത്ര ഉത്ഭവം',
-        en: 'Origin of the Shiva Shrine',
+        ml: 'ശിവലിംഗത്തിന്റെ ഉത്ഭവം',
+        en: 'Discovery of the Shiva Lingam',
       },
-      image: '/images/temple-exterior.jpg',
-      paragraphs: [
-        {
-          ml: 'പണ്ട് ഇടത്തിൽ തറവാട്ടിലെ ശിവഭക്തയായ ഒരു അമ്മ കൂവ കിളച്ചപ്പോൾ ഒരു കല്ല് കണ്ടതായും, തുമ്പ തട്ടിയ ആ കല്ലിൽ നിന്ന് രക്തം പ്രവഹിച്ചതായുമാണ് ഐതിഹ്യം.',
-          en: 'According to revered oral tradition, long ago a devout Shiva-worshipping mother from the Idathil Tharavadu discovered a stone while digging for arrowroot (koova), and sacred blood flowed from the spot where her tool struck it.',
-        },
-        {
-          ml: 'ദിവ്യസാന്നിധ്യം തിരിച്ചറിഞ്ഞ തറവാട്ടുകാരും നാട്ടുകാരും ഭക്തിപൂർവ്വം അവിടെ ആരാധന ആരംഭിക്കുകയും, ആ പുണ്യഭൂമി ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിന്റെ ആത്മീയ കേന്ദ്രമായി പരിണമിക്കുകയും ചെയ്തു.',
-          en: 'Recognizing the divine presence of Lord Shiva, the family and community began worshipping at that sacred spot, laying the spiritual foundation of Orkkatteri Sree Shiva Bhagavathi Temple.',
-        },
-      ],
+      text: {
+        ml: 'ആയിരക്കണക്കിന് വർഷങ്ങൾക്ക് മുമ്പ് ഇന്നത്തെ ശിവക്ഷേത്രം സ്ഥിതി ചെയ്യുന്ന സ്ഥലം പൂവക്കാടുകളാൽ നിബിഡമായിരുന്നു. ഇടത്തിൽ തറവാട്ടിലെ ഒരു നായർ സ്ത്രീ അവിടെ പൂവ കിളയ്ക്കാൻ എത്തിയപ്പോൾ അവരുടെ തുമ്പ ഒരു ശിലയിൽ തട്ടുകയും, ശിലയിൽ നിന്ന് രക്തം ഒഴുകുകയും ചെയ്തു. രക്തപ്രവാഹം നിലയ്ക്കാതെ വന്നതോടെ സ്ത്രീ ബോധരഹിതയായി. ഇതുകണ്ട ഒരു വഴിപോക്കൻ സമീപത്തെ കുളത്തിൽ നിന്ന് കയ്യിൽ ജലം എടുത്ത് ശിലയിൽ ഒഴിച്ചതോടെയാണ് രക്തപ്രവാഹം നിന്നത്.',
+        en: 'Centuries ago, the site of the present-day Shiva temple was covered in dense foliage. A Nair woman from the Edathil Tharavadu arrived there to dig, and her spade struck a stone, causing blood to flow continuously. When she fainted, a passerby fetched water in his hands from a nearby pond and poured it over the stone, immediately stopping the flow.',
+      },
     },
     {
-      id: 'bhagavathi-harmony',
+      id: 'ashtamangalya-kings-dream',
+      number: '02',
       title: {
-        ml: 'ഭഗവതിയും മതമൈത്രിയും',
-        en: 'Bhagavathi and Communal Harmony',
+        ml: 'അഷ്ടമംഗല്യ പ്രശ്നവും കടത്തനാട് രാജാവിന്റെ സ്വപ്നവും',
+        en: 'Ashtamangalya Prasnam & The King’s Dream',
       },
-      image: '/images/vilakku-evening.jpg',
-      paragraphs: [
-        {
-          ml: 'കൊടുങ്ങല്ലൂരിൽ നിന്നെത്തിയ ഭഗവതി പുതുക്കുളങ്ങരയിൽ വെച്ച് കായക്കൊടി മുസ്ലിം തറവാട്ടിലെ പാത്തുമ്മയ്ക്ക് ദർശനം നൽകിയെന്നും, ഇതിന്റെ സ്മരണയ്ക്കായി പള്ളി നിർമ്മിക്കാൻ സ്ഥലം നൽകിയെന്നും ഐതിഹ്യമുണ്ട്.',
-          en: 'Legend recounts that Goddess Bhagavathi, arriving from Kodungallur, granted a divine vision to Pathumma of the Kayakkodi Muslim Tharavadu at Puthukkulangara, and in sacred remembrance of this blessing, land was gifted to build a mosque.',
-        },
-        {
-          ml: 'ഇന്നും ഉത്സവകാലത്ത് ഭഗവതിക്ക് ചാർത്താനുള്ള പട്ടും കാച്ചി മുണ്ടും കായക്കൊടി മുസ്ലിം തറവാട്ടിൽ നിന്നാണ് കൊണ്ടുവരുന്നത്.',
-          en: 'To this very day, during the festival season, the ceremonial silk (pattu) and kachi mundu offered to Goddess Bhagavathi are brought from the Kayakkodi Muslim Tharavadu—preserving an inspiring legacy of mutual respect and faith.',
-        },
-      ],
+      text: {
+        ml: 'തുടർന്ന് നടന്ന അഷ്ടമംഗല്യ പ്രശ്നത്തിൽ ആ ശില സ്വയംഭൂവായ ശിവലിംഗമാണെന്നും അവിടെ ക്ഷേത്രം പണിയണമെന്നും തെളിഞ്ഞു. അരുളപ്പാട് ലഭിച്ച ഇടത്തിൽ തറവാട്ടിലെ അമ്മ, തന്റെ കുട്ടിയെ കടത്തനാട് രാജാവിന്റെ അടുത്തേക്ക് അയച്ചു. തലേദിവസം ഇതേ സ്വപ്നം കണ്ടിരുന്ന രാജാവ്, ഈ പ്രദേശത്തിന്റെ വാഴുന്നസ്ഥാനവും ക്ഷേത്രനിർമ്മാണത്തിനും പരിപാലനത്തിനുമായി വേണ്ട സ്ഥലവും ധനവും ഇടത്തിൽ തറവാടിനെ ഏൽപ്പിച്ചു. അങ്ങനെയാണ് ഇവിടെ ശിവക്ഷേത്രം ഉയർന്നത്.',
+        en: 'An Ashtamangalya Prasnam held afterward revealed the stone to be a self-manifested Shiva Lingam requiring a temple. Receiving a divine oracle, the elder mother of Edathil Tharavadu sent her child to the Kadathanad King. Having seen the exact same dream the previous night, the King granted the Edathil Tharavadu the land, funds, and regional authority (vazhunnasthanam) to build and maintain the temple.',
+      },
     },
     {
-      id: 'chantha-thalappoli',
+      id: 'bhagavathi-arrival',
+      number: '03',
       title: {
-        ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും താലപ്പൊലിയും',
-        en: 'Historic Orkkatteri Chantha & Thalappoli',
+        ml: 'ഭഗവതിയുടെ ആഗമനവും പുതുക്കുളങ്ങരയും',
+        en: 'Arrival of Goddess Bhagavathi',
       },
-      image: '/images/chantha-heritage.jpg',
-      paragraphs: [
-        {
-          ml: 'ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും കന്നുകാലിച്ചന്തയും, താലപ്പൊലി മഹോത്സവവും ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക പൈതൃകത്തിന്റെ അവിഭാജ്യ ഘടകങ്ങളാണ്. മതസൗഹാർദ്ദവും നാടിന്റെ പാരമ്പര്യവും കൂട്ടായ്മയും ഒത്തുചേരുന്ന ഈ കാലം പ്രദേശത്തിന്റെയാകെ ഉത്സവമായി മാറുന്നു.',
-          en: 'The historic Orkkatteri Chantha, its traditional cattle market (Kannukali Chantha), and Thalappoli Mahotsavam stand at the heart of Orkkatteri’s cultural identity—uniting communal harmony, local heritage, and shared fellowship across the entire region.',
-        },
-        {
-          ml: 'ഈ ഉത്സവത്തിലെ ഏറ്റവും അപൂർവ്വവും ശ്രദ്ധേയവുമായ ചടങ്ങുകളിലൊന്നാണ് കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്ത്. പാരമ്പര്യവും ഭക്തിയും സമന്വയിക്കുന്ന ഈ ആചാരം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരിക തനിമയ്ക്ക് വേറിട്ട മുഖം നൽകുന്നു.',
-          en: 'Among the festival’s most distinctive traditions is Chomappan Kothu, an extraordinary sacred ritual performed together by the Komaram and Chomappan, giving Orkkatteri’s festival an unmistakable heritage identity.',
-        },
-      ],
+      text: {
+        ml: 'ശിവക്ഷേത്ര നിർമ്മാണത്തിന് ശേഷം, ഓർക്കാട്ടേരിയിലെ ശിവചൈതന്യവും സാമീപ്യവും അറിഞ്ഞ് കൊടുങ്ങല്ലൂരിൽ നിന്നും ഭഗവതി ഇവിടേക്ക് എഴുന്നള്ളി. ഇന്ന് പ്രധാന എഴുന്നള്ളത്ത് നടക്കുന്ന പുതുക്കുളങ്ങരയിലാണ് ദേവി എത്തിയത്.',
+        en: 'After the Shiva temple was established, Goddess Bhagavathi traveled from Kodungallur, drawn by the divine presence of Shiva in Orkkatteri. She arrived at Puthukulangara—the sacred place where the main festival procession takes place today.',
+      },
+    },
+    {
+      id: 'kayakkadi-kachimundu',
+      number: '04',
+      title: {
+        ml: 'കായക്കടി തറവാടും കാച്ചിമുണ്ട് സമർപ്പണവും',
+        en: 'Kayakkadi Tharavadu & Kachimundu Offering',
+      },
+      text: {
+        ml: 'പുതുക്കുളങ്ങരയിലെ കുളത്തിൽ കുളിക്കാനിറങ്ങിയ ദേവി ഉടുതുണിക്ക് മറുതുണിയില്ലാതെ നിൽക്കുമ്പോൾ, സമീപത്തെ കായക്കടി മുസ്ലീം തറവാട്ടിലെ ഒരു സ്ത്രീ താൻ ഉപയോഗിക്കുന്ന കാച്ചിമുണ്ട് ദേവിക്ക് നൽകി. പ്രീതയായ ദേവി വിശ്വരൂപം കാണിച്ച് അനുഗ്രഹിക്കുകയും, ആ ഉപകാരസ്മരണയ്ക്കായി തന്റെ ഉത്സവവേളകളിൽ പ്രതീകാത്മകമായി കാച്ചിമുണ്ട് സമർപ്പിക്കണമെന്ന് അരുളപ്പാട് നൽകുകയും ചെയ്തു. ഇതിന്റെ ഭാഗമായി ഇന്നും മകരം 12-ന് കൊടിയേറ്റ ദിവസം രാവിലെ കായക്കടി തറവാട്ടിൽ നിന്ന് കാച്ചിമുണ്ട് ദേവിക്ക് സമർപ്പിക്കുന്നു.',
+        en: 'When the Goddess stepped into the Puthukulangara pond to bathe with no spare cloth to wear, a Muslim woman from the nearby Kayakkadi Tharavadu offered her own kachimundu. Pleased, the Goddess revealed her divine form (vishwaroopam) and instructed that a symbolic kachimundu offering be presented during her festival in remembrance of this kindness. Honoring this legend, the kachimundu is still brought from the Kayakkadi Tharavadu on the morning of Makaram 12 (the day of Kodiyettam).',
+      },
     },
   ],
 };
@@ -553,29 +585,70 @@ export const chomappanKothuData = {
 };
 
 // ---------------------------------------------------------------------------
-// 8. RELIGIOUS & CULTURAL HARMONY SECTION
+// 8. COMMUNAL HARMONY & PARTICIPATING COMMUNITIES (മതസൗഹാർദ്ദവും സമൂഹപങ്കാളിത്തവും)
 // ---------------------------------------------------------------------------
 export const harmonyData = {
   heading: {
-    ml: 'മതസൗഹാർദ്ദത്തിന്റെ പുണ്യപാരമ്പര്യം',
-    en: 'Sacred Tradition of Religious & Cultural Harmony',
+    ml: 'മതസൗഹാർദ്ദവും സമൂഹപങ്കാളിത്തവും',
+    en: 'Communal Harmony & Participating Communities',
+  },
+  subtitle: {
+    ml: 'ജാതിമതഭേദമന്യേ, ഹിന്ദുമതത്തിലെ ഉച്ചനീചത്വങ്ങൾ നിറഞ്ഞുനിന്ന കാലഘട്ടത്തിൽ പോലും എല്ലാ വിഭാഗങ്ങൾക്കും സഹോദര മതത്തിനും പ്രാതിനിധ്യം നൽകിക്കൊണ്ട് തുടങ്ങിയ ഈ ഉത്സവം ഒരു നാടിന്റെ മുഴുവൻ വികാരമാണ്.',
+    en: 'Started during an era of rigid social hierarchies, the Thalappoli Mahotsavam has always given equal representation to all communities and sister faiths—making it the shared emotion of the entire region.',
   },
   quote: {
     ml: '“ജാതിമത ഭേദമന്യേ എല്ലാവരെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന പാരമ്പര്യം.”',
     en: '“A timeless tradition weaving everyone together in bonds of unity beyond caste or creed.”',
   },
-  narrative: [
+  communities: [
     {
-      ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രവും കായക്കൊടി മുസ്ലിം തറവാടും തമ്മിലുള്ള ബന്ധം കേരളത്തിന്റെ മതസൗഹാർദ്ദ ചരിത്രത്തിലെ ഹൃദയസ്പർശിയായ അധ്യായമാണ്. പുതുക്കുളങ്ങരയിൽ വെച്ച് കായക്കൊടി മുസ്ലിം തറവാട്ടിലെ പാത്തുമ്മയ്ക്ക് ഭഗവതി ദർശനം നൽകിയതിന്റെ സ്മരണയും, പള്ളി നിർമ്മിക്കാൻ സ്ഥലം നൽകിയ പാരമ്പര്യവും തലമുറകളിലൂടെ ഇന്നും ജീവിക്കുന്നു.',
-      en: 'The sacred bond between Orkkatteri Sree Shiva Bhagavathi Temple and the Kayakkodi Muslim Tharavadu stands as a deeply moving testament to Kerala’s communal harmony. Rooted in Bhagavathi’s darshan to Pathumma at Puthukkulangara and the gifting of land for a mosque, this bond lives vibrantly across generations.',
+      id: 'edathil-tharavadu',
+      icon: 'Landmark',
+      name: { ml: 'ഇടത്തിൽ തറവാട്', en: 'Edathil Tharavadu' },
+      role: {
+        ml: 'പാരമ്പര്യ ക്ഷേത്ര ഭരണാധികാരികൾ',
+        en: 'Traditional temple administrators',
+      },
     },
     {
-      ml: 'ഓരോ ഉത്സവകാലത്തും ജനുവരി 26 രാവിലെ മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണത്തോടെയാണ് താലപ്പൊലി മഹോത്സവത്തിന് തുടക്കം കുറിക്കുന്നത്. പരസ്പര വിശ്വാസവും സാഹോദര്യവും നാടിന്റെ ഐക്യവും പ്രകാശിപ്പിക്കുന്ന ഈ ചടങ്ങ് ഓർക്കാട്ടേരിയുടെ അഭിമാനമാണ്.',
-      en: 'Each festival season opens on the morning of January 26 with the traditional Kachi Mundu offering from the Muslim Tharavadu—a cherished rite radiating mutual trust, brotherhood, and the undivided unity of Orkkatteri.',
+      id: 'kayakkadi-tharavadu',
+      icon: 'Handshake',
+      name: { ml: 'കായക്കടി തറവാട്', en: 'Kayakkadi Tharavadu' },
+      role: {
+        ml: 'കൊടിയേറ്റ ദിനത്തിൽ (മകരം 12) കാച്ചിമുണ്ട് സമർപ്പിക്കുന്ന മുസ്ലീം തറവാട്',
+        en: 'The Muslim family presenting the Kachimundu on Kodiyettam day (Makaram 12)',
+      },
+    },
+    {
+      id: 'onnu-randu-nair',
+      icon: 'Shield',
+      name: { ml: 'ഒന്ന്-രണ്ട് നായർ', en: 'Onnu-Randu Nair' },
+      role: {
+        ml: 'ഭഗവതിയുടെ പരമ്പരാഗത അംഗരക്ഷകർ',
+        en: 'Traditional bodyguards of Goddess Bhagavathi',
+      },
+    },
+    {
+      id: 'naluthara',
+      icon: 'Users',
+      name: { ml: 'നാലുതറ', en: 'Naluthara' },
+      role: {
+        ml: 'ഓർക്കാട്ടേരി പ്രദേശത്തെ എല്ലാ ജനവിഭാഗങ്ങളും ഉൾക്കൊള്ളുന്ന കൂട്ടായ്മ',
+        en: 'The collective community encompassing all sections across Orkkatteri',
+      },
+    },
+    {
+      id: 'padmasali',
+      icon: 'HeartHandshake',
+      name: { ml: 'പത്മശാലി വിഭാഗം', en: 'Padmasali Community' },
+      role: {
+        ml: 'ഓർക്കാട്ടേരി തെരു നിവാസികളായ 22 പത്മശാലി കുടുംബങ്ങൾ',
+        en: 'The 22 Padmasali families residing in Orkkatteri Theru',
+      },
     },
   ],
   values: [
-    { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachi Mundu Samarpanam' },
+    { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachimundu Offering' },
     { ml: 'പരസ്പര വിശ്വാസം', en: 'Mutual Trust' },
     { ml: 'സാഹോദര്യം', en: 'Brotherhood' },
     { ml: 'മതസൗഹാർദ്ദം', en: 'Communal Harmony' },
