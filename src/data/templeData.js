@@ -515,15 +515,41 @@ export const chomappanKothuData = {
     en: 'A rare and historic sacred ritual performed together by the Komaram and Chomappan.',
   },
   description: {
-    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ താലപ്പൊലി മഹോത്സവത്തിന്റെ സവിശേഷതകളിൽ പ്രധാനപ്പെട്ട ഒന്നാണ് ചോമപ്പൻ കൊത്ത്. കോമരവും ചോമപ്പനും ഒന്നിച്ച് അണിനിരന്ന് അനുഷ്ഠിക്കുന്ന ഈ അപൂർവ്വ പാരമ്പര്യ ചടങ്ങ് ഭക്തിയുടെയും നാട്ടുപൈതൃകത്തിന്റെയും അതുല്യമായ സാക്ഷ്യമാണ്.',
-    en: 'Chomappan Kothu is one of the defining spiritual highlights of Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple. Performed in sacred unison by the Komaram and Chomappan, this rare ceremonial tradition preserves a cherished legacy unique to the land.',
+    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ താലപ്പൊലി മഹോത്സവത്തിലെ ഏറ്റവും പ്രധാന ചടങ്ങാണ് ജനുവരി 30 (മകരം 16)-ന് നടക്കുന്ന ചോമപ്പൻ കൊത്ത്. കോമരവും ചോമപ്പനും ഒന്നിച്ച് അണിനിരന്ന് അനുഷ്ഠിക്കുന്ന ഈ അപൂർവ്വ പാരമ്പര്യ ചടങ്ങിൽ, ചോമപ്പൻ കൊത്തിനായി എഴുന്നള്ളുന്ന കോമരത്തിന് ഭക്തർ പരമ്പരാഗതമായ തോട്ടിയുമായി അകമ്പടി സേവിക്കുന്നു.',
+    en: 'Celebrated on the main festival day of January 30 (Makaram 16), Chomappan Kothu is the defining ritual highlight of Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple. Performed in sacred unison by the Komaram and Chomappan, the procession is accompanied by devotees bearing traditional Thotti alongside the Komaram.',
   },
-  // Set authenticPhoto to a verified photograph path once provided by the temple committee
-  authenticPhoto: null,
-  photoPendingNote: {
-    ml: 'ചോമപ്പൻ കൊത്തിന്റെ ഔദ്യോഗിക ചിത്രങ്ങൾ ലഭ്യമാകുന്ന മുറയ്ക്ക് ഇവിടെ ചേർക്കുന്നതാണ്.',
-    en: 'Authentic archival photographs of Chomappan Kothu will be featured here once provided.',
-  },
+  photos: [
+    {
+      id: 'ck-komaram',
+      src: '/images/komaram.jpg',
+      role: 'portrait',
+      title: { ml: 'കോമരം', en: 'Komaram' },
+      caption: {
+        ml: 'ചോമപ്പൻ കൊത്ത് അനുഷ്ഠാനത്തിന്റെ ഭാഗമായുള്ള കോമരം.',
+        en: 'The Komaram during the sacred Chomappan Kothu tradition.',
+      },
+    },
+    {
+      id: 'ck-chomappan',
+      src: '/images/chomappan.jpg',
+      role: 'portrait',
+      title: { ml: 'ചോമപ്പൻ', en: 'Chomappan' },
+      caption: {
+        ml: 'ഓർക്കാട്ടേരി താലപ്പൊലി മഹോത്സവത്തിലെ ചോമപ്പൻ.',
+        en: 'Chomappan during Orkkatteri Thalappoli Mahotsavam.',
+      },
+    },
+    {
+      id: 'ck-thotti',
+      src: '/images/thotti.jpg',
+      role: 'wide',
+      title: { ml: 'തോട്ടി', en: 'Thotti' },
+      caption: {
+        ml: 'ചോമപ്പൻ കൊത്തിനായി എഴുന്നള്ളുന്ന കോമരത്തിന് അകമ്പടിയായി തോട്ടി എടുക്കുന്ന ഭക്തർ.',
+        en: 'Devotees carrying the traditional Thotti accompanying the Komaram on the way to Chomappan Kothu.',
+      },
+    },
+  ],
 };
 
 // ---------------------------------------------------------------------------
@@ -767,18 +793,48 @@ export const galleryData = {
       },
     },
     {
-      id: 'ritual-chomappan-placeholder',
-      src: null,
+      id: 'ritual-komaram',
+      src: '/images/komaram.jpg',
       category: 'rituals',
-      isPlaceholder: true,
-      aspect: 'standard',
+      isPlaceholder: false,
+      aspect: 'portrait',
       title: {
-        ml: 'ചോമപ്പൻ കൊത്ത് — ചിത്രശേഖരം',
-        en: 'Chomappan Kothu — Archive',
+        ml: 'കോമരം — ചോമപ്പൻ കൊത്ത്',
+        en: 'Komaram — Chomappan Kothu',
       },
       caption: {
-        ml: 'കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന അപൂർവ്വ ചടങ്ങിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.',
-        en: 'Authentic photographs of the rare Chomappan Kothu ritual will be added soon.',
+        ml: 'താലപ്പൊലി മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങായ ചോമപ്പൻ കൊത്തിലെ കോമരം.',
+        en: 'The Komaram during the sacred Chomappan Kothu ritual.',
+      },
+    },
+    {
+      id: 'ritual-chomappan',
+      src: '/images/chomappan.jpg',
+      category: 'rituals',
+      isPlaceholder: false,
+      aspect: 'portrait',
+      title: {
+        ml: 'ചോമപ്പൻ — ചോമപ്പൻ കൊത്ത്',
+        en: 'Chomappan — Chomappan Kothu',
+      },
+      caption: {
+        ml: 'ജനുവരി 30 (മകരം 16) പ്രധാന ഉത്സവ ദിനത്തിലെ ചോമപ്പൻ.',
+        en: 'Chomappan on the main festival day of January 30 (Makaram 16).',
+      },
+    },
+    {
+      id: 'ritual-thotti',
+      src: '/images/thotti.jpg',
+      category: 'rituals',
+      isPlaceholder: false,
+      aspect: 'landscape',
+      title: {
+        ml: 'തോട്ടി — കോമരത്തിനുള്ള അകമ്പടി',
+        en: 'Thotti — Accompaniment to the Komaram',
+      },
+      caption: {
+        ml: 'ചോമപ്പൻ കൊത്തിനായി എഴുന്നള്ളുന്ന കോമരത്തിന് അകമ്പടിയായി തോട്ടി എടുക്കുന്ന ഭക്തർ.',
+        en: 'Devotees bearing the traditional Thotti accompanying the Komaram for Chomappan Kothu.',
       },
     },
     {
