@@ -12,6 +12,7 @@ import {
   Utensils,
   Award,
   Sun,
+  Star,
   Calendar,
   ZoomIn,
   X,
@@ -34,6 +35,7 @@ const highlightIconMap = {
   Utensils,
   Award,
   Sun,
+  Star,
 };
 
 export default function FestivalSection() {
@@ -217,6 +219,64 @@ export default function FestivalSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {festivalData.ritualHighlights.items.map((item, idx) => {
                   const Icon = highlightIconMap[item.icon] || Sparkles;
+
+                  if (item.featured) {
+                    return (
+                      <div
+                        key={item.id}
+                        className="group relative sm:col-span-2 lg:col-span-4 overflow-hidden rounded-2xl border-2 border-gold bg-gradient-to-r from-burgundy/95 via-maroon-dark/95 to-burgundy/90 p-6 sm:p-7 shadow-goldGlow transition-all duration-300 hover:border-gold-light"
+                      >
+                        <div
+                          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-gold-light to-transparent"
+                          aria-hidden="true"
+                        />
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                          <div className="space-y-3 max-w-3xl">
+                            <div className="flex flex-wrap items-center gap-3">
+                              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold bg-gold/25 text-gold-light shadow-goldGlow">
+                                <Icon className="h-5 w-5" aria-hidden="true" />
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-gold/20 px-3.5 py-1 text-xs sm:text-sm font-bold text-gold-light">
+                                <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span>{t(item.dateBadge)}</span>
+                              </span>
+                              <span className="font-serif text-sm font-semibold text-gold/80">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                            </div>
+
+                            <h5 className="font-display text-2xl sm:text-3xl font-black text-ivory leading-[1.35]">
+                              {t(item.title)}
+                            </h5>
+
+                            <p className="text-sm sm:text-base text-gold-pale/95 leading-[1.85]">
+                              {t(item.note)}
+                            </p>
+                          </div>
+
+                          {item.targetSection && (
+                            <div className="shrink-0">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  document
+                                    .getElementById(item.targetSection)
+                                    ?.scrollIntoView({ behavior: 'smooth' })
+                                }
+                                className="btn-gold !py-2.5 !px-5 text-xs sm:text-sm"
+                              >
+                                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                <span>
+                                  {lang === 'ml' ? 'ചടങ്ങിനെക്കുറിച്ച് അറിയാം' : 'Explore Ritual'}
+                                </span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  }
+
                   return (
                     <div
                       key={item.id}

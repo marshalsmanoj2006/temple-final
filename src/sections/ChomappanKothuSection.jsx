@@ -1,4 +1,4 @@
-import { Camera } from 'lucide-react';
+import { Calendar, Camera } from 'lucide-react';
 import { chomappanKothuData } from '../data/templeData';
 import { useLanguage } from '../context/LanguageContext';
 import RevealSection from '../components/RevealSection';
@@ -34,11 +34,17 @@ export default function ChomappanKothuSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Distinctive Typographic & Ritual Narrative */}
           <RevealSection className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-vermilion/55 bg-vermilion/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-light">
-              <span className="h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />
-              <span>
-                {lang === 'ml' ? 'സവിശേഷ അനുഷ്ഠാന ചടങ്ങ്' : 'Distinctive Sacred Ritual'}
-              </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-vermilion/55 bg-vermilion/15 px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-light">
+                <span className="h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />
+                <span>
+                  {lang === 'ml' ? 'സവിശേഷ അനുഷ്ഠാന ചടങ്ങ്' : 'Distinctive Sacred Ritual'}
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-gold/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-gold-light">
+                <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <span>{t(chomappanKothuData.dateBadge)}</span>
+              </div>
             </div>
 
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-black text-ivory leading-[1.3]">

@@ -60,13 +60,26 @@ export default function ProgrammeSection() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"
                   />
                 )}
-                <span
-                  className={`block text-[11px] font-semibold ${
-                    active ? 'text-gold-light' : 'text-gold-dark'
-                  }`}
-                >
-                  {lang === 'ml' ? `ദിവസം ${day.dayNumber}` : `Day ${day.dayNumber}`}
-                </span>
+                <div className="flex items-center justify-between gap-1">
+                  <span
+                    className={`block text-[11px] font-semibold ${
+                      active ? 'text-gold-light' : 'text-gold-dark'
+                    }`}
+                  >
+                    {lang === 'ml' ? `ദിവസം ${day.dayNumber}` : `Day ${day.dayNumber}`}
+                  </span>
+                  {day.isMainDay && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        active
+                          ? 'bg-gold text-maroon-dark'
+                          : 'bg-vermilion/15 text-vermilion border border-vermilion/30'
+                      }`}
+                    >
+                      {lang === 'ml' ? 'പ്രധാനം' : 'Main'}
+                    </span>
+                  )}
+                </div>
                 <span className="mt-1 block font-display text-sm sm:text-base font-extrabold leading-[1.35]">
                   {t(day.gregorian)}
                 </span>
@@ -114,18 +127,24 @@ export default function ProgrammeSection() {
                 </div>
                 <span
                   className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                    selectedDay.confirmed
-                      ? 'bg-forest/10 text-forest border border-forest/20'
-                      : 'bg-gold/15 text-gold-dark border border-gold/40'
+                    selectedDay.isMainDay
+                      ? 'bg-vermilion/12 text-vermilion border border-vermilion/35'
+                      : selectedDay.confirmed
+                        ? 'bg-forest/10 text-forest border border-forest/20'
+                        : 'bg-gold/15 text-gold-dark border border-gold/40'
                   }`}
                 >
-                  {selectedDay.confirmed
+                  {selectedDay.isMainDay
                     ? lang === 'ml'
-                      ? 'സ്ഥിരീകരിച്ച ഉത്സവാരംഭ വിവരങ്ങൾ'
-                      : 'Confirmed Opening Schedule'
-                    : lang === 'ml'
-                      ? 'ഉടൻ അപ്ഡേറ്റ് ചെയ്യും'
-                      : 'Pending Publication'}
+                      ? 'പ്രധാന ഉത്സവ ദിനം • ചോമപ്പൻ കൊത്ത്'
+                      : 'Main Festival Day • Chomappan Kothu'
+                    : selectedDay.confirmed
+                      ? lang === 'ml'
+                        ? 'സ്ഥിരീകരിച്ച ഉത്സവാരംഭ വിവരങ്ങൾ'
+                        : 'Confirmed Opening Schedule'
+                      : lang === 'ml'
+                        ? 'ഉടൻ അപ്ഡേറ്റ് ചെയ്യും'
+                        : 'Pending Publication'}
                 </span>
               </div>
 

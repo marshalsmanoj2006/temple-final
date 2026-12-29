@@ -205,6 +205,21 @@ export const festivalData = {
           en: 'Sacred Thalappoli offered alongside the Komaram and Chumappan—by mothers on the main days and by young children on the other days.',
         },
       },
+      {
+        id: 'chomappan-kothu-ritual',
+        icon: 'Star',
+        featured: true,
+        targetSection: 'chomappan-kothu',
+        dateBadge: {
+          ml: 'പ്രധാന ഉത്സവ ദിനം • 2027 ജനുവരി 30 (മകരം 16)',
+          en: 'Main Festival Day • January 30, 2027 (Makaram 16)',
+        },
+        title: { ml: 'ചോമപ്പൻ കൊത്ത്', en: 'Chomappan Kothu' },
+        note: {
+          ml: 'താലപ്പൊലി മഹോത്സവത്തിലെ ഏറ്റവും പ്രധാന ചടങ്ങ് — ജനുവരി 30 (മകരം 16)-ന് കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന അപൂർവ്വവും ചരിത്രപരവുമായ അനുഷ്ഠാനം.',
+          en: 'The main centerpiece ritual of Thalappoli Mahotsavam — performed on January 30 (Makaram 16) in sacred unison by the Komaram and Chomappan.',
+        },
+      },
     ],
   },
 
@@ -388,10 +403,19 @@ export const festivalData = {
     {
       id: 'day-5',
       dayNumber: 5,
+      isMainDay: true,
       gregorian: { ml: 'ജനുവരി 30', en: 'January 30' },
       malayalamMonth: { ml: 'മകരം 16', en: 'Makaram 16' },
-      confirmed: false,
-      events: [],
+      confirmed: true,
+      events: [
+        {
+          time: { ml: 'പ്രധാന ഉത്സവ ദിനം', en: 'Main Festival Day' },
+          description: {
+            ml: 'ചോമപ്പൻ കൊത്ത് — കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങ്. (സമയവിവരം ഉടൻ ചേർക്കുന്നതാണ്.)',
+            en: 'Chomappan Kothu — The main ritual of the festival performed together by the Komaram and Chomappan. (Exact timing will be updated soon.)',
+          },
+        },
+      ],
     },
     {
       id: 'day-6',
@@ -478,6 +502,10 @@ export const legendData = {
 // 7. CHOMAPPAN KOTHU — SPECIAL FEATURE
 // ---------------------------------------------------------------------------
 export const chomappanKothuData = {
+  dateBadge: {
+    ml: 'പ്രധാന ഉത്സവ ദിനം • 2027 ജനുവരി 30 (മകരം 16)',
+    en: 'Main Festival Day • January 30, 2027 (Makaram 16)',
+  },
   title: {
     ml: 'ചോമപ്പൻ കൊത്ത്',
     en: 'Chomappan Kothu',
