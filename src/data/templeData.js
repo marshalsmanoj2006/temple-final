@@ -106,8 +106,8 @@ export const aboutData = {
   },
   paragraphs: [
     {
-      ml: 'കോഴിക്കോട് ജില്ലയിലെ വടകരയിൽ സ്ഥിതി ചെയ്യുന്ന ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം ഭക്തിയുടെയും പൈതൃകത്തിന്റെയും പുണ്യസന്നിധിയാണ്. ഇടത്തിൽ തറവാട്ടിലെ ഭക്തയായ അമ്മയുമായി ബന്ധപ്പെട്ട ശിവക്ഷേത്ര ഉത്ഭവവും, കൊടുങ്ങല്ലൂരിൽ നിന്നെത്തിയ ഭഗവതിയുടെ മതമൈത്രി പാരമ്പര്യവും ഈ ക്ഷേത്രത്തെ കേരളത്തിന്റെ സാംസ്കാരിക പൈതൃകത്തിൽ വേറിട്ടതാക്കുന്നു.',
-      en: 'Located in Orkkatteri, Vadakara, Kozhikode (673501), Orkkatteri Sree Shiva Bhagavathi Temple is a revered sanctuary of devotion and heritage. The origin legend of Lord Shiva linked with Idathil Tharavadu and the cherished tradition of Goddess Bhagavathi from Kodungallur give this temple a singular place in Kerala’s living cultural legacy.',
+      ml: 'കോഴിക്കോട് ജില്ലയിലെ വടകരയിൽ സ്ഥിതി ചെയ്യുന്ന ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം ഭക്തിയുടെയും പൈതൃകത്തിന്റെയും പുണ്യസന്നിധിയാണ്. വെറും 200 മീറ്റർ മാത്രം അകലത്തിൽ സ്ഥിതി ചെയ്യുന്ന ശിവക്ഷേത്രവും ഭഗവതി ക്ഷേത്രവും രണ്ട് ക്ഷേത്രങ്ങളാണെങ്കിലും, എല്ലാ ആചാരാനുഷ്ഠാനങ്ങളും പരസ്പരം അഭേദ്യമായി ബന്ധപ്പെട്ടിരിക്കുന്നതിനാൽ ഒറ്റ ക്ഷേത്രമായാണ് അറിയപ്പെടുന്നത്.',
+      en: 'Located in Orkkatteri, Vadakara, Kozhikode (673501), Orkkatteri Sree Shiva Bhagavathi Temple is a revered sanctuary of devotion and heritage. Although the Shiva Temple and Bhagavathi Temple are two sanctuaries situated just 200 metres apart, every ritual is so deeply interwoven that both are always cherished and spoken of together as one unified temple.',
     },
     {
       ml: 'ജാതിമത ഭേദമന്യേ നാടൊന്നാകെ പങ്കുചേരുന്ന താലപ്പൊലി മഹോത്സവവും, കായക്കടി മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗത കാച്ചിമുണ്ട് സമർപ്പണവും, ചരിത്രപ്രസിദ്ധമായ ഓർക്കാട്ടേരി ചന്തയും, കോമരവും ചോമപ്പനും ചേർന്നാടുന്ന ചോമപ്പൻ കൊത്തും ഈ പുണ്യഭൂമിയുടെ അതുല്യമായ അടയാളങ്ങളാണ്.',
@@ -1005,32 +1005,145 @@ export const poojaData = {
 };
 
 // ---------------------------------------------------------------------------
-// 14. VAZHIPADU / OFFERINGS (NO INVENTED OFFERINGS OR PRICES)
+// 14. VAZHIPADU / OFFERINGS (OFFICIAL TEMPLE RATE BOARD — SHIVA & BHAGAVATHI)
 // ---------------------------------------------------------------------------
 export const vazhipaduData = {
   heading: {
     ml: 'വഴിപാടുകൾ',
     en: 'Vazhipadu / Offerings',
   },
-  published: false,
+  twinShrineNote: {
+    ml: 'ശിവക്ഷേത്രവും ഭഗവതി ക്ഷേത്രവും തമ്മിൽ വെറും 200 മീറ്റർ മാത്രം അകലമാണുള്ളത്. രണ്ട് ക്ഷേത്രങ്ങളാണെങ്കിലും എല്ലാ ആചാരാനുഷ്ഠാനങ്ങളും പരസ്പരം അഭേദ്യമായി ബന്ധപ്പെട്ടിരിക്കുന്നതിനാൽ ഒറ്റ ക്ഷേത്രമായാണ് അറിയപ്പെടുന്നത്.',
+    en: 'The Shiva Temple and Bhagavathi Temple are two sanctuaries situated just 200 metres apart—yet every ritual is so closely connected that both are always revered together as one single temple.',
+  },
+  published: true,
   ratePlaceholder: {
+    ml: 'ഔദ്യോഗിക വഴിപാട് നിരക്കുകൾ',
+    en: 'Official Vazhipadu Rates',
+  },
+  pendingCategoryRate: {
     ml: 'നിരക്കുകൾ ഉടൻ ചേർക്കുന്നതാണ്.',
     en: 'Rates will be updated soon.',
   },
   emptyCategoryNote: {
-    ml: 'ഈ വിഭാഗത്തിലെ ഔദ്യോഗിക വഴിപാട് പട്ടികയും നിരക്കുകളും ക്ഷേത്ര കമ്മിറ്റി സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കുന്നതാണ്.',
-    en: 'Official offerings and rates for this category will be published here once confirmed by the temple committee.',
+    ml: 'ഈ വിഭാഗത്തിലെ അധിക വഴിപാട് വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്. ശിവക്ഷേത്രത്തിലെയും ഭഗവതി ക്ഷേത്രത്തിലെയും പ്രധാന വഴിപാടുകൾ അതത് വിഭാഗങ്ങളിൽ നൽകിയിട്ടുണ്ട്.',
+    en: 'Additional general offerings will be updated here soon. All main offerings for the Shiva and Bhagavathi shrines are listed under their respective tabs.',
   },
   categories: [
     {
       id: 'shiva',
-      title: { ml: 'ശിവക്ഷേത്ര വഴിപാടുകൾ', en: 'Shiva Shrine Offerings' },
-      items: [], // Admin-ready structure: { id, name: { ml, en }, rate: '₹...' }
+      title: { ml: 'ശിവക്ഷേത്ര വഴിപാടുകൾ', en: 'Shiva Temple Offerings' },
+      items: [
+        { id: 'sh-deeparadhana', name: { ml: 'ദീപാരാധന', en: 'Deeparadhana' }, rate: '₹200' },
+        { id: 'sh-mahaganapathi-homam', name: { ml: 'മഹാഗണപതി ഹോമം', en: 'Maha Ganapathi Homam' }, rate: '₹200' },
+        { id: 'sh-mrithyunjaya-homam', name: { ml: 'മൃത്യുഞ്ജയ ഹോമം', en: 'Mrithyunjaya Homam' }, rate: '₹250' },
+        { id: 'sh-ganapathi-homam', name: { ml: 'ഗണപതി ഹോമം', en: 'Ganapathi Homam' }, rate: '₹150' },
+        { id: 'sh-dhara', name: { ml: 'ധാര', en: 'Dhara' }, rate: '₹10' },
+        { id: 'sh-karuka-homam', name: { ml: 'കറുകഹോമം', en: 'Karuka Homam' }, rate: '₹80' },
+        { id: 'sh-koovala-mala', name: { ml: 'കൂവള മാല', en: 'Koovala Mala' }, rate: '₹30' },
+        { id: 'sh-nei-vilakku', name: { ml: 'നെയ്യ്‌വിളക്ക്', en: 'Nei Vilakku (Ghee Lamp)' }, rate: '₹30' },
+        { id: 'sh-vadyam-koottayma', name: { ml: 'വാദ്യംകൂട്ടായ്മ', en: 'Vadyam Koottayma' }, rate: '₹1,000' },
+        { id: 'sh-nei-payasam', name: { ml: 'നെയ്യ് പായസം', en: 'Nei Payasam' }, rate: '₹150' },
+        { id: 'sh-iratti-payasam', name: { ml: 'ഇരട്ടിപായസം', en: 'Iratti Payasam' }, rate: '₹200' },
+        { id: 'sh-payasam', name: { ml: 'പായസം', en: 'Payasam' }, rate: '₹150' },
+        { id: 'sh-vella-nivedyam', name: { ml: 'വെള്ളനിവേദ്യം', en: 'Vella Nivedyam' }, rate: '₹100' },
+        { id: 'sh-pushpanjali', name: { ml: 'പുഷ്പാഞ്ജലി', en: 'Pushpanjali' }, rate: '₹10' },
+        { id: 'sh-aikyamathya-pushpanjali', name: { ml: 'ഐക്യമത്യസൂക്ത പുഷ്പാഞ്ജലി', en: 'Aikyamathya Sooktha Pushpanjali' }, rate: '₹20' },
+        { id: 'sh-bhagya-pushpanjali', name: { ml: 'ഭാഗ്യസൂക്ത പുഷ്പാഞ്ജലി', en: 'Bhagya Sooktha Pushpanjali' }, rate: '₹30' },
+        { id: 'sh-vidya-pushpanjali', name: { ml: 'വിദ്യാസൂക്ത പുഷ്പാഞ്ജലി', en: 'Vidya Sooktha Pushpanjali' }, rate: '₹30' },
+        { id: 'sh-mrithyunjaya-pushpanjali', name: { ml: 'മൃത്യുഞ്ജയ പുഷ്പാഞ്ജലി', en: 'Mrithyunjaya Pushpanjali' }, rate: '₹20' },
+        { id: 'sh-swayamvara-pushpanjali', name: { ml: 'സ്വയംവര പുഷ്പാഞ്ജലി', en: 'Swayamvara Pushpanjali' }, rate: '₹20' },
+        { id: 'sh-aghora-pushpanjali', name: { ml: 'അഘോരസൂക്ത പുഷ്പാഞ്ജലി', en: 'Aghora Sooktha Pushpanjali' }, rate: '₹20' },
+        { id: 'sh-purusha-pushpanjali', name: { ml: 'പുരുഷസൂക്ത പുഷ്പാഞ്ജലി', en: 'Purusha Sooktha Pushpanjali' }, rate: '₹20' },
+        {
+          id: 'sh-thenga-muttu',
+          name: { ml: 'തേങ്ങ മുട്ട്', en: 'Thenga Muttu' },
+          note: { ml: 'തേങ്ങ കൊണ്ടുവരണം', en: 'Bring coconut' },
+          rate: '₹5',
+        },
+        {
+          id: 'sh-rudrabhishekam',
+          name: { ml: 'രുദ്രാഭിഷേകം', en: 'Rudrabhishekam' },
+          note: { ml: 'സാധനങ്ങൾ കൊണ്ടുവരണം', en: 'Bring items' },
+          rate: '₹50',
+        },
+        {
+          id: 'sh-chuttuvilakku',
+          name: { ml: 'ചുറ്റുവിളക്ക്', en: 'Chuttuvilakku' },
+          note: { ml: 'സാധനങ്ങൾ കൊണ്ടുവരണം', en: 'Bring items' },
+          rate: '₹1,560',
+        },
+        {
+          id: 'sh-thulabharam',
+          name: { ml: 'തുലാഭാരം', en: 'Thulabharam' },
+          note: { ml: 'സാധനങ്ങൾ കൊണ്ടുവരണം', en: 'Bring items' },
+          rate: '₹100',
+        },
+        { id: 'sh-bhagavathi-seva', name: { ml: 'ഭഗവതിസേവ', en: 'Bhagavathi Seva' }, rate: '₹200' },
+        { id: 'sh-shiva-pooja', name: { ml: 'ശിവപൂജ', en: 'Shiva Pooja' }, rate: '₹150' },
+        { id: 'sh-choroonu', name: { ml: 'ചോറൂണ്', en: 'Choroonu' }, rate: '₹200' },
+        { id: 'sh-ezhuthiniruthu', name: { ml: 'എഴുത്തിനിരുത്ത്', en: 'Ezhuthiniruthu' }, rate: '₹100' },
+        { id: 'sh-mudradharanam', name: { ml: 'മുദ്രധാരണം', en: 'Mudradharanam' }, rate: '₹10' },
+        { id: 'sh-vahana-pooja', name: { ml: 'വാഹന പൂജ', en: 'Vahana Pooja' }, rate: '₹100' },
+        { id: 'sh-sathru-samhara-pooja', name: { ml: 'ശത്രു സംഹാര പൂജ', en: 'Sathru Samhara Pooja' }, rate: '₹300' },
+        { id: 'sh-oru-divasathe-pooja', name: { ml: 'ഒരു ദിവസത്തെ പൂജ', en: 'One Day Full Pooja' }, rate: '₹300' },
+        { id: 'sh-trimadhuram', name: { ml: 'തൃമധുരം', en: 'Trimadhuram' }, rate: '₹30' },
+        { id: 'sh-malar-nivedyam', name: { ml: 'മലർ നിവേദ്യം', en: 'Malar Nivedyam' }, rate: '₹20' },
+        { id: 'sh-pinvilakku', name: { ml: 'പിൻവിളക്ക്', en: 'Pinvilakku' }, rate: '₹30' },
+        { id: 'sh-uma-maheshwara-pooja', name: { ml: 'ഉമാ മഹേശ്വര പൂജ', en: 'Uma Maheshwara Pooja' }, rate: '₹300' },
+        { id: 'sh-palpayasam', name: { ml: 'പാൽപായസം', en: 'Palpayasam' }, rate: '₹200' },
+      ],
     },
     {
       id: 'bhagavathi',
-      title: { ml: 'ഭഗവതി ക്ഷേത്ര വഴിപാടുകൾ', en: 'Bhagavathi Shrine Offerings' },
-      items: [],
+      title: { ml: 'ഭഗവതി ക്ഷേത്ര വഴിപാടുകൾ', en: 'Bhagavathi Temple Offerings' },
+      items: [
+        { id: 'bh-raktha-pushpanjali', name: { ml: 'രക്തപുഷ്പാഞ്ജലി', en: 'Raktha Pushpanjali' }, rate: '₹30' },
+        { id: 'bh-bhagya-pushpanjali', name: { ml: 'ഭാഗ്യസൂക്ത പുഷ്പാഞ്ജലി', en: 'Bhagya Sooktha Pushpanjali' }, rate: '₹30' },
+        { id: 'bh-vidya-pushpanjali', name: { ml: 'വിദ്യാസൂക്ത പുഷ്പാഞ്ജലി', en: 'Vidya Sooktha Pushpanjali' }, rate: '₹30' },
+        { id: 'bh-aikyamathya-pushpanjali', name: { ml: 'ഐക്യമത്യ സൂക്ത പുഷ്പാഞ്ജലി', en: 'Aikyamathya Sooktha Pushpanjali' }, rate: '₹20' },
+        { id: 'bh-sathru-pushpanjali', name: { ml: 'ശത്രു സംഹാര പുഷ്പാഞ്ജലി', en: 'Sathru Samhara Pushpanjali' }, rate: '₹30' },
+        {
+          id: 'bh-pattucharthal',
+          name: { ml: 'പട്ടുചാർത്താൽ', en: 'Pattucharthal (Silk Offering)' },
+          note: { ml: 'പട്ട് കൊണ്ടുവരണം', en: 'Bring silk cloth' },
+          rate: '₹20',
+        },
+        {
+          id: 'bh-thenga-muttu',
+          name: { ml: 'തേങ്ങ മുട്ട്', en: 'Thenga Muttu' },
+          note: { ml: 'തേങ്ങ കൊണ്ടുവരണം', en: 'Bring coconut' },
+          rate: '₹5',
+        },
+        { id: 'bh-sarasya-pushpanjali', name: { ml: 'സാരസ്യസൂക്ത പുഷ്പാഞ്ജലി', en: 'Sarasya Sooktha Pushpanjali' }, rate: '₹30' },
+        {
+          id: 'bh-thulabharam',
+          name: { ml: 'തുലാഭാരം', en: 'Thulabharam' },
+          note: { ml: 'സാധനങ്ങൾ കൊണ്ടുവരണം', en: 'Bring items' },
+          rate: '₹100',
+        },
+        { id: 'bh-payasam', name: { ml: 'പായസം', en: 'Payasam' }, rate: '₹150' },
+        { id: 'bh-palpayasam', name: { ml: 'പാൽപായസം', en: 'Palpayasam' }, rate: '₹200' },
+        { id: 'bh-lalitha-sahasranama', name: { ml: 'ലളിത സഹസ്രനാമ അർച്ചന', en: 'Lalitha Sahasranama Archana' }, rate: '₹30' },
+        { id: 'bh-nei-vilakku', name: { ml: 'നെയ് വിളക്ക്', en: 'Nei Vilakku (Ghee Lamp)' }, rate: '₹30' },
+        { id: 'bh-oru-divasathe-pooja', name: { ml: 'ഒരു ദിവസത്തെ പൂജ', en: 'One Day Full Pooja' }, rate: '₹150' },
+        { id: 'bh-iratti-payasam', name: { ml: 'ഇരട്ടി പായസം', en: 'Iratti Payasam' }, rate: '₹200' },
+        { id: 'bh-trimadhuram', name: { ml: 'തൃമധുരം', en: 'Trimadhuram' }, rate: '₹30' },
+        { id: 'bh-malar-nivedyam', name: { ml: 'മലർ നിവേദ്യം', en: 'Malar Nivedyam' }, rate: '₹20' },
+        { id: 'bh-nei-payasam', name: { ml: 'നെയ് പായസം', en: 'Nei Payasam' }, rate: '₹150' },
+        { id: 'bh-vella-nivedyam', name: { ml: 'വെള്ള നിവേദ്യം', en: 'Vella Nivedyam' }, rate: '₹100' },
+        { id: 'bh-mala', name: { ml: 'മാല', en: 'Mala (Garland)' }, rate: '₹30' },
+        { id: 'bh-bhagavathi-seva', name: { ml: 'ഭഗവതിസേവ', en: 'Bhagavathi Seva' }, rate: '₹200' },
+        {
+          id: 'bh-special-kalasham',
+          name: {
+            ml: 'കൊടുങ്ങല്ലൂർ ഭഗവതി, മുണ്ടയാംപറമ്പ് അമ്മ, കല്ലോട്ടുംകാവ് ഭഗവതി, ഗുളികൻ — കലശം',
+            en: 'Kodungallur Bhagavathi, Mundayamparambu Amma, Kallottumkavu Bhagavathi & Gulikan — Kalasham',
+          },
+          note: { ml: 'സാധനങ്ങൾ പുറമേ', en: 'Items extra' },
+          rate: '₹50',
+        },
+      ],
     },
     {
       id: 'general',
