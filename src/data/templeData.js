@@ -600,53 +600,6 @@ export const harmonyData = {
     ml: '“ജാതിമത ഭേദമന്യേ എല്ലാവരെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന പാരമ്പര്യം.”',
     en: '“A timeless tradition weaving everyone together in bonds of unity beyond caste or creed.”',
   },
-  communities: [
-    {
-      id: 'edathil-tharavadu',
-      icon: 'Landmark',
-      name: { ml: 'ഇടത്തിൽ തറവാട്', en: 'Edathil Tharavadu' },
-      role: {
-        ml: 'പാരമ്പര്യ ക്ഷേത്ര ഭരണാധികാരികൾ',
-        en: 'Traditional temple administrators',
-      },
-    },
-    {
-      id: 'kayakkadi-tharavadu',
-      icon: 'Handshake',
-      name: { ml: 'കായക്കടി തറവാട്', en: 'Kayakkadi Tharavadu' },
-      role: {
-        ml: 'കൊടിയേറ്റ ദിനത്തിൽ (മകരം 12) കാച്ചിമുണ്ട് സമർപ്പിക്കുന്ന മുസ്ലീം തറവാട്',
-        en: 'The Muslim family presenting the Kachimundu on Kodiyettam day (Makaram 12)',
-      },
-    },
-    {
-      id: 'onnu-randu-nair',
-      icon: 'Shield',
-      name: { ml: 'ഒന്ന്-രണ്ട് നായർ', en: 'Onnu-Randu Nair' },
-      role: {
-        ml: 'ഭഗവതിയുടെ പരമ്പരാഗത അംഗരക്ഷകർ',
-        en: 'Traditional bodyguards of Goddess Bhagavathi',
-      },
-    },
-    {
-      id: 'naluthara',
-      icon: 'Users',
-      name: { ml: 'നാലുതറ', en: 'Naluthara' },
-      role: {
-        ml: 'ഓർക്കാട്ടേരി പ്രദേശത്തെ എല്ലാ ജനവിഭാഗങ്ങളും ഉൾക്കൊള്ളുന്ന കൂട്ടായ്മ',
-        en: 'The collective community encompassing all sections across Orkkatteri',
-      },
-    },
-    {
-      id: 'padmasali',
-      icon: 'HeartHandshake',
-      name: { ml: 'പത്മശാലി വിഭാഗം', en: 'Padmasali Community' },
-      role: {
-        ml: 'ഓർക്കാട്ടേരി തെരു നിവാസികളായ 22 പത്മശാലി കുടുംബങ്ങൾ',
-        en: 'The 22 Padmasali families residing in Orkkatteri Theru',
-      },
-    },
-  ],
   values: [
     { ml: 'കാച്ചിമുണ്ട് സമർപ്പണം', en: 'Kachimundu Offering' },
     { ml: 'പരസ്പര വിശ്വാസം', en: 'Mutual Trust' },
