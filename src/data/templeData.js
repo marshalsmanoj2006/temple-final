@@ -984,22 +984,34 @@ export const locationData = {
 };
 
 // ---------------------------------------------------------------------------
-// 13. POOJA TIMINGS (NO INVENTED TIMINGS)
+// 13. POOJA & DARSHAN TIMINGS
 // ---------------------------------------------------------------------------
 export const poojaData = {
   heading: {
-    ml: 'പൂജാ സമയങ്ങൾ',
-    en: 'Pooja Timings',
+    ml: 'ദർശന & പൂജാ സമയങ്ങൾ',
+    en: 'Daily Temple Timings',
   },
-  published: false,
+  subtitle: {
+    ml: 'ദിവസേനയുള്ള ക്ഷേത്ര ദർശന സമയക്രമം',
+    en: 'Daily temple opening & darshan hours',
+  },
+  published: true,
   morning: {
     label: { ml: 'രാവിലെ', en: 'Morning' },
-    status: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്.', en: 'Timings will be updated soon.' },
-    slots: [], // Add { name: { ml, en }, time: { ml, en } } when confirmed
+    hours: '5:30 AM – 11:00 AM',
+    status: {
+      ml: 'രാവിലെ 5:30 മുതൽ 11:00 വരെ',
+      en: '5:30 AM – 11:00 AM',
+    },
+    slots: [], // Optional individual pooja slots can be added here later
   },
   evening: {
     label: { ml: 'വൈകുന്നേരം', en: 'Evening' },
-    status: { ml: 'ഉടൻ ചേർക്കുന്നതാണ്.', en: 'Timings will be updated soon.' },
+    hours: '5:00 PM – 8:00 PM',
+    status: {
+      ml: 'വൈകുന്നേരം 5:00 മുതൽ 8:00 വരെ',
+      en: '5:00 PM – 8:00 PM',
+    },
     slots: [],
   },
 };

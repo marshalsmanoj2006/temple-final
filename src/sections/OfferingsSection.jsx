@@ -34,16 +34,14 @@ export default function OfferingsSection() {
       className="relative bg-ivory py-20 sm:py-28 scroll-mt-28"
     >
       <div className="site-container space-y-20">
-        {/* PART 1: POOJA TIMINGS */}
+        {/* PART 1: DAILY TEMPLE TIMINGS */}
         <RevealSection>
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-maroon leading-[1.38]">
               {t(poojaData.heading)}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-charcoal-muted">
-              {lang === 'ml'
-                ? 'Timings will be updated soon.'
-                : 'നിത്യപൂജാ സമയങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.'}
+              {t(poojaData.subtitle)}
             </p>
           </div>
 
@@ -55,7 +53,7 @@ export default function OfferingsSection() {
                   <Sun className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-maroon">
+                  <h3 className="font-anek text-xl font-bold text-maroon">
                     {t(poojaData.morning.label)}
                   </h3>
                   <p className="text-xs text-charcoal-muted font-latin">
@@ -64,7 +62,21 @@ export default function OfferingsSection() {
                 </div>
               </div>
 
-              {poojaData.published && poojaData.morning.slots.length > 0 ? (
+              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-gold/45 bg-ivory-warm/80 px-5 py-5">
+                <Clock className="h-6 w-6 text-gold-dark shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-serif text-2xl sm:text-3xl font-bold text-maroon tabular-nums leading-tight">
+                    {poojaData.morning.hours}
+                  </p>
+                  {lang === 'ml' && (
+                    <p className="mt-1 text-xs sm:text-sm font-semibold text-charcoal-soft">
+                      {poojaData.morning.status.ml}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {poojaData.morning.slots.length > 0 && (
                 <ul className="mt-5 divide-y divide-sandstone/60">
                   {poojaData.morning.slots.map((slot, idx) => (
                     <li
@@ -78,18 +90,6 @@ export default function OfferingsSection() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed border-gold/55 bg-ivory-warm/70 px-5 py-6">
-                  <Clock className="h-5 w-5 text-gold-dark shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="font-display text-base sm:text-lg font-bold text-maroon">
-                      {poojaData.morning.status.ml}
-                    </p>
-                    <p className="text-xs sm:text-sm text-charcoal-muted font-latin mt-0.5">
-                      {poojaData.morning.status.en}
-                    </p>
-                  </div>
-                </div>
               )}
             </div>
 
@@ -100,7 +100,7 @@ export default function OfferingsSection() {
                   <Moon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-maroon">
+                  <h3 className="font-anek text-xl font-bold text-maroon">
                     {t(poojaData.evening.label)}
                   </h3>
                   <p className="text-xs text-charcoal-muted font-latin">
@@ -109,7 +109,21 @@ export default function OfferingsSection() {
                 </div>
               </div>
 
-              {poojaData.published && poojaData.evening.slots.length > 0 ? (
+              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-gold/45 bg-ivory-warm/80 px-5 py-5">
+                <Clock className="h-6 w-6 text-gold-dark shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-serif text-2xl sm:text-3xl font-bold text-maroon tabular-nums leading-tight">
+                    {poojaData.evening.hours}
+                  </p>
+                  {lang === 'ml' && (
+                    <p className="mt-1 text-xs sm:text-sm font-semibold text-charcoal-soft">
+                      {poojaData.evening.status.ml}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {poojaData.evening.slots.length > 0 && (
                 <ul className="mt-5 divide-y divide-sandstone/60">
                   {poojaData.evening.slots.map((slot, idx) => (
                     <li
@@ -123,18 +137,6 @@ export default function OfferingsSection() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed border-gold/55 bg-ivory-warm/70 px-5 py-6">
-                  <Clock className="h-5 w-5 text-gold-dark shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="font-display text-base sm:text-lg font-bold text-maroon">
-                      {poojaData.evening.status.ml}
-                    </p>
-                    <p className="text-xs sm:text-sm text-charcoal-muted font-latin mt-0.5">
-                      {poojaData.evening.status.en}
-                    </p>
-                  </div>
-                </div>
               )}
             </div>
           </div>
