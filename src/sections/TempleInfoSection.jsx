@@ -84,6 +84,11 @@ export default function TempleInfoSection() {
                   );
                 })}
               </div>
+              {locationData.routeNote && (
+                <p className="mt-4 text-xs text-charcoal-muted">
+                  * {t(locationData.routeNote)}
+                </p>
+              )}
             </div>
           </RevealSection>
 
