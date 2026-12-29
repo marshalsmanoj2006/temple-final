@@ -56,6 +56,7 @@ export const siteInfo = {
   emblemImage: '/images/temple-logo.png',
   heroImage: '/images/temple-hero.jpg',
   exteriorImage: '/images/temple-exterior.jpg',
+  templeAudio: '/audio/temple-song.mp3',
 };
 
 // ---------------------------------------------------------------------------
