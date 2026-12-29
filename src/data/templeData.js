@@ -67,6 +67,12 @@ export const navItems = [
   { id: 'about', path: '/#about', label: { ml: 'ക്ഷേത്രത്തെക്കുറിച്ച്', en: 'About' } },
   { id: 'legend', path: '/#legend', label: { ml: 'ഐതിഹ്യം', en: 'Legend' } },
   {
+    id: 'reconstruction',
+    path: '/punarnirmanam',
+    isRoute: true,
+    label: { ml: 'പുനർനിർമ്മാണം', en: 'Reconstruction' },
+  },
+  {
     id: 'festival',
     path: '/#festival',
     label: { ml: 'താലപ്പൊലി മഹോത്സവം 2027', en: 'Thalappoli 2027' },
@@ -1182,4 +1188,197 @@ export const contactData = {
       value: null,
     },
   ],
+};
+
+// ---------------------------------------------------------------------------
+// 17. SHIVA TEMPLE RECONSTRUCTION, FUNDRAISING PRIZE SCHEME & LUCKY DRAW
+// ---------------------------------------------------------------------------
+export const reconstructionData = {
+  routePath: '/punarnirmanam',
+  badge: {
+    ml: 'ശിവക്ഷേത്ര പുന:ർനിർമ്മാണം • സാമ്പത്തിക സമാഹരണം',
+    en: 'Shiva Temple Reconstruction • Fundraising Initiative',
+  },
+  title: {
+    ml: 'ഓർക്കാട്ടേരി ശിവക്ഷേത്ര പുന:ർനിർമ്മാണം',
+    en: 'Orkkatteri Shiva Temple Reconstruction',
+  },
+  subtitle: {
+    ml: 'സാമ്പത്തിക സമാഹരണം — ഭാഗ്യ സമ്മാന പദ്ധതി',
+    en: 'Fundraising Drive — Grand Lucky Prize Scheme',
+  },
+  introText: {
+    ml: 'പുരാതനമായ ഓർക്കാട്ടേരി ശ്രീ ശിവക്ഷേത്രത്തിന്റെ പുന:ർനിർമ്മാണത്തിനായി ഭക്തജനങ്ങളുടെയും നാട്ടുകാരുടെയും സഹകരണത്തോടെ സംഘടിപ്പിക്കുന്ന സാമ്പത്തിക സമാഹരണവും ഭാഗ്യ സമ്മാന പദ്ധതിയും. ക്ഷേത്ര പുനർനിർമ്മാണ പുണ്യകർമ്മത്തിൽ നിങ്ങളും പങ്കാളികളാകൂ.',
+    en: 'Join hands in the sacred reconstruction of the historic Orkkatteri Sree Shiva Temple. Participate in our community fundraising Lucky Prize Scheme or contribute directly toward rebuilding the sanctum.',
+  },
+  heroCta: {
+    ml: 'ശിവക്ഷേത്ര പുനർനിർമ്മാണം',
+    en: 'Shiva Temple Reconstruction',
+  },
+
+  // 3-Month Lucky Prize Scheme (ഭാഗ്യ സമ്മാന പദ്ധതി)
+  scheme: {
+    heading: {
+      ml: 'ഭാഗ്യ സമ്മാന പദ്ധതി',
+      en: 'Grand 3-Month Lucky Prize Scheme',
+    },
+    summaryPills: [
+      { ml: 'കാലാവധി: 3 മാസം', en: 'Duration: 3 Months' },
+      { ml: 'മാസത്തവണ: ₹2,000', en: 'Monthly Contribution: ₹2,000' },
+      { ml: 'ആകെ നിക്ഷേപം: ₹6,000', en: 'Total Contribution: ₹6,000' },
+      { ml: 'ഉറപ്പുള്ള സമ്മാനം: ₹6,800 മൂല്യം', en: 'Guaranteed Gift Value: ₹6,800' },
+    ],
+    monthlyPrizes: [
+      {
+        id: 'month-1-car',
+        monthBadge: { ml: 'ഒന്നാം മാസം', en: 'Month 1 Grand Prize' },
+        title: { ml: 'മാരുതി ആൾട്ടോ കെ 10 കാർ', en: 'Maruti Alto K10 Car' },
+        description: {
+          ml: 'ഒന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് ഒരു മാരുതി ആൾട്ടോ കെ 10 കാറ് സമ്മാനമായി ലഭിക്കും.',
+          en: 'The lucky winner drawn in the first month wins a brand-new Maruti Alto K10 car.',
+        },
+        image: '/images/prize-alto-k10.svg',
+      },
+      {
+        id: 'month-2-gold',
+        monthBadge: { ml: 'രണ്ടാം മാസം', en: 'Month 2 Grand Prize' },
+        title: { ml: '5 പവൻ സ്വർണം', en: '5 Sovereigns of Gold' },
+        description: {
+          ml: 'രണ്ടാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് 5 പവൻ സ്വർണം സമ്മാനമായി ലഭിക്കും.',
+          en: 'The lucky winner drawn in the second month wins 5 sovereigns (pavan) of gold.',
+        },
+        image: '/images/prize-gold-coins.svg',
+      },
+      {
+        id: 'month-3-cash',
+        monthBadge: { ml: 'മൂന്നാം മാസം', en: 'Month 3 Grand Prize' },
+        title: { ml: 'പത്ത് ലക്ഷം രൂപ (₹10,00,000)', en: '₹10 Lakh Cash Prize' },
+        description: {
+          ml: 'മൂന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് പത്ത് ലക്ഷം രൂപ സമ്മാനമായി ലഭിക്കും.',
+          en: 'The lucky winner drawn in the third month receives a grand cash prize of ₹10,00,000.',
+        },
+        image: '/images/prize-cash-10lakh.svg',
+      },
+    ],
+    guaranteedGift: {
+      badge: { ml: 'നറുക്ക് വരാത്ത എല്ലാവർക്കും ഉറപ്പ്', en: 'Guaranteed for Every Non-Winner' },
+      title: {
+        ml: '₹6,800 വിലയുള്ള ഗൃഹോപകരണങ്ങൾ (5 വർഷ വാറന്റി)',
+        en: 'Home Appliances Worth ₹6,800 (5-Year Warranty)',
+      },
+      description: {
+        ml: '6,000 രൂപ അടച്ച നറുക്ക് വരാത്ത എല്ലാ വ്യക്തികൾക്കും 6,800 രൂപ വില വരുന്ന 5 വർഷ വാറന്റിയുള്ള ഗൃഹോപകരണങ്ങൾ ഉറപ്പായും ലഭിക്കും. നറുക്ക് വന്ന വ്യക്തികൾ പിന്നീട് പദ്ധതിയിലേക്ക് പണം അടയ്ക്കേണ്ടതില്ല.',
+        en: 'Every participant who pays ₹6,000 without winning a monthly draw is guaranteed home appliances worth ₹6,800 backed by a 5-year warranty. Monthly draw winners do not need to pay any subsequent installments.',
+      },
+      image: '/images/prize-home-appliances.svg',
+    },
+    rulesHeading: {
+      ml: 'പദ്ധതിയുടെ നിബന്ധനകളും വിശദാംശങ്ങളും',
+      en: 'Scheme Rules & Complete Terms',
+    },
+    rules: [
+      {
+        ml: 'മൂന്ന് മാസം നീണ്ടുനില്ക്കുന്ന ഒരു പദ്ധതിയാണിത്.',
+        en: 'This is a three-month fundraising scheme.',
+      },
+      {
+        ml: 'ഓരോ മാസവും 2,000 രൂപയാണ് നിക്ഷേപിക്കേണ്ടത്.',
+        en: 'Each participant contributes ₹2,000 per month.',
+      },
+      {
+        ml: 'ഒന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് ഒരു മാരുതി ആൾട്ടോ കെ 10 കാറ് സമ്മാനമായി ലഭിക്കും.',
+        en: 'The first month’s lucky draw winner receives a Maruti Alto K10 car.',
+      },
+      {
+        ml: 'രണ്ടാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് 5 പവൻ സ്വർണം സമ്മാനമായി ലഭിക്കും.',
+        en: 'The second month’s lucky draw winner receives 5 sovereigns of gold.',
+      },
+      {
+        ml: 'മൂന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് പത്ത് ലക്ഷം രൂപ സമ്മാനമായി ലഭിക്കും.',
+        en: 'The third month’s lucky draw winner receives ₹10,00,000 (Ten Lakh Rupees) in cash.',
+      },
+      {
+        ml: 'നറുക്ക് വന്ന വ്യക്തികൾ പിന്നീട് ഈ പദ്ധതിയിലേക്ക് പണം അടയ്ക്കേണ്ടതില്ല.',
+        en: 'Winners selected in a draw do not need to make any further payments into the scheme.',
+      },
+      {
+        ml: '6,000 രൂപ അടച്ച നറുക്ക് വരാത്ത വ്യക്തികൾക്ക് 6,800 രൂപ വില വരുന്ന 5 വർഷ വാറൻ്റിയുള്ള ഗൃഹോപകരണങ്ങൾ ലഭിക്കും.',
+        en: 'Participants who complete ₹6,000 in contributions without winning a draw will receive home appliances worth ₹6,800 with a 5-year warranty.',
+      },
+      {
+        ml: 'നറുക്ക് എടുക്കുന്ന സമയത്തിന് മുമ്പ് പണം അടച്ചവരെ മാത്രമേ നറുക്കെടുപ്പിൽ പരിഗണിക്കുകയുള്ളൂ.',
+        en: 'Only participants who have paid prior to the draw time will be considered for the lucky draw.',
+      },
+      {
+        ml: 'പണം അടക്കാത്തവർക്ക് നറുക്ക് വന്നാൽ ആ നറുക്ക് ഒഴിവാക്കി വീണ്ടും നറുക്കെടുപ്പ് നടത്തുന്നതാണ്.',
+        en: 'If an unpaid entry is drawn, that draw will be cancelled and a fresh draw will be conducted.',
+      },
+      {
+        ml: 'പദ്ധതി നടത്തിപ്പുമായി ബന്ധപ്പെട്ട് എന്തെങ്കിലും തർക്കം വരുന്ന പക്ഷം കമ്മിറ്റി തീരുമാനം അന്തിമമായിരിക്കും.',
+        en: 'In case of any dispute regarding the conduct of the scheme, the decision of the Temple Committee shall be final.',
+      },
+    ],
+  },
+
+  // Promotional Notice Coupon Lucky Draw (iPhone + 50 Electric Kettles)
+  luckyDraw: {
+    badge: {
+      ml: 'പ്രത്യേക നോട്ടീസ് കൂപ്പൺ നറുക്കെടുപ്പ്',
+      en: 'Special Notice Coupon Lucky Draw',
+    },
+    headline: {
+      ml: 'നിങ്ങളുടെ ഐഫോൺ ഇവിടെ ഇതാ...',
+      en: 'Your iPhone Awaits Right Here...',
+    },
+    subheadline: {
+      ml: 'ശിവക്ഷേത്ര പുന:ർനിർമ്മാണ ഭാഗ്യ സമ്മാന പദ്ധതിയുടെ പ്രചാരണാർത്ഥം ഏവർക്കും പങ്കെടുക്കാവുന്ന പ്രത്യേക കൂപ്പൺ നറുക്കെടുപ്പ്!',
+      en: 'A special community coupon lucky draw introducing everyone to the Shiva Temple Reconstruction Prize Scheme!',
+    },
+    image: '/images/prize-iphone-kettle.svg',
+    prizes: [
+      {
+        id: 'draw-iphone',
+        count: { ml: '1 ഭാഗ്യശാലിക്ക്', en: '1 Lucky Winner' },
+        title: { ml: 'നറുക്ക് വരുന്ന ഒരാൾക്ക് ഐ ഫോൺ', en: 'iPhone for 1 Lucky Winner' },
+      },
+      {
+        id: 'draw-kettle',
+        count: { ml: '50 ഭാഗ്യശാലികൾക്ക്', en: '50 Lucky Winners' },
+        title: {
+          ml: 'നറുക്ക് വരുന്ന അൻപത് പേർക്ക് ഇലക്ട്രിക് കെറ്റിൽ',
+          en: 'Electric Kettle for 50 Lucky Winners',
+        },
+      },
+    ],
+    stepsHeading: {
+      ml: 'നിങ്ങൾ ചെയ്യേണ്ടത് ഇത്രമാത്രം...',
+      en: 'All You Need to Do...',
+    },
+    steps: [
+      {
+        ml: 'ഈ നോട്ടീസ് പൂർണ്ണമായും വായിക്കുക.',
+        en: 'Read the official scheme notice completely.',
+      },
+      {
+        ml: 'താഴെ കാണുന്ന കൂപ്പൺ പൂരിപ്പിക്കുക.',
+        en: 'Fill in your details on the coupon attached at the bottom of the notice.',
+      },
+      {
+        ml: 'പൂരിപ്പിച്ച ഭാഗം മുറിച്ച് ക്ഷേത്ര പരിസരത്ത് സ്ഥാപിച്ച ബോക്സുകളിലോ ഞങ്ങളുടെ പ്രവർത്തകരുടെ കൈകളിലോ എത്തിക്കുക.',
+        en: 'Detach the filled coupon and drop it into the collection boxes placed at the temple premises or hand it over to our volunteers.',
+      },
+      {
+        ml: 'നോട്ടീസിന്റെ മുകൾ ഭാഗം നിങ്ങൾ സൂക്ഷിച്ച് വയ്ക്കുക.',
+        en: 'Keep the top portion of the notice safely with you.',
+      },
+    ],
+    drawSchedule: {
+      dateLabel: { ml: 'ഫെബ്രുവരി 1 • വൈകിട്ട് 5:00 മണി', en: 'February 1 • 5:00 PM' },
+      venueLabel: { ml: 'കച്ചേരി മൈതാനി, ഓർക്കാട്ടേരി', en: 'Kacheri Maidanam, Orkkatteri' },
+      fullAnnouncement: {
+        ml: 'കൂപ്പൺ പൂരിപ്പിച്ച മുഴുവൻ പേരെയും ഉൾപ്പെടുത്തി ഫെബ്രുവരി 1 ന് വൈകിട്ട് 5 മണിക്ക് കച്ചേരി മൈതാനിയിൽ വച്ച് നറുക്ക് എടുക്കുന്നതാണ്.',
+        en: 'Including everyone who submits a filled coupon, the lucky draw will be held on February 1 at 5:00 PM at Kacheri Maidanam.',
+      },
+    },
+  },
 };

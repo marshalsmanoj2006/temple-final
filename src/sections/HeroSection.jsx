@@ -1,7 +1,8 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Flame, Landmark } from 'lucide-react';
-import { announcements, siteInfo } from '../data/templeData';
+import { ChevronDown, Flame, Gift, Landmark } from 'lucide-react';
+import { announcements, reconstructionData, siteInfo } from '../data/templeData';
 import { useLanguage } from '../context/LanguageContext';
 import OrnamentDivider from '../components/OrnamentDivider';
 
@@ -190,13 +191,34 @@ export default function HeroSection() {
           {t(siteInfo.fullAddress)}
         </motion.p>
 
-        {/* Two Primary CTAs */}
+        {/* Primary CTAs including Major Shiva Temple Reconstruction Button */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 w-full sm:w-auto"
+          className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto"
         >
+          <Link
+            to={reconstructionData.routePath}
+            className="btn-gold w-full sm:w-auto ring-2 ring-gold-light/60 ring-offset-2 ring-offset-maroon-dark/80"
+          >
+            <Gift className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t(reconstructionData.heroCta)}</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => scrollTo('festival')}
+            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/65 bg-burgundy/85 backdrop-blur-md px-7 py-3.5 text-sm sm:text-[0.95rem] font-bold text-gold-light shadow-sanctum transition-all duration-300 hover:bg-burgundy hover:border-gold-light hover:-translate-y-0.5 leading-[1.6] w-full sm:w-auto"
+          >
+            <Flame className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+            <span>
+              {lang === 'ml'
+                ? 'താലപ്പൊലി മഹോത്സവം 2027'
+                : 'Thalappoli Mahotsavam 2027'}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={() => scrollTo('about')}
@@ -205,19 +227,6 @@ export default function HeroSection() {
             <Landmark className="h-4 w-4 text-gold-light shrink-0" aria-hidden="true" />
             <span>
               {lang === 'ml' ? 'ക്ഷേത്രത്തെക്കുറിച്ച് അറിയാം' : 'Explore the Temple'}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo('festival')}
-            className="btn-gold w-full sm:w-auto"
-          >
-            <Flame className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              {lang === 'ml'
-                ? 'താലപ്പൊലി മഹോത്സവം 2027'
-                : 'Thalappoli Mahotsavam 2027'}
             </span>
           </button>
         </motion.div>

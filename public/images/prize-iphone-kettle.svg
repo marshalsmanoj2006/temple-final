@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#8A2034"/>
+      <stop offset="56%" stop-color="#4A0B18"/>
+      <stop offset="100%" stop-color="#1D0308"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#F6DE9C" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titanium" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E4BC"/>
+      <stop offset="45%" stop-color="#C8A45D"/>
+      <stop offset="100%" stop-color="#8A6A2C"/>
+    </linearGradient>
+    <linearGradient id="phoneBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3C2F26"/>
+      <stop offset="55%" stop-color="#261E19"/>
+      <stop offset="100%" stop-color="#17120F"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6F1B2C"/>
+      <stop offset="50%" stop-color="#C8A45D"/>
+      <stop offset="100%" stop-color="#2A0912"/>
+    </linearGradient>
+    <linearGradient id="kettleSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#848E99"/>
+      <stop offset="32%" stop-color="#F4F7FA"/>
+      <stop offset="68%" stop-color="#B9C3CE"/>
+      <stop offset="100%" stop-color="#5D6670"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Pedestal Stage -->
+  <ellipse cx="400" cy="402" rx="285" ry="30" fill="#0B0204" opacity="0.8"/>
+  <ellipse cx="400" cy="396" rx="250" ry="18" fill="#3B0813" stroke="#C8A45D" stroke-width="1.4" opacity="0.85"/>
+
+  <!-- LEFT: Flagship Smartphone Pair (Back + Front Titanium Gold) -->
+  <g transform="translate(182 96)">
+    <!-- Back phone showing triple camera module -->
+    <rect x="0" y="18" width="136" height="266" rx="26" fill="url(#phoneBack)" stroke="url(#titanium)" stroke-width="3.5"/>
+    <rect x="14" y="34" width="60" height="60" rx="14" fill="#1E1815" stroke="#C8A45D" stroke-width="1.2"/>
+    <circle cx="32" cy="52" r="11" fill="#0C0A09" stroke="#C8A45D" stroke-width="1.6"/>
+    <circle cx="32" cy="80" r="11" fill="#0C0A09" stroke="#C8A45D" stroke-width="1.6"/>
+    <circle cx="58" cy="66" r="11" fill="#0C0A09" stroke="#C8A45D" stroke-width="1.6"/>
+    <circle cx="32" cy="52" r="4.5" fill="#2A4A6B"/>
+    <circle cx="32" cy="80" r="4.5" fill="#2A4A6B"/>
+    <circle cx="58" cy="66" r="4.5" fill="#2A4A6B"/>
+    <circle cx="58" cy="44" r="3.5" fill="#FFF3CC"/>
+
+    <!-- Front phone tilted slightly forward -->
+    <g transform="translate(76 0)">
+      <rect x="0" y="0" width="144" height="284" rx="28" fill="#141110" stroke="url(#titanium)" stroke-width="4"/>
+      <rect x="8" y="8" width="128" height="268" rx="22" fill="url(#screen)"/>
+      <rect x="46" y="18" width="52" height="14" rx="7" fill="#0F0D0C"/>
+      <!-- Subtle temple gold glow arcs on screen -->
+      <circle cx="72" cy="148" r="46" fill="#FFF8E9" opacity="0.16"/>
+      <circle cx="72" cy="148" r="28" stroke="#FFF4CC" stroke-width="1.5" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: Premium Brushed Stainless Electric Kettle (50 Winners) -->
+  <g transform="translate(468 134)">
+    <!-- Power Base -->
+    <rect x="20" y="232" width="146" height="22" rx="8" fill="#1C1817" stroke="#C8A45D" stroke-width="1.4"/>
+    <!-- Spout -->
+    <path d="M24 58 L2 66 L20 102 Z" fill="url(#kettleSteel)"/>
+    <!-- Handle -->
+    <path d="M150 66 H184 C196 66 202 76 200 92 L188 192 C186 204 178 210 166 210 H154" stroke="#1E1A19" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M154 76 H180 C186 76 190 82 188 92 L178 188" stroke="#C8A45D" stroke-width="1.5" opacity="0.6" fill="none"/>
+    <!-- Kettle Body -->
+    <path d="M32 48 H148 L162 224 C162 230 156 234 148 234 H32 C24 234 18 230 18 224 Z" fill="url(#kettleSteel)"/>
+    <!-- Gold Collar & Lid -->
+    <rect x="30" y="34" width="120" height="16" rx="8" fill="#1E1A19" stroke="#C8A45D" stroke-width="1.4"/>
+    <rect x="20" y="206" width="140" height="14" fill="#1E1A19"/>
+    <circle cx="90" cy="213" r="3.5" fill="#E6CA8E"/>
+    <!-- Vertical Highlight -->
+    <rect x="52" y="56" width="16" height="142" rx="8" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFF5D1">
+    <path d="M394 114 L398 128 L412 132 L398 136 L394 150 L390 136 L376 132 L390 128 Z" opacity="0.9"/>
+    <path d="M578 104 L581 113 L590 116 L581 119 L578 128 L575 119 L566 116 L575 113 Z" opacity="0.75"/>
+  </g>
+
+  <path d="M36 66 L36 36 L66 36" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M734 36 L764 36 L764 66" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M36 434 L36 464 L66 464" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M734 464 L764 464 L764 434" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+</svg>

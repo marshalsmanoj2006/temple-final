@@ -9,8 +9,13 @@ export default function Footer({ onReplayIntro }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const jumpTo = (sectionId, e) => {
+  const jumpTo = (item, e) => {
     e.preventDefault();
+    if (item.isRoute) {
+      navigate(item.path);
+      return;
+    }
+    const sectionId = item.id;
     if (location.pathname !== '/') {
       navigate(sectionId === 'home' ? '/' : `/#${sectionId}`);
       return;
@@ -76,8 +81,8 @@ export default function Footer({ onReplayIntro }) {
               {navItems.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
-                    onClick={(e) => jumpTo(item.id, e)}
+                    href={item.isRoute ? item.path : `#${item.id}`}
+                    onClick={(e) => jumpTo(item, e)}
                     className="text-ivory/80 transition-colors hover:text-gold-light"
                   >
                     {t(item.label)}

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import PageTransition from '../components/PageTransition';
 import HeroSection from '../sections/HeroSection';
 import AboutSection from '../sections/AboutSection';
+import ReconstructionTeaserSection from '../sections/ReconstructionTeaserSection';
 import FestivalSection from '../sections/FestivalSection';
 import OpeningDaySection from '../sections/OpeningDaySection';
 import ProgrammeSection from '../sections/ProgrammeSection';
@@ -31,6 +32,7 @@ export default function HomePage({ initialSection = null }) {
     <PageTransition>
       <HeroSection />
       <AboutSection />
+      <ReconstructionTeaserSection />
       <FestivalSection />
       <OpeningDaySection />
       <ProgrammeSection />

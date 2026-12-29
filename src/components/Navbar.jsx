@@ -24,11 +24,19 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll-spy for the 8 main sections on Home
+  // Scroll-spy for sections on Home; highlight route nav items on dedicated pages
   useEffect(() => {
+    if (
+      location.pathname === '/punarnirmanam' ||
+      location.pathname === '/reconstruction'
+    ) {
+      setActiveId('reconstruction');
+      return undefined;
+    }
+
     if (location.pathname !== '/') return undefined;
 
-    const sectionIds = navItems.map((item) => item.id);
+    const sectionIds = navItems.filter((i) => !i.isRoute).map((item) => item.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -68,6 +76,11 @@ export default function Navbar() {
     e.preventDefault();
     setMobileOpen(false);
     setActiveId(item.id);
+
+    if (item.isRoute) {
+      navigate(item.path);
+      return;
+    }
 
     if (location.pathname !== '/') {
       navigate(item.id === 'home' ? '/' : `/#${item.id}`);
@@ -203,19 +216,21 @@ export default function Navbar() {
       >
         <nav
           aria-label={lang === 'ml' ? 'പ്രധാന നാവിഗേഷൻ' : 'Main Navigation'}
-          className="site-container flex items-center justify-center gap-2 xl:gap-7 py-1.5"
+          className="site-container flex items-center justify-center gap-1.5 xl:gap-5 py-1.5"
         >
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={item.isRoute ? item.path : `#${item.id}`}
                 onClick={(e) => handleNavClick(item, e)}
-                className={`relative px-2 xl:px-2.5 py-1.5 text-[0.78rem] xl:text-[0.9rem] font-semibold whitespace-nowrap transition-colors duration-200 leading-[1.45] ${
+                className={`relative px-1.5 xl:px-2.5 py-1.5 text-[0.74rem] xl:text-[0.86rem] font-semibold whitespace-nowrap transition-colors duration-200 leading-[1.45] ${
                   isActive
                     ? 'text-gold-light'
-                    : 'text-ivory/85 hover:text-gold-light'
+                    : item.isRoute
+                      ? 'text-gold-pale hover:text-gold-light'
+                      : 'text-ivory/85 hover:text-gold-light'
                 }`}
               >
                 {t(item.label)}

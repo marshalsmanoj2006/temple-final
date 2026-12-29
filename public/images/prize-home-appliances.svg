@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#691727"/>
+      <stop offset="56%" stop-color="#3D0914"/>
+      <stop offset="100%" stop-color="#1A0408"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#F2D794" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A94A0"/>
+      <stop offset="35%" stop-color="#F2F6FA"/>
+      <stop offset="68%" stop-color="#B9C3CE"/>
+      <stop offset="100%" stop-color="#68727E"/>
+    </linearGradient>
+    <linearGradient id="matte" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3533"/>
+      <stop offset="100%" stop-color="#1A1716"/>
+    </linearGradient>
+    <linearGradient id="goldBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E2A7"/>
+      <stop offset="55%" stop-color="#C8A45D"/>
+      <stop offset="100%" stop-color="#8C6B2D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Countertop -->
+  <rect y="366" width="800" height="134" fill="#180408"/>
+  <line x1="70" y1="366" x2="730" y2="366" stroke="#C8A45D" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 1. Mixer Grinder (Left) -->
+  <g transform="translate(172 150)">
+    <ellipse cx="64" cy="222" rx="68" ry="12" fill="#0B0204" opacity="0.75"/>
+    <!-- Jar -->
+    <path d="M32 24 H96 L88 122 H40 Z" fill="url(#steel)" stroke="#5A636E" stroke-width="1.2"/>
+    <rect x="28" y="12" width="72" height="14" rx="7" fill="url(#matte)"/>
+    <path d="M96 42 H112 C118 42 120 48 118 56 L108 98 H91" stroke="#2D2928" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- Motor Base -->
+    <path d="M22 122 H106 L116 216 C116 220 112 222 108 222 H20 C16 222 12 220 12 216 Z" fill="url(#matte)" stroke="#C8A45D" stroke-width="1.4"/>
+    <circle cx="64" cy="176" r="18" fill="#4B0B18" stroke="#E6CA8E" stroke-width="2"/>
+    <line x1="64" y1="164" x2="64" y2="176" stroke="#F7E2A7" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 2. Induction Cooktop (Center) -->
+  <g transform="translate(324 274)">
+    <ellipse cx="100" cy="96" rx="108" ry="14" fill="#0B0204" opacity="0.8"/>
+    <rect x="0" y="12" width="200" height="82" rx="12" fill="url(#matte)" stroke="#C8A45D" stroke-width="1.6"/>
+    <ellipse cx="100" cy="46" rx="52" ry="22" stroke="#E6CA8E" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+    <ellipse cx="100" cy="46" rx="28" ry="12" stroke="#C94B32" stroke-width="1.5" opacity="0.85"/>
+    <rect x="44" y="76" width="112" height="8" rx="4" fill="#520D1B" stroke="#C8A45D" stroke-width="1"/>
+  </g>
+
+  <!-- 3. Stainless Pressure Cooker (Right) -->
+  <g transform="translate(524 202)">
+    <ellipse cx="76" cy="170" rx="76" ry="12" fill="#0B0204" opacity="0.75"/>
+    <!-- Body -->
+    <path d="M22 64 H130 V142 C130 158 116 168 100 168 H52 C36 168 22 158 22 142 Z" fill="url(#steel)"/>
+    <!-- Lid & Whistle -->
+    <ellipse cx="76" cy="64" rx="56" ry="12" fill="#E6ECF2" stroke="#7A8490" stroke-width="1.2"/>
+    <rect x="69" y="34" width="14" height="26" rx="4" fill="url(#goldBadge)"/>
+    <!-- Handle -->
+    <path d="M130 72 H178 C184 72 186 78 184 84 L178 90 H130 Z" fill="url(#matte)"/>
+    <path d="M22 76 H6 C2 76 2 88 8 88 H22 Z" fill="url(#matte)"/>
+  </g>
+
+  <!-- 5 Year Warranty Antique Gold Seal -->
+  <g transform="translate(424 128)">
+    <circle r="54" fill="#3D0914" stroke="url(#goldBadge)" stroke-width="3"/>
+    <circle r="46" fill="none" stroke="#E6CA8E" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#F7E2A7" font-family="Georgia, serif" font-size="28" font-weight="700">5 YR</text>
+    <text x="0" y="18" text-anchor="middle" fill="#E6CA8E" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">WARRANTY</text>
+  </g>
+
+  <path d="M36 66 L36 36 L66 36" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M734 36 L764 36 L764 66" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M36 434 L36 464 L66 464" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+  <path d="M734 464 L764 464 L764 434" stroke="#C8A45D" stroke-width="1.5" opacity="0.55"/>
+</svg>

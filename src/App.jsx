@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
+import ReconstructionPage from './pages/ReconstructionPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function AnimatedRoutes() {
@@ -12,6 +13,8 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/punarnirmanam" element={<ReconstructionPage />} />
+        <Route path="/reconstruction" element={<ReconstructionPage />} />
         <Route
           path="/thalappoli-2027"
           element={<HomePage initialSection="festival" />}
