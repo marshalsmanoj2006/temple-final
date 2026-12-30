@@ -124,8 +124,26 @@ export default function Footer({ onReplayIntro }) {
 
         <OrnamentDivider light className="my-10" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/70">
-          <p className="font-latin text-center sm:text-left">{siteInfo.copyright}</p>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ivory/70">
+          <p className="font-latin text-center md:text-left">{siteInfo.copyright}</p>
+
+          <p className="text-center text-ivory/65">
+            {lang === 'ml' ? (
+              <>
+                ക്ഷേത്രത്തിനായി നിർമ്മിച്ചത് —{' '}
+                <span className="font-latin font-semibold text-gold-light/90">
+                  Marshal S Manoj
+                </span>
+              </>
+            ) : (
+              <>
+                Developed for the temple by{' '}
+                <span className="font-latin font-semibold text-gold-light/90">
+                  Marshal S Manoj
+                </span>
+              </>
+            )}
+          </p>
 
           {onReplayIntro && (
             <button
