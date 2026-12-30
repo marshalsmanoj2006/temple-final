@@ -607,52 +607,7 @@ export const harmonyData = {
 };
 
 // ---------------------------------------------------------------------------
-// 9. OFFICIAL FESTIVAL INVITATION (VERBATIM — DO NOT ALTER MALAYALAM TEXT)
-// ---------------------------------------------------------------------------
-export const invitationData = {
-  heading: {
-    ml: 'ഔദ്യോഗിക ഉത്സവ ക്ഷണക്കത്ത്',
-    en: 'Official Festival Invitation',
-  },
-  subheading: {
-    ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രം — താലപ്പൊലി മഹോത്സവം 2027',
-    en: 'Orkkatteri Sree Shiva Bhagavathi Temple — Thalappoli Mahotsavam 2027',
-  },
-  readButtonLabel: {
-    ml: 'ക്ഷണക്കത്ത് വായിക്കുക',
-    en: 'Read Invitation',
-  },
-  printButtonLabel: {
-    ml: 'പ്രിന്റ് / PDF സേവ് ചെയ്യുക',
-    en: 'Print / Save as PDF',
-  },
-  // VERBATIM OFFICIAL MALAYALAM TEXT
-  paragraphs: [
-    {
-      ml: 'ഓർക്കാട്ടേരി ശ്രീ ശിവ ഭഗവതി ക്ഷേത്രത്തിലെ ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം 2027 ജനുവരി 26 മുതൽ 31 വരെ (മകരം 12 മുതൽ 17 വരെ) പൂർവാചാരപ്രകാരമുള്ള കർമ്മങ്ങളോടെ ഭക്തിനിർഭരമായും ആഘോഷപൂർവമായും നടത്തപ്പെടുകയാണ്. നാടിന്റെ ഐതിഹ്യവും പാരമ്പര്യവും ആചാരാനുഷ്ഠാനങ്ങളും മതസൗഹാർദ്ദവും ഒത്തുചേരുന്ന ഈ മഹോത്സവം ഓർക്കാട്ടേരിയുടെ സാംസ്കാരികവും ആത്മീയവുമായ പൈതൃകത്തിന്റെ ഭാഗമാണ്.',
-      en: 'This year’s Thalappoli Mahotsavam at Orkkatteri Sree Shiva Bhagavathi Temple will be celebrated with deep devotion and traditional splendour from January 26 to 31, 2027 (Makaram 12 to 17), following time-honoured rituals. Uniting legend, heritage, sacred customs, and communal harmony, this grand festival stands at the heart of Orkkatteri’s cultural and spiritual legacy.',
-    },
-    {
-      ml: 'ജനുവരി 26-ാം തീയതി മകരം 12-ന് രാവിലെ മുസ്ലിം തറവാട്ടിൽ നിന്നുള്ള പരമ്പരാഗതമായ കാച്ചിമുണ്ട് സമർപ്പണത്തോടെയും വൈകുന്നേരം 3 30ന് എടത്തിൽ തറവാട്ടിൽ നിന്നും കൊടിക്കൂറ എഴുന്നള്ളത്തോടുകൂടിയും കൊടിയേറ്റത്തോടെയും താലപ്പൊലി മഹോത്സവത്തിന് തുടക്കം കുറിക്കുകയാണ്. കാലങ്ങളായി നമ്മുടെ നാട് കാത്തുസൂക്ഷിക്കുന്ന മതസൗഹാർദ്ദത്തിന്റെയും സാഹോദര്യത്തിന്റെയും പരസ്പര സ്നേഹത്തിന്റെയും ഉത്തമ ഉദാഹരണമാണ് ഈ കാച്ചിമുണ്ട് സമർപ്പണ ചടങ്ങ്. ജാതിമത ഭേദമന്യേ എല്ലാ വിഭാഗം ജനങ്ങളെയും ഒരുമയുടെ കണ്ണികളിൽ കോർത്തിണക്കുന്ന ഈ ഉത്സവം ഒരു ക്ഷേത്രത്തിന്റെ മാത്രം ആഘോഷമല്ല, മറിച്ച് നാടിന്റെ മുഴുവൻ ജനങ്ങളുടെയും സ്വന്തം ആഘോഷമാണ്.',
-      en: 'On January 26 (Makaram 12), the festival begins with the traditional offering of Kachi Mundu from the Muslim Tharavadu in the morning, followed at 3:30 PM by the ceremonial Kodikkoora Ezhunnallathu from Edathil Tharavadu and Kodiyettam. This Kachi Mundu Samarpanam endures as a shining example of communal harmony, brotherhood, and mutual love cherished by our land. Uniting people across all communities beyond caste or creed, this festival is not the celebration of a temple alone, but the shared festival of the entire village.',
-    },
-    {
-      ml: 'മഹോത്സവത്തിലെ പ്രധാന ചടങ്ങുകളിലൊന്നായ താലപ്പൊലി വരവുകൾ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ ക്ഷേത്രസന്നിധിയിലേക്ക് എത്തിച്ചേരുന്നത് ഉത്സവത്തിന് പ്രത്യേക ചാരുതയും പകിട്ടും പകരുന്നതാണ്. താലപ്പൊലി വരവുകളും വാദ്യമേളങ്ങളും ക്ഷേത്രാചാരങ്ങളും ഭക്തജനങ്ങളുടെ പങ്കാളിത്തവും ചേർന്ന് മഹോത്സവത്തെ കൂടുതൽ വർണാഭമാക്കുന്നു. മഹോത്സവത്തോടനുബന്ധിച്ച് വിവിധ കലാപരിപാടികൾ, സാംസ്കാരിക സദസ്സ്, പ്രഭാഷണങ്ങൾ, പ്രസാദ ഊട്ട് തുടങ്ങി വൈവിധ്യമാർന്ന പരിപാടികളും സംഘടിപ്പിക്കുന്നതാണ്.',
-      en: 'One of the festival’s central highlights, the devotional Thalappoli processions arriving at the temple premises, lends special grace and radiance to the celebration. Together, the Thalappoli processions, traditional percussion, temple rites, and the active participation of devotees make the Mahotsavam truly vibrant. Alongside the rituals, diverse cultural programmes, a cultural assembly, spiritual discourses, and Prasada Oottu will also be organised.',
-    },
-    {
-      ml: 'ഭക്തിയുടെയും ആഘോഷത്തിന്റെയും സാംസ്കാരിക പൈതൃകത്തിന്റെയും സംഗമമായി മാറുന്ന ഈ മഹോത്സവം നാടിന്റെ ഉത്സവമായി മാറ്റാൻ ഓരോ നാട്ടുകാരന്റെയും പങ്കാളിത്തവും സഹകരണവും അനിവാര്യമാണ്. നമ്മുടെ നാടിന്റെ മതസൗഹാർദ്ദവും ഐക്യവും കൂടുതൽ ശക്തിപ്പെടുത്തിക്കൊണ്ട് ഈ വർഷത്തെ താലപ്പൊലി മഹോത്സവം എല്ലാവരുടെയും കൂട്ടായ്മയുടെയും സഹകരണത്തിന്റെയും ആഘോഷമായി മാറ്റാം. എല്ലാ ഭക്തജനങ്ങളെയും നാട്ടുകാരെയും ക്ഷേത്രസന്നിധിയിലേക്ക് ഹൃദയപൂർവം ക്ഷണിക്കുന്നതോടൊപ്പം ഉത്സവത്തിന്റെ തുടക്കം മുതൽ സമാപനം വരെ എല്ലാ ദിവസങ്ങളിലും എല്ലാ പരിപാടികളിലും സജീവമായി പങ്കെടുത്ത് ഈ മഹോത്സവം വിജയിപ്പിക്കണമെന്നും ഏവരുടെയും നിറഞ്ഞ സാന്നിധ്യവും ആത്മാർത്ഥമായ സഹകരണവും ഉണ്ടാകണമെന്നും സ്നേഹപൂർവം അഭ്യർത്ഥിക്കുന്നു.',
-      en: 'To make this confluence of devotion, celebration, and cultural heritage a true festival of the land, the participation and cooperation of every villager is indispensable. Strengthening our communal harmony and unity, let us celebrate this year’s Thalappoli Mahotsavam together in fellowship. We warmly invite all devotees and neighbours to the temple premises and affectionately request your gracious presence and wholehearted participation across every day and every programme from start to finish.',
-    },
-  ],
-  signOff: {
-    ml: 'സ്നേഹപൂർവ്വം, ഉത്സവാഘോഷ കമ്മിറ്റിക്ക് വേണ്ടി',
-    en: 'Warmly, For the Festival Celebration Committee',
-  },
-};
-
-// ---------------------------------------------------------------------------
-// 10. FESTIVAL CELEBRATION COMMITTEE (ഉത്സവാഘോഷ കമ്മിറ്റി)
+// 9. FESTIVAL CELEBRATION COMMITTEE (ഉത്സവാഘോഷ കമ്മിറ്റി)
 // ---------------------------------------------------------------------------
 export const committeeData = {
   heading: {

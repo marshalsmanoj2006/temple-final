@@ -25,10 +25,6 @@ function AnimatedRoutes() {
           element={<HomePage initialSection="programmes" />}
         />
         <Route
-          path="/invitation"
-          element={<HomePage initialSection="invitation" />}
-        />
-        <Route
           path="/pooja-vazhipadu"
           element={<HomePage initialSection="offerings" />}
         />

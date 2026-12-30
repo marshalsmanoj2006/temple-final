@@ -9,7 +9,6 @@ import ProgrammeSection from '../sections/ProgrammeSection';
 import LegendSection from '../sections/LegendSection';
 import ChomappanKothuSection from '../sections/ChomappanKothuSection';
 import HarmonySection from '../sections/HarmonySection';
-import InvitationSection from '../sections/InvitationSection';
 import GallerySection from '../sections/GallerySection';
 import TempleInfoSection from '../sections/TempleInfoSection';
 import OfferingsSection from '../sections/OfferingsSection';
@@ -39,7 +38,6 @@ export default function HomePage({ initialSection = null }) {
       <LegendSection />
       <ChomappanKothuSection />
       <HarmonySection />
-      <InvitationSection />
       <GallerySection />
       <TempleInfoSection />
       <OfferingsSection />

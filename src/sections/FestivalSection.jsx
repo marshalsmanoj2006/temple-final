@@ -151,7 +151,7 @@ export default function FestivalSection() {
             {/* Live Precision Countdown */}
             <CountdownTimer />
 
-            {/* Dedicated Programme & Invitation Actions */}
+            {/* Dedicated Programme Action */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
@@ -161,19 +161,6 @@ export default function FestivalSection() {
                 <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   {lang === 'ml' ? 'പരിപാടികൾ കാണുക' : 'View Festival Programme'}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  document
-                    .getElementById('invitation')
-                    ?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="btn-ghost-gold"
-              >
-                <span>
-                  {lang === 'ml' ? 'ക്ഷണക്കത്ത് വായിക്കുക' : 'Read Official Invitation'}
                 </span>
               </button>
             </div>
