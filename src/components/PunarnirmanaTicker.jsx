@@ -33,7 +33,7 @@ const TICKER_ITEMS = [
   },
   {
     id: 'contribute',
-    badge: { ml: 'സഹകരിക്കൂ', en: 'CONTRIBUTE' },
+    badge: { ml: 'സംഭാവന', en: 'CONTRIBUTE' },
     liveDot: false,
     text: {
       ml: 'ക്ഷേത്ര പുനർനിർമ്മാണ സംഭാവനകൾക്കും കുറിയിൽ ചേരാനും ഔദ്യോഗിക ക്ഷേത്ര ഭാരവാഹികളുമായി നേരിട്ട് ബന്ധപ്പെടുക.',
