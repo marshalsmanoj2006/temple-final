@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import PageTransition from '../components/PageTransition';
 import HeroSection from '../sections/HeroSection';
+import PunarnirmanaTicker from '../components/PunarnirmanaTicker';
 import AboutSection from '../sections/AboutSection';
 import ReconstructionTeaserSection from '../sections/ReconstructionTeaserSection';
 import FestivalSection from '../sections/FestivalSection';
@@ -29,6 +30,9 @@ export default function HomePage({ initialSection = null }) {
 
   return (
     <PageTransition>
+      <div className="pt-[60px] sm:pt-[68px] lg:pt-[118px] bg-[#2b0707]">
+        <PunarnirmanaTicker />
+      </div>
       <HeroSection />
       <AboutSection />
       <ReconstructionTeaserSection />

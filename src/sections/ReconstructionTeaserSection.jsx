@@ -11,7 +11,7 @@ export default function ReconstructionTeaserSection() {
 
   return (
     <section
-      id="reconstruction-highlight"
+      id="punarnirmana"
       className="relative overflow-hidden bg-ivory-warm py-20 sm:py-24 border-y border-sandstone/80 scroll-mt-28"
     >
       <div className="grain-overlay pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />

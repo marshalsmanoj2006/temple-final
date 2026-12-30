@@ -200,6 +200,35 @@
   }
 }
 
+/* Smooth infinite CSS marquee for Punarnirmana & Koori ticker */
+.temple-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: templeMarquee 42s linear infinite;
+}
+
+.temple-marquee-wrapper:hover .temple-marquee-track,
+.temple-marquee-wrapper:focus-within .temple-marquee-track,
+.temple-marquee-wrapper[data-paused="true"] .temple-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes templeMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-marquee-track {
+    animation: none;
+  }
+}
+
 /* Print / Save-as-PDF Styling for Official Festival Invitation */
 @media print {
   body {

@@ -39,7 +39,7 @@ export default function HeroSection() {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-maroon-dark pt-24 pb-16 sm:pt-28 lg:pt-36 sm:pb-20"
+      className="relative min-h-[calc(100svh-104px)] sm:min-h-[calc(100svh-114px)] lg:min-h-[calc(100svh-156px)] flex flex-col justify-center overflow-hidden bg-maroon-dark py-12 sm:py-16 lg:py-16"
     >
       {/* Full-screen Temple Photograph with Cinematic Parallax */}
       <motion.div
