@@ -5,17 +5,20 @@ import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Shared singleton HTML5 audio player for the official Orkkatteri temple devotional song.
- * - Muted by default (never auto-plays without explicit user action)
- * - Lazy-loaded (`preload="none"`) so initial page load stays fast
- * - Smooth fade-in and fade-out transitions with seamless looping
+ * - Attempts automatic playback on site open with smooth golden fade-in
+ * - If the browser's autoplay policy blocks audio before interaction, automatically
+ *   starts on the visitor's very first tap/click/keypress anywhere on the page
+ * - Respects explicit mute immediately (never restarts once the user mutes)
  * - Synchronized across desktop header and mobile menu controls
  */
 const TARGET_VOLUME = 0.75;
 
-const templeSongPlayer = (() => {
+export const templeSongPlayer = (() => {
   let audio = null;
   let fadeFrame = null;
   let isPlaying = false;
+  let userMuted = false;
+  let autoInitBound = false;
   const listeners = new Set();
 
   function notify() {
@@ -33,7 +36,7 @@ const templeSongPlayer = (() => {
     if (!audio) {
       audio = new Audio(siteInfo.templeAudio || '/audio/temple-song.mp3');
       audio.loop = true;
-      audio.preload = 'none';
+      audio.preload = 'metadata';
       audio.volume = 0;
 
       audio.addEventListener('ended', () => {
@@ -71,22 +74,54 @@ const templeSongPlayer = (() => {
     fadeFrame = window.requestAnimationFrame(step);
   }
 
+  function removeUnlockListeners() {
+    if (!autoInitBound) return;
+    autoInitBound = false;
+    window.removeEventListener('pointerdown', handleFirstInteraction, true);
+    window.removeEventListener('keydown', handleFirstInteraction, true);
+  }
+
+  function handleFirstInteraction(e) {
+    if (userMuted || isPlaying) {
+      removeUnlockListeners();
+      return;
+    }
+    // If the user directly clicked the mute/unmute toggle itself, let toggle() handle it
+    if (
+      e?.target instanceof Element &&
+      e.target.closest('[data-temple-audio-toggle="true"]')
+    ) {
+      removeUnlockListeners();
+      return;
+    }
+    removeUnlockListeners();
+    start();
+  }
+
   async function start() {
+    userMuted = false;
     const el = ensureAudio();
     cancelFade();
     try {
       el.volume = 0.02;
       await el.play();
       isPlaying = true;
+      removeUnlockListeners();
       notify();
-      fadeVolume(TARGET_VOLUME, 700);
+      fadeVolume(TARGET_VOLUME, 750);
+      return true;
     } catch {
       isPlaying = false;
       notify();
+      return false;
     }
   }
 
-  function stop() {
+  function stop(explicitByUser = true) {
+    if (explicitByUser) {
+      userMuted = true;
+      removeUnlockListeners();
+    }
     if (!audio) return;
     isPlaying = false;
     notify();
@@ -97,9 +132,25 @@ const templeSongPlayer = (() => {
     });
   }
 
+  async function initAutoPlay() {
+    if (userMuted || isPlaying) return;
+    const started = await start();
+    if (!started && !userMuted && !autoInitBound) {
+      autoInitBound = true;
+      window.addEventListener('pointerdown', handleFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      window.addEventListener('keydown', handleFirstInteraction, {
+        capture: true,
+      });
+    }
+  }
+
   return {
     getState: () => isPlaying,
-    toggle: () => (isPlaying ? stop() : start()),
+    toggle: () => (isPlaying ? stop(true) : start()),
+    initAutoPlay,
     subscribe: (cb) => {
       listeners.add(cb);
       return () => listeners.delete(cb);
@@ -126,6 +177,7 @@ export default function AmbientAudioToggle({ compact = false }) {
   return (
     <button
       type="button"
+      data-temple-audio-toggle="true"
       onClick={() => templeSongPlayer.toggle()}
       aria-pressed={playing}
       aria-label={label}

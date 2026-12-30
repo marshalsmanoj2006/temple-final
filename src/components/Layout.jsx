@@ -7,6 +7,7 @@ import Footer from './Footer';
 import ScrollProgress from './ScrollProgress';
 import CinematicIntro from './CinematicIntro';
 import TempleCursor from './TempleCursor';
+import { templeSongPlayer } from './AmbientAudioToggle';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Layout({ children }) {
@@ -30,6 +31,10 @@ export default function Layout({ children }) {
     const onScroll = () => setShowTop(window.scrollY > 520);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    templeSongPlayer.initAutoPlay();
   }, []);
 
   return (
