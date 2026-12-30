@@ -1237,7 +1237,7 @@ export const reconstructionData = {
           ml: 'ഒന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് ഒരു മാരുതി ആൾട്ടോ കെ 10 കാറ് സമ്മാനമായി ലഭിക്കും.',
           en: 'The lucky winner drawn in the first month wins a brand-new Maruti Alto K10 car.',
         },
-        image: '/images/prize-alto-k10.svg',
+        image: '/images/prize-alto-k10.avif',
       },
       {
         id: 'month-2-gold',
@@ -1247,7 +1247,7 @@ export const reconstructionData = {
           ml: 'രണ്ടാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് 5 പവൻ സ്വർണം സമ്മാനമായി ലഭിക്കും.',
           en: 'The lucky winner drawn in the second month wins 5 sovereigns (pavan) of gold.',
         },
-        image: '/images/prize-gold-coins.svg',
+        image: '/images/prize-gold-coins.jpg',
       },
       {
         id: 'month-3-cash',
@@ -1257,7 +1257,7 @@ export const reconstructionData = {
           ml: 'മൂന്നാമത്തെ മാസം നറുക്ക് വരുന്ന വ്യക്തിക്ക് പത്ത് ലക്ഷം രൂപ സമ്മാനമായി ലഭിക്കും.',
           en: 'The lucky winner drawn in the third month receives a grand cash prize of ₹10,00,000.',
         },
-        image: '/images/prize-cash-10lakh.svg',
+        image: '/images/prize-cash-10lakh.jpg',
       },
     ],
     guaranteedGift: {
