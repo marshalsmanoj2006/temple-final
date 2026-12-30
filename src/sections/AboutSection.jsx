@@ -1,10 +1,10 @@
-import { MapPin, Sparkles, Handshake } from 'lucide-react';
+import { MapPin, Sparkles } from 'lucide-react';
 import { aboutData, siteInfo } from '../data/templeData';
 import { useLanguage } from '../context/LanguageContext';
 import RevealSection from '../components/RevealSection';
 import OrnamentDivider from '../components/OrnamentDivider';
 
-const pillarIcons = [Sparkles, Handshake, MapPin];
+const pillarIcons = [Sparkles, MapPin];
 
 export default function AboutSection() {
   const { t } = useLanguage();
@@ -63,8 +63,8 @@ export default function AboutSection() {
               ))}
             </div>
 
-            {/* 3 Architectural Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            {/* 2 Architectural Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
               {aboutData.pillars.map((pillar, idx) => {
                 const Icon = pillarIcons[idx] || Sparkles;
                 return (

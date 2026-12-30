@@ -128,13 +128,6 @@ export const aboutData = {
       },
     },
     {
-      title: { ml: 'മതസൗഹാർദ്ദ പാരമ്പര്യം', en: 'Enduring Communal Harmony' },
-      detail: {
-        ml: 'കായക്കടി മുസ്ലിം തറവാടുമായുള്ള കാലാതീതമായ സാഹോദര്യ ബന്ധം.',
-        en: 'Timeless brotherhood shared with Kayakkadi Muslim Tharavadu.',
-      },
-    },
-    {
       title: { ml: 'ഓർക്കാട്ടേരി, വടകര', en: 'Orkkatteri, Vadakara' },
       detail: {
         ml: 'ഓർക്കാട്ടേരി, വടകര, കേരളം — 673501.',
