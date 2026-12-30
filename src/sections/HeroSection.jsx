@@ -221,12 +221,12 @@ export default function HeroSection() {
 
           <button
             type="button"
-            onClick={() => scrollTo('about')}
+            onClick={() => scrollTo('legend')}
             className="btn-ghost-gold w-full sm:w-auto"
           >
             <Landmark className="h-4 w-4 text-gold-light shrink-0" aria-hidden="true" />
             <span>
-              {lang === 'ml' ? 'ക്ഷേത്രത്തെക്കുറിച്ച് അറിയാം' : 'Explore the Temple'}
+              {lang === 'ml' ? 'ക്ഷേത്ര ഐതിഹ്യം അറിയാം' : 'Read Temple Legend'}
             </span>
           </button>
         </motion.div>

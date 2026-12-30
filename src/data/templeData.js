@@ -64,7 +64,6 @@ export const siteInfo = {
 // ---------------------------------------------------------------------------
 export const navItems = [
   { id: 'home', path: '/', label: { ml: 'ഹോം', en: 'Home' } },
-  { id: 'about', path: '/#about', label: { ml: 'ക്ഷേത്രത്തെക്കുറിച്ച്', en: 'About' } },
   { id: 'legend', path: '/#legend', label: { ml: 'ഐതിഹ്യം', en: 'Legend' } },
   {
     id: 'reconstruction',
@@ -103,12 +102,12 @@ export const announcements = [
 // ---------------------------------------------------------------------------
 export const aboutData = {
   heading: {
-    ml: 'ക്ഷേത്രത്തെക്കുറിച്ച്',
-    en: 'About the Temple',
+    ml: 'ശ്രീ ശിവനും ഭഗവതിയും കുടികൊള്ളുന്ന പുണ്യസന്നിധി',
+    en: 'The Sacred Twin Sanctuaries of Orkkatteri',
   },
   lead: {
-    ml: 'ശ്രീ ശിവനും ഭഗവതിയും ഒരേ പുണ്യസന്നിധിയിൽ കുടികൊള്ളുന്ന ഓർക്കാട്ടേരിയുടെ ആത്മീയ ഹൃദയം.',
-    en: 'The spiritual heart of Orkkatteri, where Lord Shiva and Goddess Bhagavathi abide together in sacred harmony.',
+    ml: 'ഓർക്കാട്ടേരിയുടെ ആത്മീയ ഹൃദയമായ ശിവക്ഷേത്രവും ഭഗവതി ക്ഷേത്രവും.',
+    en: 'Where Lord Shiva and Goddess Bhagavathi abide in deeply interwoven devotion and harmony.',
   },
   paragraphs: [
     {

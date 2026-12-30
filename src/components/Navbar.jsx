@@ -216,7 +216,7 @@ export default function Navbar() {
       >
         <nav
           aria-label={lang === 'ml' ? 'പ്രധാന നാവിഗേഷൻ' : 'Main Navigation'}
-          className="site-container flex items-center justify-center gap-1.5 xl:gap-5 py-1.5"
+          className="site-container flex items-center justify-center gap-2 xl:gap-7 py-1.5"
         >
           {navItems.map((item) => {
             const isActive = activeId === item.id;
@@ -225,7 +225,7 @@ export default function Navbar() {
                 key={item.id}
                 href={item.isRoute ? item.path : `#${item.id}`}
                 onClick={(e) => handleNavClick(item, e)}
-                className={`relative px-1.5 xl:px-2.5 py-1.5 text-[0.74rem] xl:text-[0.86rem] font-semibold whitespace-nowrap transition-colors duration-200 leading-[1.45] ${
+                className={`relative px-2 xl:px-2.5 py-1.5 text-[0.78rem] xl:text-[0.9rem] font-semibold whitespace-nowrap transition-colors duration-200 leading-[1.45] ${
                   isActive
                     ? 'text-gold-light'
                     : item.isRoute
